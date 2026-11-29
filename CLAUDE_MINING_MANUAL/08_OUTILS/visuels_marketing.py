@@ -3,7 +3,9 @@
 Les trois tomes y figurent chacun avec son recto posé sur son verso, accompagnés des classeurs Excel
 de travail (aperçus réels des feuilles) et d'une pastille « Offre spéciale décembre, -67 % ».
 Sorties : 06_PRODUCTION_FINALE/VISUELS/vignette_carree.(png|jpg) 1800 × 1800 et banniere.(png|jpg) 2106 × 780
-(plus une version 702 × 260 de la bannière)."""
+(plus une version 702 × 260 de la bannière).
+Tous les arguments affichés proviennent du livre (16 métiers, 255 prompts, 430 questions, méthode sans programmation) ;
+aucun avis, note ni mention commerciale inventés."""
 import subprocess, tempfile
 from pathlib import Path
 import numpy as np
@@ -145,89 +147,231 @@ def carte_excel(apercu, t, w):
     return c
 
 # ------------------------------------------------------------------ pastille promotionnelle
-def pastille(r):
-    """Sceau dentelé rouge : OFFRE SPÉCIALE / -67 % / DÉCEMBRE."""
-    s = 4 * r; im = Image.new("RGBA", (s, s)); dr = ImageDraw.Draw(im)
-    n = 28; pts = []
-    for k in range(2 * n):
-        a = np.pi * k / n; rr = (1.0 if k % 2 == 0 else 0.9) * r * 1.9
-        pts.append((s / 2 + rr * np.cos(a), s / 2 + rr * np.sin(a)))
-    dr.polygon(pts, fill=ROUGE + (255,))
-    dr.ellipse([s / 2 - r * 1.62, s / 2 - r * 1.62, s / 2 + r * 1.62, s / 2 + r * 1.62], outline=(255, 226, 190, 255), width=max(3, r // 28))
-    im = im.resize((s // 2, s // 2), Image.LANCZOS); dr = ImageDraw.Draw(im); c = s / 4
-    texte(dr, c, c - r * 0.5, "OFFRE SPÉCIALE", police(F_BOLD, int(r * 0.2)), (255, 236, 214), track=r * 0.02)
-    texte(dr, c, c + r * 0.02, "-67 %", police(F_BOLD, int(r * 0.62)), (255, 255, 255))
-    texte(dr, c, c + r * 0.52, "DÉCEMBRE", police(F_BOLD, int(r * 0.22)), (255, 236, 214), track=r * 0.05)
-    im = im.rotate(12, Image.BICUBIC, expand=True)
-    return ombre(im, rayon=max(8, r // 10), decal=(6, 10), opacite=150)[0]
 
-def ruban(dr, x, y, txt, f, fond_, encre, pad=22, h=None):
-    w = largeur(txt, f, 2) + 2 * pad; h = h or int(f.size * 1.75)
-    dr.rounded_rectangle([x, y - h / 2, x + w, y + h / 2], radius=h // 2, fill=fond_)
-    texte(dr, x + pad, y, txt, f, encre, track=2, ancre="l")
+# ------------------------------------------------------------------ or métallique
+OR_FONCE, OR_CLAIR, BRUN = (122, 86, 24), (255, 236, 170), (52, 33, 8)
+
+def degrade_or(w, h, angle=35):
+    """Dégradé métallique (bandes claires et sombres en diagonale), comme une feuille d'or."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+    a = np.radians(angle); u = (xx * np.cos(a) + yy * np.sin(a)) / (w * np.cos(a) + h * np.sin(a))
+    pal = np.array([(126, 88, 26), (214, 170, 78), (255, 238, 172), (201, 150, 56), (246, 216, 128), (150, 106, 34), (232, 192, 102)], float)
+    x = np.clip(u, 0, 1) * (len(pal) - 1); i = np.minimum(x.astype(int), len(pal) - 2); f = (x - i)[..., None]
+    img = pal[i] * (1 - f) + pal[i + 1] * f
+    img += np.random.default_rng(7).standard_normal((h, w, 1)) * 3
+    return Image.fromarray(np.clip(img, 0, 255).astype("uint8"), "RGB").convert("RGBA")
+
+def remplir_or(masque, angle=35):
+    g = degrade_or(*masque.size, angle=angle); g.putalpha(masque); return g
+
+def etincelle(dr, x, y, r, col=(255, 248, 220, 235)):
+    dr.polygon([(x, y - r), (x + r * 0.18, y - r * 0.18), (x + r, y), (x + r * 0.18, y + r * 0.18),
+                (x, y + r), (x - r * 0.18, y + r * 0.18), (x - r, y), (x - r * 0.18, y - r * 0.18)], fill=col)
+
+def medaillon(r):
+    """Médaillon doré dentelé : OFFRE DE DÉCEMBRE / -67 % / SUR LA COLLECTION."""
+    S = 4; R = r * S; n = 36; taille = int(R * 2.5)
+    c = taille / 2
+    def forme(rayon_ext, rayon_int):
+        m = Image.new("L", (taille, taille), 0); d = ImageDraw.Draw(m)
+        pts = []
+        for k in range(2 * n):
+            a = np.pi * k / n - np.pi / 2; rr = rayon_ext if k % 2 == 0 else rayon_int
+            pts.append((c + rr * np.cos(a), c + rr * np.sin(a)))
+        d.polygon(pts, fill=255); return m
+    im = Image.new("RGBA", (taille, taille))
+    im.alpha_composite(remplir_or(forme(R * 1.08, R * 0.98), 120))           # dentelure extérieure (or sombre)
+    disque = Image.new("L", (taille, taille), 0); ImageDraw.Draw(disque).ellipse([c - R * 0.95, c - R * 0.95, c + R * 0.95, c + R * 0.95], fill=255)
+    im.alpha_composite(remplir_or(disque, 35))
+    dr = ImageDraw.Draw(im)
+    for rr, w_, col in ((R * 0.95, int(R * 0.025), (120, 84, 22, 255)), (R * 0.84, int(R * 0.018), (120, 84, 22, 230)),
+                        (R * 0.81, int(R * 0.008), (255, 240, 190, 200))):
+        dr.ellipse([c - rr, c - rr, c + rr, c + rr], outline=col, width=max(2, w_))
+    # perles sur l'anneau
+    for k in range(48):
+        a = 2 * np.pi * k / 48; rr = R * 0.895
+        dr.ellipse([c + rr * np.cos(a) - R * 0.012, c + rr * np.sin(a) - R * 0.012, c + rr * np.cos(a) + R * 0.012, c + rr * np.sin(a) + R * 0.012], fill=(120, 84, 22, 220))
+    def grave(y, txt, f, track=0):
+        texte(dr, c + R * 0.012, y + R * 0.012, txt, f, (255, 246, 214, 170), track)   # reflet clair (gravure)
+        texte(dr, c, y, txt, f, BRUN + (255,), track)
+    grave(c - R * 0.44, "OFFRE DE DÉCEMBRE", police(F_BOLD, int(R * 0.112)), track=R * 0.008)
+    grave(c + R * 0.02, "-67 %", police(F_BOLD, int(R * 0.6)))
+    dr.line([(c - R * 0.42, c + R * 0.38), (c + R * 0.42, c + R * 0.38)], fill=BRUN + (200,), width=max(2, int(R * 0.012)))
+    grave(c + R * 0.52, "SUR LA COLLECTION", police(F_BOLD, int(R * 0.105)), track=R * 0.008)
+    im = im.resize((taille // S, taille // S), Image.LANCZOS)
+    im = im.rotate(-9, Image.BICUBIC, expand=True)
+    # halo chaud et étincelles
+    halo = Image.new("RGBA", (im.width + 160, im.height + 160)); hd = ImageDraw.Draw(halo)
+    hc = halo.width / 2
+    hd.ellipse([hc - r * 1.35, hc - r * 1.35, hc + r * 1.35, hc + r * 1.35], fill=(255, 200, 90, 70))
+    halo = halo.filter(ImageFilter.GaussianBlur(r * 0.3))
+    im2, m = ombre(im, rayon=max(10, r // 8), decal=(8, 14), opacite=190)
+    halo.alpha_composite(im2, (int(hc - im2.width / 2), int(hc - im2.height / 2)))
+    sd = ImageDraw.Draw(halo)
+    for dx, dy, rr in ((-0.72, -0.62, 0.13), (0.78, 0.55, 0.09), (0.6, -0.86, 0.06)):
+        etincelle(sd, hc + dx * r, hc + dy * r, rr * r)
+    return halo
+
+def coche(dr, x, y, r):
+    """Pastille dorée cochée."""
+    m = Image.new("L", (int(4 * r), int(4 * r)), 0); ImageDraw.Draw(m).ellipse([0, 0, 4 * r - 1, 4 * r - 1], fill=255)
+    return m
+
+def puce_or(im, x, y, r):
+    m = Image.new("L", (int(2 * r), int(2 * r)), 0); ImageDraw.Draw(m).ellipse([0, 0, 2 * r - 1, 2 * r - 1], fill=255)
+    g = remplir_or(m, 45); dr = ImageDraw.Draw(g)
+    dr.line([(r * 0.52, r * 1.02), (r * 0.88, r * 1.38), (r * 1.5, r * 0.66)], fill=BRUN + (255,), width=max(3, int(r * 0.22)), joint="curve")
+    im.alpha_composite(g, (int(x - r), int(y - r)))
+
+def bouton_or(im, xc, y, txt, f, h, ancre="m", pad=56):
+    w = int(largeur(txt, f, 3) + 2 * pad + h * 0.6)
+    x0 = int(xc - w / 2) if ancre == "m" else int(xc)
+    m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], radius=h // 2, fill=255)
+    b = remplir_or(m, 12); dr = ImageDraw.Draw(b)
+    dr.rounded_rectangle([3, 3, w - 4, h - 4], radius=h // 2 - 3, outline=(255, 244, 200, 160), width=2)
+    texte(dr, pad, h / 2, txt, f, BRUN, track=3, ancre="l")
+    xa = pad + largeur(txt, f, 3) + h * 0.22; ya = h / 2; t = h * 0.16
+    dr.line([(xa, ya), (xa + h * 0.34, ya)], fill=BRUN, width=max(3, h // 18))
+    dr.polygon([(xa + h * 0.34 + t * 0.2, ya), (xa + h * 0.34 - t * 0.9, ya - t), (xa + h * 0.34 - t * 0.9, ya + t)], fill=BRUN)
+    b2, mg = ombre(b, rayon=14, decal=(0, 10), opacite=160)
+    im.alpha_composite(b2, (x0 - mg, int(y - h / 2) - mg))
     return w
+
+def centrer(im, calque, cx, cy):
+    im.alpha_composite(calque, (int(cx - calque.width / 2), int(cy - calque.height / 2)))
+
+def reflet(calque, hauteur=0.32, opacite=0.22):
+    """Reflet sur une surface brillante, qui s'efface vers le bas."""
+    r = calque.transpose(Image.FLIP_TOP_BOTTOM)
+    h = int(r.height * hauteur); r = r.crop((0, 0, r.width, h))
+    a = np.array(r.split()[-1], float)
+    a *= (np.linspace(opacite, 0, h) ** 1.4)[:, None] / max(opacite, 1e-6) * opacite
+    r.putalpha(Image.fromarray(a.astype("uint8")))
+    return r.filter(ImageFilter.GaussianBlur(1.2))
+
+def scene(W, H, sol, seed=1):
+    """Fond studio : mur sombre éclairé en douche chaude, sol brillant, courbes de niveau dorées très discrètes."""
+    yy, xx = np.mgrid[0:H, 0:W].astype(float)
+    mur = np.array((40, 35, 31)); bord = np.array((12, 11, 10))
+    d = np.sqrt(((xx - W * 0.5) / (W * 0.62)) ** 2 + ((yy - sol * 0.62) / (H * 0.62)) ** 2)
+    img = mur * (1 - np.clip(d, 0, 1)[..., None] ** 1.25) + bord * np.clip(d, 0, 1)[..., None] ** 1.25
+    spot = np.exp(-(((xx - W * 0.5) / (W * 0.33)) ** 2 + ((yy - sol * 0.72) / (H * 0.28)) ** 2))
+    img += np.array((48, 34, 16)) * spot[..., None]
+    k = yy > sol
+    img[k] = img[k] * 0.62 + np.array((10, 9, 8)) * 0.38
+    img += np.random.default_rng(seed).standard_normal((H, W, 1)) * 2
+    im = Image.fromarray(np.clip(img, 0, 255).astype("uint8"), "RGB").convert("RGBA")
+    lay = Image.new("RGBA", (W, H)); dr = ImageDraw.Draw(lay)
+    t = np.linspace(0, 2 * np.pi, 360)
+    for cx, cy, sc in ((W * 0.04, H * 0.02, 1.0), (W * 0.98, sol * 0.98, 0.9)):
+        for q in range(1, 17):
+            rr = 1 + 0.07 * np.sin(2 * t + 1) + 0.03 * np.sin(5 * t)
+            pts = list(zip(cx + q * 42 * sc * rr * np.cos(t), cy + q * 32 * sc * rr * np.sin(t)))
+            dr.line(pts + [pts[0]], fill=(214, 168, 84, 16 if q % 4 else 30), width=2)
+    dr.line([(0, sol), (W, sol)], fill=(214, 168, 84, 40), width=2)
+    return Image.alpha_composite(im, lay)
+
+def poser(im, calque, x, y_sol, refl=True):
+    """Pose un calque (ombre comprise) de sorte que son pied touche la ligne de sol."""
+    a = np.array(calque.split()[-1]); rows = np.where(a.max(axis=1) > 200)[0]
+    bas = rows.max() if len(rows) else calque.height
+    y = int(y_sol - bas)
+    if refl:
+        r = reflet(calque.crop((0, 0, calque.width, bas)))
+        im.alpha_composite(r, (int(x), int(y_sol + 4)))
+    im.alpha_composite(calque, (int(x), y))
+
+def degrade_texte(im, x, y, txt, f, track=0, ancre="m"):
+    """Texte doré (rempli du dégradé métallique)."""
+    w = int(largeur(txt, f, track)) + 8; h = int(f.size * 1.4)
+    m = Image.new("L", (w, h), 0); texte(ImageDraw.Draw(m), 4, h / 2, txt, f, 255, track, ancre="l")
+    g = remplir_or(m, 0)
+    x0 = x - w / 2 if ancre == "m" else (x if ancre == "l" else x - w)
+    im.alpha_composite(g, (int(x0), int(y - h / 2)))
+
+ATOUTS = ["16 métiers miniers, de la géologie à la finance",
+          "255 prompts prêts à l'emploi",
+          "La méthode CADRE, pas à pas",
+          "Aucune compétence en programmation requise",
+          "430 questions corrigées pour progresser",
+          "Données protégées, résultats vérifiés"]
+
+def panneau_bonus(im, x, y, w, h, apercus, cartes_w, titre_size=40):
+    m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], radius=26, fill=255)
+    p = Image.new("RGBA", (w, h), (24, 21, 18, 235)); p.putalpha(m.point(lambda v: v * 235 // 255))
+    im.alpha_composite(p, (x, y))
+    bord = Image.new("L", (w, h), 0); ImageDraw.Draw(bord).rounded_rectangle([0, 0, w - 1, h - 1], radius=26, outline=255, width=3)
+    im.alpha_composite(remplir_or(bord, 10), (x, y))
+    return x, y
 
 # ------------------------------------------------------------------ vignette carrée
 def vignette(apercus):
-    W = H = 1800
-    im = fond(W, H)
+    W = H = 1800; SOL = 1090
+    im = scene(W, H, SOL)
     dr = ImageDraw.Draw(im)
-    texte(dr, W / 2, 92, "LA COLLECTION COMPLÈTE EN 3 TOMES", police(F_REG, 34), OR_, track=9)
-    texte(dr, W / 2, 196, "La Mine augmentée", police(F_REG, 132), CREME)
-    texte(dr, W / 2, 296, "Maîtriser Claude et l'intelligence artificielle générative", police(F_ITA, 48), (228, 216, 196))
-    texte(dr, W / 2, 352, "dans les métiers et les processus miniers", police(F_ITA, 48), (228, 216, 196))
-    # trois livres, recto sur verso
+    degrade_texte(im, W / 2, 78, "LA COLLECTION COMPLÈTE EN 3 TOMES", police(F_BOLD, 34), track=10)
+    texte(dr, W / 2, 176, "La Mine augmentée", police(F_REG, 138), CREME)
+    texte(dr, W / 2, 284, "Faites de l'intelligence artificielle", police(F_ITA, 56), (236, 222, 198))
+    texte(dr, W / 2, 346, "votre meilleur atout dans les métiers miniers", police(F_ITA, 56), (236, 222, 198))
     for i, t in enumerate((1, 2, 3)):
-        p = paire(t, 372, decal=(0.47, 0.25))
+        p = paire(t, 352, decal=(0.47, 0.25))
         cx = 318 + i * 586
-        im.alpha_composite(p, (int(cx - p.width / 2 + 6), 392 + (0 if i == 1 else 14)))
+        poser(im, p, cx - p.width / 2 + 6, SOL - (14 if i == 1 else 0))
     dr = ImageDraw.Draw(im)
+    # atouts
+    y0 = 1182
+    for k, a in enumerate(ATOUTS):
+        col, row = k % 2, k // 2
+        x = 110 + col * 840; y = y0 + row * 66
+        puce_or(im, x, y, 20)
+        texte(ImageDraw.Draw(im), x + 40, y, a, police(F_REG, 40), CREME, ancre="l")
     # bonus Excel
-    yb = 1318
-    wr = ruban(dr, 70, yb, "BONUS OFFERT", police(F_BOLD, 34), VERT + (255,), (255, 255, 255))
-    texte(dr, 70 + wr + 24, yb, "3 classeurs Excel de travail, prêts à l'emploi", police(F_REG, 44), CREME, ancre="l")
-    for i, t in enumerate((1, 2, 3)):
-        c = carte_excel(apercus[t], t, 520)
-        c, m = ombre(c.rotate((-2, 0, 2)[i], Image.BICUBIC, expand=True), rayon=16, decal=(8, 12))
-        im.alpha_composite(c, (int(40 + i * 580 - m + 10), 1360 - m + 8))
+    by, bh = 1388, 246
+    panneau_bonus(im, 70, by, W - 140, bh, apercus, 0)
     dr = ImageDraw.Draw(im)
-    dr.line([(70, 1700), (W - 70, 1700)], fill=OR_ + (140,), width=2)
-    texte(dr, 70, 1748, "VERDI IMBOLE", police(F_REG, 40), CREME, track=10, ancre="l")
-    texte(dr, W - 70, 1748, "3 tomes · 43 chapitres · 430 questions corrigées · 255 prompts", police(F_REG, 34), OR_, ancre="r")
-    p = pastille(128)
-    im.alpha_composite(p, (W - p.width + 26, -6))
+    degrade_texte(im, 118, by + 62, "BONUS OFFERT", police(F_BOLD, 40), track=8, ancre="l")
+    texte(dr, 118, by + 128, "3 classeurs Excel de travail", police(F_REG, 50), CREME, ancre="l")
+    texte(dr, 118, by + 184, "prêts à l'emploi, un par tome", police(F_ITA, 40), (214, 200, 176), ancre="l")
+    for i, t in enumerate((1, 2, 3)):
+        c = carte_excel(apercus[t], t, 300)
+        c, m = ombre(c.rotate((6, 0, -6)[i], Image.BICUBIC, expand=True), rayon=12, decal=(6, 10))
+        centrer(im, c, 980 + i * 270, by + bh / 2 + (6 if i != 1 else -4))
+    bouton_or(im, W / 2, 1712, "PROFITEZ DE L'OFFRE DE DÉCEMBRE", police(F_BOLD, 44), 96)
+    centrer(im, medaillon(146), 1600, 322)
     return im.convert("RGB")
 
 # ------------------------------------------------------------------ bannière
 def banniere(apercus):
-    W, H = 2106, 780
-    im = fond(W, H, seed=3)
+    W, H = 2106, 780; SOL = 640
+    im = scene(W, H, SOL, seed=3)
     dr = ImageDraw.Draw(im)
-    x0 = 74
-    texte(dr, x0, 92, "LA COLLECTION COMPLÈTE EN 3 TOMES", police(F_REG, 27), OR_, track=7, ancre="l")
-    texte(dr, x0, 182, "La Mine", police(F_REG, 118), CREME, ancre="l")
-    texte(dr, x0, 296, "augmentée", police(F_REG, 118), CREME, ancre="l")
-    texte(dr, x0, 392, "Maîtriser Claude et l'IA générative", police(F_ITA, 40), (228, 216, 196), ancre="l")
-    texte(dr, x0, 440, "dans les métiers et les processus miniers", police(F_ITA, 40), (228, 216, 196), ancre="l")
-    wr = ruban(dr, x0, 528, "BONUS", police(F_BOLD, 29), VERT + (255,), (255, 255, 255))
-    texte(dr, x0 + wr + 18, 528, "3 classeurs Excel de travail", police(F_REG, 36), CREME, ancre="l")
-    dr.line([(x0, 596), (x0 + 600, 596)], fill=OR_ + (140,), width=2)
-    texte(dr, x0, 640, "VERDI IMBOLE", police(F_REG, 32), CREME, track=8, ancre="l")
-    texte(dr, x0, 690, "3 tomes · 43 chapitres · 430 questions corrigées · 255 prompts", police(F_REG, 27), OR_, ancre="l")
+    x0 = 70
+    degrade_texte(im, x0, 74, "LA COLLECTION COMPLÈTE EN 3 TOMES", police(F_BOLD, 26), track=7, ancre="l")
+    texte(dr, x0, 158, "La Mine augmentée", police(F_REG, 100), CREME, ancre="l")
+    texte(dr, x0, 240, "Faites de l'IA votre meilleur atout", police(F_ITA, 44), (236, 222, 198), ancre="l")
+    texte(dr, x0, 290, "dans les métiers miniers", police(F_ITA, 44), (236, 222, 198), ancre="l")
+    for k, a in enumerate(ATOUTS[:4]):
+        y = 368 + k * 52
+        puce_or(im, x0 + 16, y, 16)
+        texte(ImageDraw.Draw(im), x0 + 46, y, a, police(F_REG, 33), CREME, ancre="l")
+    bouton_or(im, x0, 640, "PROFITEZ DE L'OFFRE", police(F_BOLD, 36), 80, ancre="l", pad=44)
     for i, t in enumerate((1, 2, 3)):
-        p = paire(t, 222, decal=(0.5, 0.2))
-        im.alpha_composite(p, (668 + i * 346, 112 + (0 if i == 1 else 18)))
+        p = paire(t, 214, decal=(0.47, 0.22))
+        poser(im, p, 762 + i * 300, SOL - (10 if i == 1 else 0))
+    # bonus Excel à droite
+    bx = 1948
+    degrade_texte(im, bx, 418, "BONUS OFFERT", police(F_BOLD, 28), track=6)
+    texte(ImageDraw.Draw(im), bx, 458, "3 classeurs Excel", police(F_REG, 32), CREME)
     for i, t in enumerate((3, 2, 1)):
-        c = carte_excel(apercus[t], t, 300)
-        c, m = ombre(c.rotate((4, 1.5, -1.5)[i], Image.BICUBIC, expand=True), rayon=12, decal=(7, 10))
-        im.alpha_composite(c, (1766 - m + i * 6, 292 - m + i * 128))
-    p = pastille(110)
-    im.alpha_composite(p, (W - p.width - 4, 4))
+        c = carte_excel(apercus[t], t, 210)
+        c, m = ombre(c.rotate((8, 0, -8)[i], Image.BICUBIC, expand=True), rayon=10, decal=(5, 8))
+        centrer(im, c, bx - 62 + i * 62, 590 + (8 if i != 1 else 0))
+    centrer(im, medaillon(124), bx, 196)
     return im.convert("RGB")
 
 if __name__ == "__main__":
     ap = apercus_excel()
-    v = vignette(ap); v.save(OUT / "vignette_carree.png", optimize=True); v.save(OUT / "vignette_carree.jpg", quality=93)
-    b = banniere(ap); b.save(OUT / "banniere.png", optimize=True); b.save(OUT / "banniere.jpg", quality=93)
+    v = vignette(ap); v.save(OUT / "vignette_carree.png", optimize=True); v.save(OUT / "vignette_carree.jpg", quality=94)
+    b = banniere(ap); b.save(OUT / "banniere.png", optimize=True); b.save(OUT / "banniere.jpg", quality=94)
     b.resize((702, 260), Image.LANCZOS).save(OUT / "banniere_702x260.png", optimize=True)
     print("Visuels produits dans", OUT)
