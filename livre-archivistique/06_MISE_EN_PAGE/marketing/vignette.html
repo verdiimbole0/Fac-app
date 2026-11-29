@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="mockup.css">
+<style>
+.canvas { width: 1200px; height: 1200px; }
+.top { position: absolute; left: 0; right: 0; top: 34px; text-align: center; font: 800 25px "Montserrat"; letter-spacing: .16em; }
+.top span { color: var(--mout); }
+.bonus { position: absolute; left: 40px; top: 1080px; width: 640px; font: 800 30px "Montserrat"; line-height: 1.15; }
+.bonus small { display: block; font: 600 19px "Montserrat"; color: var(--past); letter-spacing: .03em; margin-top: 4px; }
+.bonus .tag { display: inline-block; background: var(--xl); color: white; border-radius: 8px; padding: 3px 12px; font: 900 20px "Montserrat"; letter-spacing: .12em; margin-right: 10px; vertical-align: 4px; }
+</style></head><body>
+<div class="canvas">
+  <div class="glow" style="left:330px;top:40px;width:900px;height:900px"></div>
+  <div class="stripe" style="top:0"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="stripe" style="bottom:0"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="top">LE LIVRE <span>+</span> 10 MODÈLES EXCEL <span>OFFERTS</span></div>
+
+  <!-- verso (derrière) -->
+  <div class="shadow" style="left:70px;top:770px;width:470px;height:60px"></div>
+  <div class="scene" style="left:60px;top:118px;width:470px;height:665px">
+    <div class="book right" style="--depth:30px;--half:15px;--spinefs:12px;width:470px;height:665px;transform:rotateY(-24deg) rotateZ(-2.5deg)">
+      <div class="pages"></div>
+      <div class="spine"><b>L'ARCHIVISTIQUE · <em>VERDI IMBOLE</em></b></div>
+      <div class="face"><img src="../../03_ILLUSTRATIONS/couverture/couverture_arriere.png"></div>
+    </div>
+  </div>
+
+  <!-- recto (devant) -->
+  <div class="shadow" style="left:500px;top:840px;width:560px;height:70px"></div>
+  <div class="scene" style="left:520px;top:96px;width:540px;height:764px">
+    <div class="book left" style="--depth:36px;--half:18px;--spinefs:15px;width:540px;height:764px;transform:rotateY(18deg)">
+      <div class="spine"><b>L'ARCHIVISTIQUE · <em>VERDI IMBOLE</em></b></div>
+      <div class="pages"></div>
+      <div class="face"><img src="../../03_ILLUSTRATIONS/couverture/couverture_avant.png"></div>
+    </div>
+  </div>
+
+  <!-- bonus Excel -->
+  <div class="xlcard" style="left:44px;top:760px;width:430px;transform:rotate(-6deg)"><div class="bar"><span class="x">X</span>Annexe_H_Diagnostic.xlsx</div><img class="shot" src="xl_h.png" style="height:200px;object-fit:cover;object-position:top"></div>
+  <div class="xlcard" style="left:150px;top:820px;width:500px;transform:rotate(2deg)"><div class="bar"><span class="x">X</span>Annexe_J_Checklist_controle_interne.xlsx</div><img class="shot" src="xl_j.png" style="height:150px;object-fit:cover;object-position:top"></div>
+  <div class="xlcard" style="left:90px;top:900px;width:560px;transform:rotate(-1.5deg)"><div class="bar"><span class="x">X</span>Annexe_C_Registre_de_suivi.xlsx</div><img class="shot" src="xl_c.png"></div>
+  <div class="bonus"><span class="tag">BONUS</span>10 modèles Excel<small>registres, plan de classement, PV, checklist…</small></div>
+
+  <!-- remise -->
+  <div class="badge" style="left:880px;top:868px;width:270px;height:270px;--b1:21px;--b2:96px;--b3:19px">
+    <div class="t1">OFFRE SPÉCIALE</div><div class="pct">-53%</div><div class="t2">LIVRE + BONUS</div>
+  </div>
+</div></body></html>

@@ -1,0 +1,61 @@
+@font-face { font-family: "Montserrat"; font-weight: 400; src: url("../fonts/MontserratRegular.ttf"); }
+@font-face { font-family: "Montserrat"; font-weight: 500; src: url("../fonts/MontserratMedium.ttf"); }
+@font-face { font-family: "Montserrat"; font-weight: 600; src: url("../fonts/MontserratSemiBold.ttf"); }
+@font-face { font-family: "Montserrat"; font-weight: 700; src: url("../fonts/MontserratBold.ttf"); }
+@font-face { font-family: "Montserrat"; font-weight: 800; src: url("../fonts/MontserratExtraBold.ttf"); }
+@font-face { font-family: "Montserrat"; font-weight: 900; src: url("../fonts/MontserratBlack.ttf"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 400; src: url("../fonts/SourceSans3Regular.ttf"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 600; src: url("../fonts/SourceSans3SemiBold.ttf"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 400; font-style: italic; src: url("../fonts/SourceSans3RegularItalic.ttf"); }
+
+:root { --navy:#0A1E3F; --navyd:#06132B; --navy2:#1F3A68; --past:#DCE9F7; --pmid:#8FB4E0;
+        --mout:#D9A520; --ocre:#A8761A; --orange:#E07B39; --bord:#7B1E30; --cream:#FFF4DC; --xl:#1D6F42; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--navy); }
+.canvas { position: relative; overflow: hidden; color: white; font-family: "Montserrat", sans-serif;
+  background: radial-gradient(ellipse at 62% 42%, #24406E 0%, #0E2448 38%, var(--navyd) 78%); }
+.glow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,140,.55) 0%, rgba(224,123,57,.22) 38%, rgba(10,30,63,0) 70%); }
+.stripe { position: absolute; left: 0; right: 0; height: 10px; display: flex; }
+.stripe i { flex: 1; } .stripe i:nth-child(1){background:var(--navy2)} .stripe i:nth-child(2){background:var(--pmid)}
+.stripe i:nth-child(3){background:var(--mout)} .stripe i:nth-child(4){background:var(--orange)} .stripe i:nth-child(5){background:var(--bord)}
+
+/* ---- livre 3D ---- */
+.scene { position: absolute; perspective: 2200px; }
+.book { position: absolute; transform-style: preserve-3d; }
+.book .face { position: absolute; inset: 0; transform: translateZ(var(--half)); border-radius: 2px 6px 6px 2px; overflow: hidden;
+  box-shadow: inset 6px 0 10px rgba(0,0,0,.35), inset -1px 0 0 rgba(255,255,255,.15); }
+.book .face img { width: 100%; height: 100%; display: block; }
+.book .face::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.10) 55%, rgba(255,255,255,0) 70%); }
+.book .spine { position: absolute; top: 0; height: 100%; width: var(--depth);
+  background: linear-gradient(90deg, #06132B, #14305C 45%, #0A1E3F); }
+.book.left .spine { left: 0; transform-origin: left center; transform: translateZ(var(--half)) rotateY(-90deg); }
+.book.right .spine { right: 0; transform-origin: right center; transform: translateZ(var(--half)) rotateY(90deg); }
+.book .spine b { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) rotate(90deg); white-space: nowrap;
+  font: 800 var(--spinefs, 13px) "Montserrat"; letter-spacing: .25em; color: white; }
+.book .spine b em { font-style: normal; color: var(--mout); }
+.book .pages { position: absolute; top: 4px; bottom: 4px; width: var(--depth);
+  background: repeating-linear-gradient(90deg, #f4efe4 0 2px, #ddd5c4 2px 3px); }
+.book.left .pages { right: 0; transform-origin: right center; transform: translateZ(var(--half)) rotateY(90deg); }
+.book.right .pages { left: 0; transform-origin: left center; transform: translateZ(var(--half)) rotateY(-90deg); }
+.shadow { position: absolute; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.55), rgba(0,0,0,0) 70%); filter: blur(6px); }
+
+/* ---- cartes Excel ---- */
+.xlcard { position: absolute; background: white; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08); }
+.xlcard .bar { height: 34px; background: var(--xl); display: flex; align-items: center; padding: 0 10px; gap: 8px;
+  font: 700 13px "Montserrat"; color: white; letter-spacing: .01em; white-space: nowrap; overflow: hidden; }
+.xlcard .bar .x { flex: none; width: 22px; height: 22px; border-radius: 5px; background: white; color: var(--xl);
+  font: 900 14px/22px "Montserrat"; text-align: center; }
+.xlcard .shot { display: block; width: 100%; }
+
+/* ---- pastille de remise ---- */
+.badge { position: absolute; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #F29A5E, var(--orange) 45%, #C25A1F);
+  box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 0 0 7px rgba(255,255,255,.95), 0 0 0 12px var(--bord); color: white; text-align: center; }
+.badge .t1 { font: 800 var(--b1, 20px) "Montserrat"; letter-spacing: .14em; }
+.badge .pct { font: 900 var(--b2, 86px)/0.95 "Montserrat"; letter-spacing: -.03em; text-shadow: 0 3px 0 rgba(123,30,48,.55); }
+.badge .t2 { font: 800 var(--b3, 18px) "Montserrat"; letter-spacing: .08em; background: var(--bord); padding: 4px 12px; border-radius: 20px; margin-top: 6px; }
+
+.pill { display: inline-block; border: 2px solid var(--pmid); border-radius: 30px; padding: 6px 16px; font: 600 17px "Montserrat"; color: white; margin: 0 8px 10px 0; background: rgba(31,58,104,.55); }
+.cta { display: inline-block; background: var(--mout); color: var(--navy); font: 800 22px "Montserrat"; padding: 16px 30px; border-radius: 40px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.35); letter-spacing: .02em; }
