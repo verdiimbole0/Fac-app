@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+  :root { --navy:#0A1E3F; --navy2:#1F3A68; --past:#BFD3EC; --pastm:#8FB4E0; --mout:#D9A520; --or:#E07B39; --bord:#7B1E30; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1404px; height: 520px; overflow: hidden; }
+  body { font-family: "Montserrat", sans-serif; color: white; position: relative;
+    background:
+      radial-gradient(520px 420px at 80% 42%, rgba(224,123,57,.22), rgba(224,123,57,0) 70%),
+      linear-gradient(100deg, #06132B 0%, #0A1E3F 45%, #13325F 100%); }
+  .rays { position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 80% 42%, rgba(242,199,102,.06) 0deg 4deg, rgba(0,0,0,0) 4deg 14deg); mask-image: radial-gradient(560px 460px at 80% 42%, #000 0%, transparent 78%); }
+  .stripe { position: absolute; left: 0; width: 100%; height: 7px; display: flex; }
+  .stripe i { flex: 1; } .stripe i:nth-child(1){background:var(--navy2)} .stripe i:nth-child(2){background:var(--pastm)} .stripe i:nth-child(3){background:var(--mout)} .stripe i:nth-child(4){background:var(--or)} .stripe i:nth-child(5){background:var(--bord)}
+  .diag { position: absolute; left: 772px; top: -40px; width: 12px; height: 640px; transform: rotate(14deg); background: linear-gradient(var(--mout), var(--or) 50%, var(--bord)); opacity: .9; }
+
+  .txt { position: absolute; left: 64px; top: 54px; width: 600px; }
+  .kicker { font-weight: 800; font-size: 16px; letter-spacing: .34em; color: var(--mout); }
+  h1 { margin-top: 16px; font-weight: 300; font-size: 54px; line-height: 1.04; letter-spacing: -.005em; }
+  h1 b { font-weight: 800; display: inline-block; position: relative; }
+  h1 b::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 10px; background: var(--mout); opacity: .35; border-radius: 3px; z-index: -1; }
+  .sub { margin-top: 18px; font-family: "Source Sans 3", sans-serif; font-size: 23px; line-height: 1.35; color: #EAF1FA; }
+  .sub strong { color: var(--mout); font-weight: 700; }
+  .chips { display: flex; gap: 10px; margin-top: 22px; }
+  .chip { border: 2px solid rgba(143,180,224,.7); border-radius: 30px; padding: 6px 14px; font-weight: 700; font-size: 14.5px; letter-spacing: .02em; color: #DCE9F7; white-space: nowrap; }
+  .chip b { color: var(--mout); }
+  .cta { display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; padding: 15px 28px; border-radius: 40px;
+    background: linear-gradient(90deg, #F2C94C, #D9A520 55%, #E07B39); color: var(--navy); font-weight: 800; font-size: 19px; letter-spacing: .04em;
+    box-shadow: 0 12px 28px rgba(224,123,57,.35), inset 0 2px 0 rgba(255,255,255,.45); }
+  .cta span { font-size: 24px; line-height: 0; }
+
+  .scene { position: absolute; inset: 0; perspective: 1600px; }
+  .book { position: absolute; transform-style: preserve-3d; }
+  .book img { display: block; width: 100%; border-radius: 2px 5px 5px 2px; }
+  .back { left: 800px; top: 60px; width: 272px; transform: rotateY(16deg) rotateZ(-4deg); }
+  .back img { box-shadow: 0 20px 40px rgba(0,0,0,.55); filter: brightness(.96); }
+  .front { left: 1006px; top: 44px; width: 304px; transform: rotateY(-17deg) rotateZ(1.5deg); }
+  .front img { box-shadow: 0 30px 50px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.08); }
+  .front .gloss { position: absolute; inset: 0; border-radius: 2px 5px 5px 2px; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.10) 18%, rgba(255,255,255,0) 32%); }
+  .front .hinge { position: absolute; left: 5px; top: 0; bottom: 0; width: 5px; background: linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.12), rgba(0,0,0,0)); }
+  .shadow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,0)); }
+
+  .win { position: absolute; left: 742px; top: 338px; width: 246px; background: #fff; border-radius: 9px; overflow: hidden; transform: rotate(-6deg);
+    box-shadow: 0 18px 36px rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.4); }
+  .win .bar { height: 24px; background: linear-gradient(#21447a, #1F3A68); display: flex; align-items: center; padding: 0 9px; gap: 5px; font-weight: 700; font-size: 11.5px; color: #EAF1FA; }
+  .win .bar i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .win img { display: block; width: 100%; }
+  .bonus { position: absolute; left: 736px; top: 298px; transform: rotate(-6deg); background: var(--navy2); border-left: 5px solid var(--mout);
+    border-radius: 9px; padding: 7px 14px; font-weight: 800; font-size: 15px; letter-spacing: .05em; box-shadow: 0 10px 20px rgba(0,0,0,.4); }
+  .bonus span { color: var(--mout); }
+
+  .tag { position: absolute; right: 8px; top: 8px; width: 196px; height: 206px; transform: rotate(13deg); filter: drop-shadow(0 16px 18px rgba(0,0,0,.55)); }
+</style></head>
+<body>
+<div class="rays"></div>
+<div class="diag"></div>
+<div class="stripe" style="top:0"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="stripe" style="bottom:0"><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="txt">
+  <div class="kicker">MANUEL PROFESSIONNEL + BONUS EXCEL</div>
+  <h1>Vos archives,<br><b>enfin maîtrisées.</b></h1>
+  <div class="sub">La méthode complète pour <strong>organiser, protéger et retrouver</strong> chaque document, avec 10 modèles Excel prêts à l'emploi.</div>
+  <div class="chips"><div class="chip"><b>10</b> chapitres</div><div class="chip"><b>10</b> cas pratiques</div><div class="chip"><b>60</b> QCM corrigés</div><div class="chip"><b>10</b> modèles Excel</div></div>
+  <div class="cta">PROFITER DE L'OFFRE <span>›</span></div>
+</div>
+
+<div class="shadow" style="left:770px;top:440px;width:320px;height:50px"></div>
+<div class="shadow" style="left:990px;top:470px;width:360px;height:56px"></div>
+<div class="scene">
+  <div class="book back"><img src="verso_promo.png"></div>
+  <div class="book front"><img src="recto_promo.png"><div class="hinge"></div><div class="gloss"></div></div>
+</div>
+<div class="win"><div class="bar"><i style="background:#E07B39"></i><i style="background:#D9A520"></i><i style="background:#8FB4E0"></i>&nbsp;Diagnostic.xlsx</div><img src="shot_diagnostic.png"></div>
+<div class="bonus"><span>+</span> 10 MODÈLES EXCEL</div>
+
+<svg class="tag" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".22" stop-color="#F2C94C"/><stop offset=".5" stop-color="#D9A520"/><stop offset=".72" stop-color="#B07D14"/><stop offset="1" stop-color="#F0C75A"/></linearGradient>
+    <linearGradient id="gold2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5F0C"/><stop offset="1" stop-color="#5E3F06"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path d="M200 8 C 170 40, 150 60, 196 92" fill="none" stroke="#E9D9B0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M200 8 C 235 38, 250 62, 204 92" fill="none" stroke="#D7C390" stroke-width="5" stroke-linecap="round"/>
+  <path d="M200 60 L322 130 Q336 138 336 156 L336 382 Q336 404 314 404 L86 404 Q64 404 64 382 L64 156 Q64 138 78 130 Z" fill="url(#gold2)" transform="translate(4 6)"/>
+  <path d="M200 60 L322 130 Q336 138 336 156 L336 382 Q336 404 314 404 L86 404 Q64 404 64 382 L64 156 Q64 138 78 130 Z" fill="url(#gold)"/>
+  <path d="M200 74 L314 140 Q324 146 324 160 L324 376 Q324 392 308 392 L92 392 Q76 392 76 376 L76 160 Q76 146 86 140 Z" fill="none" stroke="#7A5208" stroke-width="2.4" stroke-dasharray="7 6" opacity=".55"/>
+  <circle cx="200" cy="112" r="15" fill="#0A1E3F"/><circle cx="200" cy="112" r="15" fill="none" stroke="#8A5F0C" stroke-width="4"/>
+  <path d="M80 300 L320 180 L320 205 L80 325 Z" fill="url(#sheen)" opacity=".7"/>
+  <text x="200" y="182" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="25" letter-spacing="4" fill="#3E2A04">OFFRE</text>
+  <text x="200" y="212" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="25" letter-spacing="4" fill="#3E2A04">SPÉCIALE</text>
+  <text x="196" y="318" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="104" letter-spacing="-3" fill="#0A1E3F">-53%</text>
+  <text x="200" y="364" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="23" letter-spacing="5" fill="#7B1E30">DE RÉDUCTION</text>
+</svg>
+</body></html>

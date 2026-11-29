@@ -589,12 +589,12 @@ def annexe_G():
     refs = lists_sheet(wb, {"Suspension": ["Non", "Oui"], "Mode de destruction": ["Broyage interne", "Prestataire certifié", "Effacement sécurisé", "Destruction physique du support"], "Unités": ["ml", "Go", "boîtes"]})
     ws = wb.create_sheet("Procès-verbal", 1)
     H = ["Cote", "Intitulé", "Année début", "Année fin", "Volume", "Unité", "Référence du tableau de gestion", "Suspension (litige, audit, enquête) ?", "Contrôle"]
-    W = [22, 40, 9, 9, 8, 8, 22, 16, 20]
+    W = [22, 40, 13, 9, 8, 11, 22, 16, 20]
     banner(ws, "Procès-verbal de destruction", "Les documents décrits ont une DUA échue selon le tableau de gestion et ne font l'objet d'aucune suspension.", len(H), "G")
-    label(ws, "A5", "PV n°"); label(ws, "C5", "Tableau de gestion (version)", merge_to=4); label(ws, "F5", "Date de destruction", merge_to=7); ws["G5"].number_format = "dd/mm/yyyy"
-    label(ws, "A6", "Mode de destruction"); dv_list(ws, "B6", refs["Mode de destruction"]); label(ws, "C6", "Prestataire et n° de certificat", merge_to=7)
-    label(ws, "A7", "Lieu"); label(ws, "C7", "Volume total (ml)", merge_to=4); ws["D7"].value = '=SUMIF(F10:F49,"ml",E10:E49)'; ws["D7"].fill = fill(MOUTL)
-    label(ws, "F7", "Lignes bloquées", merge_to=7); ws["G7"].value = '=COUNTIF(H10:H49,"Oui")'; ws["G7"].fill = fill(MOUTL)
+    label(ws, "A5", "PV n°"); label(ws, "C5", "Version du tableau", merge_to=4); label(ws, "F5", "Date", merge_to=7); ws["G5"].number_format = "dd/mm/yyyy"
+    label(ws, "A6", "Mode de destruction"); dv_list(ws, "B6", refs["Mode de destruction"]); label(ws, "C6", "Prestataire, certificat", merge_to=7)
+    label(ws, "A7", "Lieu"); label(ws, "C7", "Volume (ml)", merge_to=4); ws["D7"].value = '=SUMIF(F10:F49,"ml",E10:E49)'; ws["D7"].fill = fill(MOUTL)
+    label(ws, "F7", "Bloquées", merge_to=7); ws["G7"].value = '=COUNTIF(H10:H49,"Oui")'; ws["G7"].fill = fill(MOUTL)
     header_row(ws, 9, H, W)
     r0, r1 = 10, 49
     for r in range(r0, r1 + 1):
@@ -618,7 +618,7 @@ def annexe_G():
     print_setup(ws, title_rows="9:9")
     footer_note(ws, s + 7, len(H))
     def ex(e):
-        e["B5"] = "2027-01"; e["D5"] = "v1.2 du 15/06/2026"; e["G5"] = dt.date(2027, 3, 4); e["B6"] = "Prestataire certifié"; e["D6"] = "Société fictive, certificat n° 4471"; e["B7"] = "Locaux du prestataire"
+        e["B5"] = "2027-01"; e["D5"] = "v1.2"; e["G5"] = dt.date(2027, 3, 4); e["B6"] = "Prestataire certifié"; e["D6"] = "Société fictive, certificat n° 4471"; e["B7"] = "Locaux du prestataire"
         rows = [("HOR/02.03/2014/0001", "Factures fournisseurs, exercice 2014", 2014, 2014, 1, "ml", "02.03 · DUA 10 ans · D", "Non"),
                 ("HOR/02.03/2015/0001", "Factures fournisseurs, exercice 2015", 2015, 2015, 1, "ml", "02.03 · DUA 10 ans · D", "Non"),
                 ("HOR/02.03/2016/0001", "Factures fournisseurs, exercice 2016", 2016, 2016, 1, "ml", "02.03 · DUA 10 ans · D", "Non"),
@@ -683,9 +683,9 @@ def annexe_H():
     for k in range(3):
         ws.unmerge_cells(start_row=s + k, start_column=2, end_row=s + k, end_column=3)
         ws.merge_cells(start_row=s + k, start_column=1, end_row=s + k, end_column=3)
-    ch = BarChart(); ch.type = "bar"; ch.style = 10; ch.title = "Niveau de risque par domaine"; ch.y_axis.scaling.min = 0; ch.y_axis.scaling.max = 5
+    ch = BarChart(); ch.type = "bar"; ch.style = 10; ch.title = "Niveau de risque par domaine"; ch.y_axis.scaling.min = 0; ch.y_axis.scaling.max = 5; ch.y_axis.majorUnit = 1; ch.y_axis.delete = False; ch.x_axis.delete = False
     ch.add_data(Reference(ws, min_col=4, min_row=8, max_row=r1), titles_from_data=True); ch.set_categories(Reference(ws, min_col=1, min_row=r0, max_row=r1))
-    ch.legend = None; ch.height = 7.2; ch.width = 17
+    ch.legend = None; ch.height = 7.2; ch.width = 12.8
     ch.series[0].graphicalProperties.solidFill = ORANGE; ch.series[0].graphicalProperties.line.solidFill = ORANGE
     ws.add_chart(ch, f"F{s}")
     ws.freeze_panes = "B9"
@@ -707,9 +707,9 @@ def annexe_H():
     copy_as_example(wb, "Diagnostic", ex)
     # le graphique n'est pas recopié par copy_worksheet : on l'ajoute à l'exemple
     ex = wb["Exemple Horizon"]
-    ch2 = BarChart(); ch2.type = "bar"; ch2.style = 10; ch2.title = "Niveau de risque par domaine"; ch2.y_axis.scaling.min = 0; ch2.y_axis.scaling.max = 5
+    ch2 = BarChart(); ch2.type = "bar"; ch2.style = 10; ch2.title = "Niveau de risque par domaine"; ch2.y_axis.scaling.min = 0; ch2.y_axis.scaling.max = 5; ch2.y_axis.majorUnit = 1; ch2.y_axis.delete = False; ch2.x_axis.delete = False
     ch2.add_data(Reference(ex, min_col=4, min_row=8, max_row=r1), titles_from_data=True); ch2.set_categories(Reference(ex, min_col=1, min_row=r0, max_row=r1))
-    ch2.legend = None; ch2.height = 7.2; ch2.width = 17
+    ch2.legend = None; ch2.height = 7.2; ch2.width = 12.8
     ch2.series[0].graphicalProperties.solidFill = ORANGE; ch2.series[0].graphicalProperties.line.solidFill = ORANGE
     ex.add_chart(ch2, f"F{s}"); ex.page_setup.fitToHeight = 1
     finish(wb, "Annexe_H_Fiche_de_diagnostic_archivistique", "Diagnostic")

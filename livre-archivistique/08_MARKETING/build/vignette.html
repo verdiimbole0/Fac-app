@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+  :root { --navy:#0A1E3F; --navyd:#06132B; --navy2:#1F3A68; --past:#BFD3EC; --pastm:#8FB4E0; --mout:#D9A520; --or:#E07B39; --bord:#7B1E30; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1600px; overflow: hidden; }
+  body { font-family: "Montserrat", sans-serif; color: white;
+    background:
+      radial-gradient(900px 700px at 62% 38%, rgba(224,123,57,.20), rgba(224,123,57,0) 70%),
+      radial-gradient(1200px 1100px at 50% 45%, #13325F 0%, #0A1E3F 55%, #050F24 100%); position: relative; }
+  .stripe { position: absolute; left: 0; width: 100%; height: 14px; display: flex; }
+  .stripe i { flex: 1; } .stripe i:nth-child(1){background:var(--navy2)} .stripe i:nth-child(2){background:var(--pastm)} .stripe i:nth-child(3){background:var(--mout)} .stripe i:nth-child(4){background:var(--or)} .stripe i:nth-child(5){background:var(--bord)}
+  /* rayons de lumière discrets */
+  .rays { position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 64% 40%, rgba(242,199,102,.055) 0deg 4deg, rgba(0,0,0,0) 4deg 14deg); mask-image: radial-gradient(800px 800px at 64% 40%, #000 0%, transparent 75%); }
+  /* frise de rayonnages */
+  .shelf { position: absolute; left: 0; right: 0; bottom: 14px; height: 120px; display: flex; align-items: flex-end; gap: 5px; padding: 0 0 0 0; opacity: .5; }
+  .shelf b { display: block; border-radius: 3px 3px 0 0; }
+  .shelfline { position: absolute; left: 0; right: 0; bottom: 14px; height: 6px; background: #1F3A68; opacity: .8; }
+
+  .kicker { position: absolute; top: 74px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 25px; letter-spacing: .42em; color: var(--mout); }
+  .headline { position: absolute; top: 118px; left: 0; right: 0; text-align: center; font-weight: 300; font-size: 50px; letter-spacing: .01em; color: #fff; }
+  .headline b { font-weight: 800; }
+
+  .scene { position: absolute; inset: 0; perspective: 2600px; }
+  .book { position: absolute; transform-style: preserve-3d; }
+  .book img.cover { display: block; width: 100%; border-radius: 3px 7px 7px 3px; }
+  .book .spine { position: absolute; top: 0; height: 100%; width: 34px; transform-origin: left center; }
+  .book .pages { position: absolute; top: 6px; height: calc(100% - 12px); width: 30px;
+     background: repeating-linear-gradient(90deg, #f7f3ea 0 2px, #e2dccd 2px 3px); transform-origin: left center; }
+  .shadow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.65), rgba(0,0,0,0)); }
+
+  /* verso : derrière, à gauche */
+  .back { left: 150px; top: 238px; width: 600px; transform: rotateY(16deg) rotateZ(-4deg); }
+  .back img.cover { box-shadow: 0 30px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); filter: brightness(.97); }
+  .back .pages { right: -30px; transform: rotateY(90deg); transform-origin: left center; left: 600px; }
+  /* recto : devant, à droite */
+  .front { left: 690px; top: 214px; width: 690px; transform: rotateY(-17deg) rotateZ(1.5deg); }
+  .front img.cover { box-shadow: 0 50px 90px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.08); }
+  .front .spine { left: 0; background: linear-gradient(90deg, #040c1d, #13305c 45%, #0a1e3f); transform: rotateY(90deg) translateZ(0); left: -34px; transform-origin: right center; }
+  .front .gloss { position: absolute; inset: 0; border-radius: 3px 7px 7px 3px; pointer-events: none;
+     background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.10) 18%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 100%); }
+  .front .hinge { position: absolute; left: 10px; top: 0; bottom: 0; width: 8px; background: linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.12), rgba(0,0,0,0)); }
+
+  /* bonus Excel */
+  .bonus { position: absolute; left: 40px; top: 1080px; width: 820px; height: 460px; }
+  .win { position: absolute; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.4); }
+  .win .bar { height: 38px; background: linear-gradient(#21447a, #1F3A68); display: flex; align-items: center; padding: 0 14px; gap: 8px; font-weight: 700; font-size: 17px; color: #EAF1FA; letter-spacing: .02em; }
+  .win .bar i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .win .bar .t { margin-left: 10px; }
+  .win img { display: block; width: 100%; }
+  .w1 { left: 10px; top: 60px; width: 500px; transform: rotate(-7deg); }
+  .w2 { left: 290px; top: 20px; width: 540px; transform: rotate(4deg); }
+
+  .bonuslabel { position: absolute; left: 905px; top: 1240px; display: flex; align-items: center; gap: 18px;
+     background: linear-gradient(90deg, #1F3A68, rgba(31,58,104,.0)); padding: 14px 30px 14px 18px; border-radius: 14px; border-left: 8px solid var(--mout); }
+  .bonuslabel .plus { font-weight: 800; font-size: 58px; line-height: 1; color: var(--mout); }
+  .bonuslabel .l1 { font-weight: 800; font-size: 30px; letter-spacing: .04em; }
+  .bonuslabel .l2 { font-weight: 500; font-size: 19px; color: var(--past); margin-top: 4px; }
+
+  .files { position: absolute; left: 925px; top: 1368px; display: grid; grid-template-columns: repeat(5, 74px); gap: 10px 26px; }
+  .file { position: relative; width: 74px; height: 90px; }
+  .file svg { position: absolute; inset: 0; }
+  .file span { position: absolute; left: 0; right: 0; bottom: 13px; text-align: center; font-weight: 800; font-size: 11px; color: #fff; letter-spacing: .08em; }
+  .file em { position: absolute; left: 0; right: 0; top: 28px; text-align: center; font-style: normal; font-weight: 800; font-size: 24px; color: var(--navy); }
+
+  /* étiquette dorée */
+  .tag { position: absolute; right: 60px; top: 120px; width: 400px; height: 420px; transform: rotate(13deg); filter: drop-shadow(0 26px 30px rgba(0,0,0,.55)); }
+</style></head>
+<body>
+<div class="rays"></div>
+<div class="stripe" style="top:0"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="stripe" style="bottom:0"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="shelfline"></div>
+<div class="shelf" id="shelf"></div>
+
+<div class="kicker">MANUEL PROFESSIONNEL</div>
+<div class="headline">Le guide complet <b>+ 10 modèles Excel</b></div>
+
+<div class="shadow" style="left:130px;top:1060px;width:660px;height:90px"></div>
+<div class="shadow" style="left:690px;top:1150px;width:760px;height:110px"></div>
+
+<div class="scene">
+  <div class="book back"><img class="cover" src="verso_promo.png"><div class="pages"></div></div>
+  <div class="book front"><div class="spine"></div><img class="cover" src="recto_promo.png"><div class="hinge"></div><div class="gloss"></div></div>
+</div>
+
+<div class="bonuslabel"><div class="plus">+</div><div><div class="l1">BONUS : 10 MODÈLES EXCEL</div><div class="l2">Listes déroulantes · calculs · alertes automatiques</div></div></div>
+<div class="bonus">
+  <div class="win w1"><div class="bar"><i style="background:#E07B39"></i><i style="background:#D9A520"></i><i style="background:#8FB4E0"></i><span class="t">Checklist.xlsx</span></div><img src="shot_checklist.png"></div>
+  <div class="win w2"><div class="bar"><i style="background:#E07B39"></i><i style="background:#D9A520"></i><i style="background:#8FB4E0"></i><span class="t">Diagnostic.xlsx</span></div><img src="shot_diagnostic.png"></div>
+</div>
+
+<div class="files" id="files"></div>
+
+<svg class="tag" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF1B8"/><stop offset=".22" stop-color="#F2C94C"/><stop offset=".5" stop-color="#D9A520"/>
+      <stop offset=".72" stop-color="#B07D14"/><stop offset="1" stop-color="#F0C75A"/></linearGradient>
+    <linearGradient id="gold2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5F0C"/><stop offset="1" stop-color="#5E3F06"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <!-- ficelle -->
+  <path d="M200 8 C 170 40, 150 60, 196 92" fill="none" stroke="#E9D9B0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M200 8 C 235 38, 250 62, 204 92" fill="none" stroke="#D7C390" stroke-width="5" stroke-linecap="round"/>
+  <!-- corps de l'étiquette -->
+  <path d="M200 60 L322 130 Q336 138 336 156 L336 382 Q336 404 314 404 L86 404 Q64 404 64 382 L64 156 Q64 138 78 130 Z" fill="url(#gold2)" transform="translate(4 6)"/>
+  <path d="M200 60 L322 130 Q336 138 336 156 L336 382 Q336 404 314 404 L86 404 Q64 404 64 382 L64 156 Q64 138 78 130 Z" fill="url(#gold)"/>
+  <path d="M200 74 L314 140 Q324 146 324 160 L324 376 Q324 392 308 392 L92 392 Q76 392 76 376 L76 160 Q76 146 86 140 Z" fill="none" stroke="#7A5208" stroke-width="2.4" stroke-dasharray="7 6" opacity=".55"/>
+  <circle cx="200" cy="112" r="15" fill="#0A1E3F"/><circle cx="200" cy="112" r="15" fill="none" stroke="#8A5F0C" stroke-width="4"/>
+  <path d="M80 300 L320 180 L320 205 L80 325 Z" fill="url(#sheen)" opacity=".7"/>
+  <text x="200" y="182" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="25" letter-spacing="4" fill="#3E2A04">OFFRE</text>
+  <text x="200" y="212" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="25" letter-spacing="4" fill="#3E2A04">SPÉCIALE</text>
+  <text x="196" y="318" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="104" letter-spacing="-3" fill="#0A1E3F">-53%</text>
+  <text x="200" y="364" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="23" letter-spacing="5" fill="#7B1E30">DE RÉDUCTION</text>
+</svg>
+
+<script>
+  // frise de rayonnages
+  const cols = ['#D9A520','#1A3563','#1A3563','#E07B39','#1A3563','#8FB4E0','#1A3563','#7B1E30','#1A3563'];
+  const sh = document.getElementById('shelf'); let k = 0, x = 0;
+  while (x < 1600) { const w = 22 + (k*7)%14, h = 50 + (k*13)%60; const b = document.createElement('b');
+    b.style.width = w+'px'; b.style.height = h+'px'; b.style.background = cols[k%9]; sh.appendChild(b); x += w+5; k++; }
+  // icônes des 10 fichiers
+  const f = document.getElementById('files');
+  'ABCDEFGHIJ'.split('').forEach((L,i) => {
+    const c = ['#D9A520','#E07B39','#7B1E30','#8FB4E0','#1F3A68'][i%5];
+    f.insertAdjacentHTML('beforeend', `<div class="file"><svg viewBox="0 0 92 112"><path d="M6 4 H62 L88 30 V104 Q88 108 84 108 H8 Q4 108 4 104 V8 Q4 4 8 4 Z" fill="#F4F8FD"/><path d="M62 4 V26 Q62 30 66 30 H88 Z" fill="#C9D9EE"/><rect x="4" y="74" width="84" height="34" rx="0" fill="${c}"/><path d="M4 74 H88 V104 Q88 108 84 108 H8 Q4 108 4 104 Z" fill="${c}"/></svg><em>${L}</em><span>XLSX</span></div>`);
+  });
+</script>
+</body></html>
