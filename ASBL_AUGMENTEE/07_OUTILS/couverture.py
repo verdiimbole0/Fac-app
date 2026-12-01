@@ -150,7 +150,8 @@ def page(body, bleed):
 </style></head><body><div class="c"><div class="in">{body}</div></div></body></html>"""
 
 
-def front(art):
+def front(art, auteur=True):
+    nom = 'Verdi Imbole' if auteur else ''
     return f"""
 <div style="position:absolute;left:0;top:14mm;width:170mm;height:132mm">{art}</div>
 <div style="position:absolute;left:16mm;top:13mm"><span class="pill">Édition 2026</span></div>
@@ -161,15 +162,27 @@ def front(art):
   <div style="font:500 15pt/1.3 'Inter';color:#DCD7FF;max-width:125mm">Comment implémenter l'IA dans vos processus</div>
 </div>
 <div style="position:absolute;left:16mm;right:16mm;bottom:13mm;display:flex;justify-content:space-between;align-items:center">
-  <div style="font:700 13pt 'Outfit';letter-spacing:.28em;text-transform:uppercase">Verdi Imbole</div>
+  <div style="font:700 13pt 'Outfit';letter-spacing:.28em;text-transform:uppercase">{nom}</div>
   <div style="display:flex;gap:2mm">{''.join(f'<span style="width:2.2mm;height:2.2mm;border-radius:50%;background:{c};display:inline-block"></span>' for c in ('#E3DEFF','#B7AEFF','#8FA7FF'))}</div>
 </div>"""
 
 
-def back(art):
+def back(art, auteur=True):
     stats = [("22", "modules progressifs"), ("40", "fiches prompts prêtes à l'emploi"), ("10", "études de cas complètes"), ("22", "annexes et modèles")]
     cards = "".join(f'<div style="flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(201,193,255,.35);border-radius:4mm;padding:3.5mm 3mm;text-align:center">'
                     f'<div class="grad" style="font:900 24pt/1 \'Outfit\'">{n}</div><div style="font:500 7.6pt/1.3 \'Inter\';color:#DCD7FF;margin-top:1.5mm">{t}</div></div>' for n, t in stats)
+    carte_auteur = """<div style="position:absolute;left:16mm;right:16mm;bottom:14mm;background:rgba(255,255,255,.08);border:1px solid rgba(201,193,255,.4);border-radius:4mm;padding:4.5mm 5mm;display:flex;gap:4.5mm;align-items:center">
+  <div style="width:12mm;height:12mm;border-radius:50%;background:linear-gradient(135deg,#9C8CFF,#6F8BFF);flex:none;display:flex;align-items:center;justify-content:center;font:800 12pt 'Outfit'">VI</div>
+  <div><div style="font:700 11.5pt 'Outfit';letter-spacing:.06em">Verdi Imbole</div>
+  <div style="font:400 8.4pt/1.45 'Inter';color:#DCD7FF">Auteur indépendant, auditeur financier et consultant freelance en intelligence artificielle.</div>
+  <div style="font:600 8.4pt 'Inter';color:#B7AEFF;margin-top:.8mm">verdiimbole0@gmail.com</div></div>
+</div>"""
+    carte_bonus = """<div style="position:absolute;left:16mm;right:16mm;bottom:14mm;background:linear-gradient(135deg,rgba(255,214,120,.16),rgba(255,255,255,.06));border:1px solid rgba(240,200,110,.7);border-radius:4mm;padding:4.5mm 5mm;display:flex;gap:4.5mm;align-items:center">
+  <div style="width:12mm;height:12mm;border-radius:3mm;background:linear-gradient(135deg,#1D9A5B,#0F6B3E);flex:none;display:flex;align-items:center;justify-content:center;font:800 13pt 'Outfit'">X</div>
+  <div><div style="font:700 11.5pt 'Outfit';letter-spacing:.06em;color:#FFE3A3">BONUS INCLUS</div>
+  <div style="font:400 8.4pt/1.45 'Inter';color:#F1EEFF">16 modèles Excel prêts à l'emploi et 22 annexes opérationnelles : diagnostic, matrices, registres, tableaux de bord, plan à 90 jours.</div></div>
+</div>"""
+    carte = carte_auteur if auteur else carte_bonus
     return f"""
 <div style="position:absolute;right:-62mm;top:-40mm;width:150mm;height:120mm;opacity:.22">{art}</div>
 <div style="position:absolute;left:16mm;right:16mm;top:16mm">
@@ -185,12 +198,7 @@ def back(art):
   <div style="display:flex;gap:3mm;margin-top:8mm">{cards}</div>
   <div style="font:400 8.6pt/1.5 'Inter';color:#C9C3F2;margin-top:6mm"><b style="color:#fff;font-weight:600">Pour qui ?</b> Dirigeants, administrateurs, comptables, auditeurs, chefs de projet, responsables RH et financements, logisticiens, communicants, agents de terrain, bénévoles et consultants.</div>
 </div>
-<div style="position:absolute;left:16mm;right:16mm;bottom:14mm;background:rgba(255,255,255,.08);border:1px solid rgba(201,193,255,.4);border-radius:4mm;padding:4.5mm 5mm;display:flex;gap:4.5mm;align-items:center">
-  <div style="width:12mm;height:12mm;border-radius:50%;background:linear-gradient(135deg,#9C8CFF,#6F8BFF);flex:none;display:flex;align-items:center;justify-content:center;font:800 12pt 'Outfit'">VI</div>
-  <div><div style="font:700 11.5pt 'Outfit';letter-spacing:.06em">Verdi Imbole</div>
-  <div style="font:400 8.4pt/1.45 'Inter';color:#DCD7FF">Auteur indépendant, auditeur financier et consultant freelance en intelligence artificielle.</div>
-  <div style="font:600 8.4pt 'Inter';color:#B7AEFF;margin-top:.8mm">verdiimbole0@gmail.com</div></div>
-</div>"""
+{carte}"""
 
 
 def render(html_path, pdf, png, w_mm, h_mm):
