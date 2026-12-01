@@ -6,6 +6,7 @@ from visuals import *
 LIV = os.path.join(ROOT, "livrables", "couverture"); os.makedirs(LIV, exist_ok=True)
 BLEED = 3; W_MM, H_MM = 148 + 2 * BLEED, 210 + 2 * BLEED
 W, H = int(W_MM * MM), int(H_MM * MM)
+SHOW_AUTHOR = True
 def px(mm): return int(mm * MM)
 
 def wrap(d, text, f, maxw):
@@ -89,6 +90,9 @@ def front():
         d.text((bc[0] - tw / 2, yy), t, font=f, fill=WHITE + (255,))
     # auteur
     img = shade(img, (0, int(H * 0.86), W, H), 0, 230); d = ImageDraw.Draw(img)
+    if not SHOW_AUTHOR:
+        spaced(d, (M, H - px(BLEED + 16)), "LE MANUEL + 10 OUTILS EXCEL", font("Montserrat-Bold.ttf", 44), WHITE + (255,), 6)
+        return img.convert("RGB")
     spaced(d, (M, H - px(BLEED + 22)), "VERDI IMBOLE", font("Montserrat-Bold.ttf", 52), WHITE + (255,), 9)
     d.text((M, H - px(BLEED + 12)), "Auteur indépendant  ·  Auditeur financier", font=font("SourceSans3-Regular.ttf", 34), fill=(190, 210, 230, 255))
     return img.convert("RGB")
@@ -133,6 +137,7 @@ def back():
                    font("SourceSans3-Italic.ttf", 33) if os.path.exists(FD + "SourceSans3-Italic.ttf") else font("SourceSans3-RegularItalic.ttf", 33), (200, 215, 232, 255), maxw, 1.3)
     # auteur
     yb = H - px(BLEED + 34)
+    if not SHOW_AUTHOR: return img.convert("RGB")
     d.line([(M, yb - px(3)), (W - M, yb - px(3))], fill=(255, 255, 255, 60), width=2)
     d.text((M, yb), "L’AUTEUR", font=font("Montserrat-Bold.ttf", 28), fill=TEAL_L + (255,))
     text_block(d, (M, yb + px(5)), "Verdi Imbole est auteur indépendant, auditeur financier et freelance. Il accompagne les entreprises et les ASBL "
@@ -147,7 +152,7 @@ def spine(pages):
     f = font("Montserrat-ExtraBold.ttf", int(sw * 0.42)); fa = font("Montserrat-SemiBold.ttf", int(sw * 0.32))
     t1, t2 = "LA TRÉSO ", "SOUS CONTRÔLE"; x = px(BLEED + 18); yy = (sw - f.size) / 2 - sw * 0.05
     dl.text((x, yy), t1, font=f, fill=WHITE + (255,)); x += dl.textlength(t1, font=f); dl.text((x, yy), t2, font=f, fill=TEAL_L + (255,))
-    ta = "VERDI IMBOLE"; dl.text((H - px(BLEED + 18) - dl.textlength(ta, font=fa), (sw - fa.size) / 2 - sw * 0.04), ta, font=fa, fill=(200, 215, 232, 255))
+    ta = "VERDI IMBOLE" if SHOW_AUTHOR else "TRÉSORERIE"; dl.text((H - px(BLEED + 18) - dl.textlength(ta, font=fa), (sw - fa.size) / 2 - sw * 0.04), ta, font=fa, fill=(200, 215, 232, 255))
     img.paste(lay.rotate(-90, expand=True), (0, 0), lay.rotate(-90, expand=True))
     return img, sw_mm
 
