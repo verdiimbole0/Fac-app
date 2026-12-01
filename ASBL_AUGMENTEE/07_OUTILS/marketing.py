@@ -209,7 +209,7 @@ def vignette():
 </div>
 <div style="position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:flex-end;gap:12px;padding-right:46px;z-index:30">
  <span class="chip" style="font-size:16px;color:#1B1352;background:#fff;border:1.5px solid #D9D3FA;padding:10px 16px"><b style="color:#5B4BD5;font-size:20px">40</b> prompts prêts à l'emploi</span>
- <span class="chip" style="font-size:16px;color:#1B1352;background:#fff;border:1.5px solid #D9D3FA;padding:10px 16px"><b style="color:#5B4BD5;font-size:20px">10</b> cas réels</span>
+ <span class="chip" style="font-size:16px;color:#1B1352;background:#fff;border:1.5px solid #D9D3FA;padding:10px 16px"><b style="color:#5B4BD5;font-size:20px">10</b> études de cas</span>
 </div>"""
     return page(W, H, body, bg)
 
