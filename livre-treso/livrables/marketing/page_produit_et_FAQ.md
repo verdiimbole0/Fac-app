@@ -23,7 +23,7 @@ C'est faux.
 
 Dans ce livre, vous suivez MAKAO Distribution, une PME de Kinshasa. Au dernier trimestre, elle fait **28 000 USD de bénéfice**. Sur la même période, sa trésorerie **fond de 55 000 USD**. Plus elle vend, plus son compte se vide : ses clients paient tard, ses stocks gonflent, un véhicule est payé comptant. Le lundi matin, il lui manque 17 750 USD pour honorer la semaine.
 
-Ce n'est pas un manque de travail ni de talent commercial. C'est un problème que presque personne ne regarde, et que votre comptabilité ne vous montrera jamais à temps.
+Ce n'est pas un manque de travail ni de talent commercial. C'est un problème que presque personne ne regarde, et que votre comptabilité ne vous montre généralement pas à temps.
 
 On vous a aussi dit : *« Il suffit de surveiller son solde bancaire. »*
 

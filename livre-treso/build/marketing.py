@@ -117,7 +117,7 @@ def sheets(scale=1.0):
                [[k.split(" (")[0][:18], nfmt(v[0]), nfmt(v[1]), nfmt(v[2]), nfmt(v[4])] for k, v in list(F.CLIENTS.items())[:8]], w, h)
     return s1, s2, s3
 
-def gold_seal(R, top="OFFRE SPÉCIALE", big="-50%", bottom="AUJOURD’HUI"):
+def gold_seal(R, top="OFFRE SPÉCIALE", big="-50%", bottom="DE RÉDUCTION"):
     S = int(R * 2.3); im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); c = S / 2
     pts = []
     for k in range(48):
@@ -161,31 +161,30 @@ def light_bg(W, H):
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([W * 0.25, H * 0.22, W * 0.98, H * 0.95], fill=(27, 158, 143, 70))
     im = Image.alpha_composite(im, lay); return Image.alpha_composite(im, glow.filter(ImageFilter.GaussianBlur(W * 0.08)))
 
-def square(fr, bk, sp, S=1600):
+def square(fr, bk, sp, S=2000):
     cv = light_bg(S, S)
     d = ImageDraw.Draw(cv)
-    # accroche
-    d.text((S * 0.06, S * 0.050), "RENTABLE SUR LE PAPIER,", font=font("Montserrat-ExtraBold.ttf", S * 0.052), fill=INK + (255,))
-    d.text((S * 0.06, S * 0.112), "À SEC SUR LE COMPTE ?", font=font("Montserrat-ExtraBold.ttf", S * 0.052), fill=TEAL + (255,))
-    d.text((S * 0.06, S * 0.185), "Le manuel pratique pour reprendre le contrôle.", font=font("SourceSerif4-RegularItalic.ttf", S * 0.026), fill=(40, 60, 90, 255))
-    # verso (derrière)
-    back = flat(bk, int(S * 0.56), angle=7)
-    place(cv, back, (S * 0.025, S * 0.255), blur=30, alpha=110)
-    # livre recto 3D
+    d.text((S * 0.06, S * 0.048), "RENTABLE SUR LE PAPIER,", font=font("Montserrat-ExtraBold.ttf", S * 0.052), fill=INK + (255,))
+    d.text((S * 0.06, S * 0.110), "À SEC SUR LE COMPTE ?", font=font("Montserrat-ExtraBold.ttf", S * 0.052), fill=TEAL + (255,))
+    d.text((S * 0.06, S * 0.183), "Le manuel pratique pour reprendre le contrôle de votre trésorerie.", font=font("SourceSerif4-RegularItalic.ttf", S * 0.025), fill=(40, 60, 90, 255))
+    # verso (derrière), légèrement incliné pour rester lisible
+    back = flat(bk, int(S * 0.585), angle=3)
+    place(cv, back, (S * 0.03, S * 0.245), blur=30, alpha=110)
+    # recto 3D
     b3 = book3d(fr, sp, int(S * 0.665))
-    place(cv, b3, (S * 0.415, S * 0.272), blur=42, alpha=170, off=(34, 40))
-    # fichiers Excel
-    s1, s2, s3 = sheets(scale=S / 1600 * 0.60)
-    for im, xy, ang in ((s3, (S * 0.025, S * 0.695), 7), (s2, (S * 0.045, S * 0.725), 3), (s1, (S * 0.07, S * 0.76), -2)):
+    place(cv, b3, (S * 0.425, S * 0.27), blur=42, alpha=170, off=(34, 40))
+    # bonus Excel : posés sur le bas du verso (zone sans texte)
+    p = pill("BONUS : 10 FICHIERS EXCEL PRÊTS À L’EMPLOI", int(S * 0.0178))
+    s1, s2, s3 = sheets(scale=S / 1600 * 0.52)
+    for im, xy, ang in ((s3, (S * 0.035, S * 0.775), 6), (s2, (S * 0.05, S * 0.795), 2.5), (s1, (S * 0.07, S * 0.82), -2)):
         r = im.rotate(ang, resample=Image.BICUBIC, expand=True); place(cv, r, xy, blur=22, alpha=120, off=(12, 18))
-    # étiquettes
-    p = pill("BONUS : 10 FICHIERS EXCEL PRÊTS À L’EMPLOI", int(S * 0.0185)); place(cv, p, (S * 0.035, S * 0.648), blur=10, alpha=90, off=(0, 6))
-    seal = gold_seal(int(S * 0.105)); place(cv, seal, (S * 0.735, S * 0.175), sh=False)
+    place(cv, p, (S * 0.045, S * 0.735), blur=10, alpha=90, off=(0, 6))
+    seal = gold_seal(int(S * 0.095)); place(cv, seal, (S * 0.77, S * 0.13), sh=False)
     return cv.convert("RGB")
 
 def dark_bg(W, H):
     im = gradient(W, H, cx=0.62, cy=0.45); im = grid(im, int(H / 9), alpha=14)
-    im = digits(im, (0, 0, W, H), seed=9, alpha=18, size=int(H * 0.028))
+    im = digits(im, (0, 0, W, H), seed=9, alpha=9, size=int(H * 0.028))
     im = skyline(im, H + 2, H * 0.30, [0.3 + 0.7 * ((i * 37) % 11) / 11 for i in range(40)], -20, W + 20, seed=3, alpha=150, top_line=True)
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([W * 0.52, -H * 0.1, W * 1.02, H * 1.1], fill=(27, 158, 143, 95))
     return Image.alpha_composite(im, glow.filter(ImageFilter.GaussianBlur(H * 0.16)))
@@ -215,19 +214,20 @@ def banner(fr, bk, sp, W=2106, H=780):
     place(cv, btn, (M, H * 0.725), blur=14, alpha=120, off=(0, 10))
     d = ImageDraw.Draw(cv)
     d.text((M + bw + H * 0.04, H * 0.725 + bh / 2), "+ 10 fichiers Excel offerts", font=font("Montserrat-Bold.ttf", H * 0.032), fill=WHITE + (255,), anchor="lm")
-    # produits
-    back = flat(bk, int(H * 0.78), angle=-5); place(cv, back, (W * 0.565, H * 0.06), blur=26, alpha=170, off=(18, 24))
-    s1, s2, _ = sheets(scale=H / 780 * 0.52)
-    for im, xy, ang in ((s2, (W * 0.585, H * 0.56), 6), (s1, (W * 0.60, H * 0.62), -2)):
+    # produits : verso derrière, recto 3D devant, fichiers Excel au premier plan
+    back = flat(bk, int(H * 0.74), angle=-2); place(cv, back, (W * 0.553, H * 0.085), blur=26, alpha=170, off=(18, 24))
+    b3 = book3d(fr, sp, int(H * 0.84)); place(cv, b3, (W * 0.746, H * 0.07), blur=34, alpha=200, off=(26, 30))
+    s1, s2, _ = sheets(scale=H / 780 * 0.40)
+    for im, xy, ang in ((s2, (W * 0.565, H * 0.665), 4), (s1, (W * 0.585, H * 0.70), -2)):
         r = im.rotate(ang, resample=Image.BICUBIC, expand=True); place(cv, r, xy, blur=18, alpha=150, off=(10, 14))
-    b3 = book3d(fr, sp, int(H * 0.86)); place(cv, b3, (W * 0.735, H * 0.07), blur=34, alpha=200, off=(26, 30))
-    seal = gold_seal(int(H * 0.15)); place(cv, seal, (W * 0.455, H * 0.005), sh=False)
+    seal = gold_seal(int(H * 0.15)); place(cv, seal, (W * 0.438, H * 0.0), sh=False)
     return cv.convert("RGB")
 
 if __name__ == "__main__":
     fr, bk, sp = covers()
-    sq = square(fr, bk, sp); sq.save(os.path.join(OUT, "vignette_carree_1600x1600.png"), optimize=True)
-    sq.save(os.path.join(OUT, "vignette_carree_1600x1600.jpg"), quality=93)
+    sq = square(fr, bk, sp); sq.save(os.path.join(OUT, "vignette_carree_2000x2000.png"), optimize=True)
+    sq.save(os.path.join(OUT, "vignette_carree_2000x2000.jpg"), quality=94)
+    sq.resize((1600, 1600), Image.LANCZOS).save(os.path.join(OUT, "vignette_carree_1600x1600.jpg"), quality=93)
     sq.resize((800, 800), Image.LANCZOS).save(os.path.join(OUT, "vignette_carree_800x800.jpg"), quality=92)
     bn = banner(fr, bk, sp); bn.save(os.path.join(OUT, "banniere_2106x780.png"), optimize=True)
     bn.save(os.path.join(OUT, "banniere_2106x780.jpg"), quality=93)
