@@ -106,6 +106,36 @@ describe('serveur — authentification et sessions', () => {
     expect((await rpc(bob, 'session.me')).statusCode).toBe(401);
   });
 
+  it('robustesse : corps volumineux sur la connexion, origine « null », cookie et URL mal encodés', async () => {
+    const big = await s.app.inject({ method: 'POST', url: '/api/v1/host/login', headers: { 'content-type': 'application/json' }, payload: JSON.stringify({ username: 'a', password: 'x'.repeat(2 * 1024 * 1024) }) });
+    expect(big.statusCode).toBe(413);
+    const a = await login('admin', PW);
+    const nul = await s.app.inject({ method: 'POST', url: '/api/v1/rpc/session.me', headers: { cookie: a.jar, 'x-csrf-token': a.csrf, origin: 'null' }, payload: {} });
+    expect(nul.statusCode).toBe(403);
+    const badCookie = await s.app.inject({ method: 'POST', url: '/api/v1/rpc/session.me', headers: { cookie: 'vf_session=%E0%A4%A; vf_csrf=%', 'x-csrf-token': 'x' }, payload: {} });
+    expect(badCookie.statusCode).toBe(401);
+    const badUrl = await s.app.inject({ url: '/%E0%A4%A' });
+    expect(badUrl.statusCode).toBeLessThan(500);
+  });
+
+  it('double authentification : codes erronés répétés → compte verrouillé', async () => {
+    const a = await login('admin', PW);
+    const h = { cookie: a.jar, 'x-csrf-token': a.csrf };
+    const setup = (await s.app.inject({ method: 'POST', url: '/api/v1/host/mfa.setup', headers: h, payload: {} })).json().result;
+    await s.app.inject({ method: 'POST', url: '/api/v1/host/mfa.enable', headers: h, payload: { code: totp(setup.secret) } });
+    const wrong = (c: string) => (c === '000000' ? '111111' : '000000');
+    for (let i = 0; i < 5; i++) expect((await login('admin', PW, wrong(totp(setup.secret)))).r.statusCode).toBe(401);
+    expect((await login('admin', PW, totp(setup.secret, Date.now() + 30000))).r.statusCode).toBe(423);
+  });
+
+  it('changement de mot de passe : les autres sessions sont révoquées', async () => {
+    const a = await login('admin', PW); const b = await login('admin', PW);
+    const r = await rpc(a, 'users.changePassword', { current: PW, next: 'Nouveau-Secret-2027!' });
+    expect(r.statusCode).toBe(200);
+    expect((await rpc(a, 'session.me')).statusCode).toBe(200);
+    expect((await rpc(b, 'session.me')).statusCode).toBe(401);
+  });
+
   it('interface web : pas de traversée de répertoire', async () => {
     const r = await s.app.inject({ url: '/..%2f..%2f..%2fetc%2fpasswd' });
     expect(r.body).toContain('<title>VERIFLOW</title>');

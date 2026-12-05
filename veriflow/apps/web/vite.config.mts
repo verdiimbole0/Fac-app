@@ -7,6 +7,8 @@ export default defineConfig({
   root,
   base: './',
   plugins: [react()],
+  // Configuration PostCSS explicite (vide) : n'hérite jamais d'une configuration située dans un dossier parent.
+  css: { postcss: { plugins: [] } },
   resolve: {
     alias: {
       '@veriflow/core-browser': path.resolve(root, '../../packages/core/src/browser.ts'),

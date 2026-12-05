@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitest/config';
 import path from 'node:path';
 export default defineConfig({
+  css: { postcss: { plugins: [] } }, // n'hérite pas de la configuration PostCSS d'un dossier parent
   resolve: {
     alias: {
       '@veriflow/core': path.resolve(import.meta.dirname, 'packages/core/src/index.ts'),

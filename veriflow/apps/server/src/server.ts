@@ -50,7 +50,7 @@ export async function buildServer(o: ServerOptions): Promise<Server> {
 
   const app = Fastify({
     logger: o.logger ? { level: 'info', redact: ['req.headers.authorization', 'req.headers.cookie', 'res.headers["set-cookie"]'] } : false,
-    bodyLimit: 60 * 1024 * 1024, trustProxy: !!o.trustProxy,
+    bodyLimit: 1024 * 1024, trustProxy: !!o.trustProxy, // 1 Mio par défaut ; limite élevée seulement sur les routes authentifiées qui transportent des fichiers
   });
   await app.register(rateLimit, { global: true, max: o.rateLimit?.max ?? 600, timeWindow: '1 minute' });
 
@@ -105,7 +105,11 @@ export async function buildServer(o: ServerOptions): Promise<Server> {
       const step = Math.floor(now / 30000);
       const match = [-1, 0, 1].map((w) => step + w).find((s) => totp(m.secret, s * 30000) === code);
       if (match === undefined || match <= m.last_step || !verifyTotp(m.secret, code, match * 30000)) {
-        db.prepare('UPDATE users SET failed_attempts = failed_attempts + 1 WHERE id = ?').run(u.id);
+        // Même verrouillage progressif que pour le mot de passe : borne la recherche exhaustive du code à 6 chiffres.
+        const f = (u.failed_attempts ?? 0) + 1;
+        const lock = f >= MAX_FREE_FAILS ? new Date(now + Math.min(60, 2 ** (f - MAX_FREE_FAILS)) * 60_000).toISOString() : null;
+        db.prepare('UPDATE users SET failed_attempts = ?, locked_until = ? WHERE id = ?').run(f, lock, u.id);
+        appendAudit(db, { user_id: u.id, org_id: null, action: 'auth.failed', details: { username: u.username, factor: 'totp' } });
         throw httpError(401, 'bad_credentials', 'Code de vérification invalide ou déjà utilisé.');
       }
       control.prepare('UPDATE mfa SET last_step = ? WHERE user_id = ?').run(match, u.id);
@@ -118,7 +122,7 @@ export async function buildServer(o: ServerOptions): Promise<Server> {
   const cookieName = o.secureCookies ? '__Host-vf_session' : 'vf_session';
   function cookies(req: FastifyRequest): Record<string, string> {
     const out: Record<string, string> = {};
-    for (const part of String(req.headers.cookie ?? '').split(';')) { const i = part.indexOf('='); if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim()); }
+    for (const part of String(req.headers.cookie ?? '').split(';')) { const i = part.indexOf('='); if (i > 0) { try { out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim()); } catch { /* valeur mal encodée : ignorée */ } } }
     return out;
   }
   function sessionOf(req: FastifyRequest): { row: any; session: Session } | null {
@@ -145,7 +149,10 @@ export async function buildServer(o: ServerOptions): Promise<Server> {
   app.addHook('preHandler', async (req) => {
     if (req.method === 'GET' || req.method === 'HEAD') return;
     const origin = req.headers.origin;
-    if (origin && req.headers.host && new URL(origin).host !== req.headers.host) throw httpError(403, 'forbidden', 'Origine non autorisée.');
+    if (origin === undefined) return;
+    let host: string | null = null;
+    try { host = new URL(origin).host; } catch { /* « null » ou valeur invalide */ }
+    if (!host || !req.headers.host || host !== req.headers.host) throw httpError(403, 'forbidden', 'Origine non autorisée.');
   });
 
   // ---------------------------------------------------------------- routes publiques
@@ -227,7 +234,8 @@ export async function buildServer(o: ServerOptions): Promise<Server> {
 
   // ---------------------------------------------------------------- API métier (mêmes méthodes que le poste)
   const DESKTOP_ONLY = new Set(['users.create', 'users.setDisabled', 'users.resetPassword']); // gérées ci-dessous avec révocation des sessions
-  app.post<{ Params: { method: string } }>('/api/v1/rpc/:method', async (req, reply) => {
+  const FILE_BODY = { bodyLimit: 36 * 1024 * 1024 }; // fichier de 25 Mio maximum, encodé en base64
+  app.post<{ Params: { method: string } }>('/api/v1/rpc/:method', FILE_BODY, async (req, reply) => {
     const s = requireSession(req);
     const name = req.params.method;
     const r = await svc.call(name, req.body ?? {}, s.session);
@@ -235,6 +243,8 @@ export async function buildServer(o: ServerOptions): Promise<Server> {
       const userId = (req.body as any)?.userId;
       if (userId) { control.prepare('UPDATE sessions SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL').run(Date.now(), userId); control.prepare('UPDATE devices SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL').run(Date.now(), userId); }
     }
+    if (r.ok && name === 'users.changePassword') // les autres sessions et postes de l'utilisateur doivent se reconnecter
+      control.prepare('UPDATE sessions SET revoked_at = ? WHERE user_id = ? AND id != ? AND revoked_at IS NULL').run(Date.now(), s.session.userId, s.row.id);
     if (!r.ok) {
       const code = r.error.code;
       reply.code(code === 'forbidden' ? 403 : code === 'not_found' ? 404 : code === 'conflict' ? 409 : code === 'reauth_required' ? 403 : code === 'error' ? 500 : 400);
@@ -284,7 +294,7 @@ export async function buildServer(o: ServerOptions): Promise<Server> {
     return { deviceToken: t, deviceId: id, role, created };
   });
 
-  app.post('/api/v1/sync/push', async (req) => {
+  app.post('/api/v1/sync/push', FILE_BODY, async (req) => {
     const p = z.object({ orgId: zUuid, changes: z.array(z.object({ tbl: z.string().max(40), row: z.record(z.string(), z.unknown()), base: z.number().int().nullable() }).strict()).max(1000) }).strict().parse(req.body);
     const dev = device(req, p.orgId); const { role } = dev;
     // Une pièce jointe n'est acceptée que si son contenu, déjà reçu, correspond à l'empreinte déclarée.
@@ -307,8 +317,8 @@ export async function buildServer(o: ServerOptions): Promise<Server> {
     return serverPull(db, q.orgId, q.since, 1000);
   });
 
-  app.post('/api/v1/sync/blob', async (req) => {
-    const p = z.object({ orgId: zUuid, id: zUuid, contentBase64: z.string().max(56 * 1024 * 1024).regex(/^[A-Za-z0-9+/=]*$/) }).strict().parse(req.body);
+  app.post('/api/v1/sync/blob', FILE_BODY, async (req) => {
+    const p = z.object({ orgId: zUuid, id: zUuid, contentBase64: z.string().max(Math.ceil((25 * 1024 * 1024) / 3) * 4).regex(/^[A-Za-z0-9+/=]*$/) }).strict().parse(req.body);
     const { role } = device(req, p.orgId);
     if (!can(role, 'attachment.add') && !can(role, 'import.run') && !can(role, 'report.generate')) throw httpError(403, 'forbidden', 'Permission insuffisante.');
     const row = db.prepare('SELECT org_id FROM attachments WHERE id = ?').get(p.id) as any;
@@ -331,7 +341,8 @@ export async function buildServer(o: ServerOptions): Promise<Server> {
     const root = path.resolve(o.webDir);
     const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
     app.get('/*', async (req, reply) => {
-      const rel = decodeURIComponent((req.url.split('?')[0] || '/'));
+      let rel = '/';
+      try { rel = decodeURIComponent(req.url.split('?')[0] || '/'); } catch { /* encodage invalide → page d'accueil */ }
       let file = path.normalize(path.join(root, rel === '/' ? 'index.html' : rel));
       if (!file.startsWith(root + path.sep) || !existsSync(file) || rel.startsWith('/api/')) file = path.join(root, 'index.html');
       reply.header('content-type', MIME[path.extname(file)] ?? 'application/octet-stream');
