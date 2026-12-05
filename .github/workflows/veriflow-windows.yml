@@ -58,6 +58,36 @@ jobs:
       - name: Empreintes SHA-256 des installateurs
         shell: pwsh
         run: Get-ChildItem release -File -Include *.exe,*.msi -Recurse | Get-FileHash -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $([IO.Path]::GetFileName($_.Path))" } | Tee-Object -FilePath release/SHA256SUMS.txt
+      - name: Installation silencieuse réelle (NSIS) et lancement de l'application installée
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem release -Filter 'VERIFLOW-Setup-*.exe' | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $exe = Join-Path $env:LOCALAPPDATA 'Programs\VERIFLOW\VERIFLOW.exe'
+          if (-not (Test-Path $exe)) { throw "Exécutable installé introuvable : $exe" }
+          Write-Host "Installé : $exe"
+          # Version installée : le débogage à distance doit être refusé (code 1)
+          $dbg = Start-Process $exe -ArgumentList '--remote-debugging-port=9333' -PassThru -Wait
+          if ($dbg.ExitCode -ne 1) { throw "Option de débogage non refusée (code $($dbg.ExitCode))" }
+          Write-Host "Débogage à distance refusé (code 1)"
+          # Lancement normal : l'application doit rester ouverte (modules natifs chargés, fenêtre créée)
+          $p = Start-Process $exe -PassThru
+          Start-Sleep -Seconds 15
+          if ($p.HasExited) { throw "L'application installée s'est arrêtée (code $($p.ExitCode))" }
+          if (-not (Test-Path (Join-Path $env:APPDATA 'VERIFLOW'))) { throw 'Dossier de données non créé' }
+          Write-Host "Application installée lancée et ouverte après 15 s ; dossier de données créé"
+          Stop-Process -Id $p.Id -Force
+          Get-Process VERIFLOW -ErrorAction SilentlyContinue | Stop-Process -Force
+      - name: Installation silencieuse réelle (MSI)
+        shell: pwsh
+        run: |
+          $msi = Get-ChildItem release -Filter 'VERIFLOW-*.msi' | Select-Object -First 1
+          $log = Join-Path $env:RUNNER_TEMP 'msi.log'
+          $r = Start-Process msiexec.exe -ArgumentList "/i `"$($msi.FullName)`" /qn /l*v `"$log`"" -Wait -PassThru
+          if ($r.ExitCode -ne 0) { Get-Content $log -Tail 50; throw "msiexec code $($r.ExitCode)" }
+          $exe = Get-ChildItem "$env:ProgramFiles\VERIFLOW", "${env:ProgramFiles(x86)}\VERIFLOW" -Filter VERIFLOW.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw 'Exécutable installé par le MSI introuvable' }
+          Write-Host "MSI installé : $($exe.FullName)"
       - uses: actions/upload-artifact@v4
         with:
           name: VERIFLOW-windows

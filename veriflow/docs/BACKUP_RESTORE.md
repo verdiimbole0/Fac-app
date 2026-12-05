@@ -58,8 +58,8 @@ Le test E2E de l'application réelle, exécuté réseau coupé (voir `TEST_REPOR
 Les tests unitaires couvrent en plus :
 
 - la mauvaise phrase de passe ;
-- le fichier tronqué ;
-- la base restaurée ouverte avec la nouvelle clé.
+- le fichier altéré (aucun fichier restauré n'est alors créé) ;
+- la base restaurée rechiffrée : elle s'ouvre avec la nouvelle clé et refuse l'ancienne.
 
 ## 5. Serveur
 
