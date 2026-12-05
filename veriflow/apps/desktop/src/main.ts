@@ -8,11 +8,11 @@ import { hostname } from 'node:os';
 import path from 'node:path';
 import { z } from 'zod';
 import {
-  createBackup, createKeystore, createLocalUser, createVeriflow, hashPassword, KeystoreError, openDatabase, removeUser, restoreBackup, rotateRecoveryKey,
+  appendAudit, verifyPassword, createBackup, createKeystore, createLocalUser, createVeriflow, hashPassword, KeystoreError, openDatabase, removeUser, restoreBackup, rotateRecoveryKey,
   setUserPassword, toPublicError, unlockWithPassword, unlockWithRecovery, validateKeystore, DatabaseLockedError,
   type KeystoreFile, type OsProtector, type Session, type Veriflow,
 } from '@veriflow/services';
-import { linkOrg, linkedOrgs, ping, syncOrg, unlinkOrg, type Fetch } from './syncClient';
+import { linkOrg, linkedOrgs, normalizeServerUrl, ping, syncOrg, unlinkOrg, type Fetch } from './syncClient';
 import { checkFile } from '@veriflow/core';
 
 const APP_VERSION = app.getVersion();
@@ -113,6 +113,15 @@ async function saveDialog(defaultName: string, filters: Electron.FileFilter[]) {
 
 /** Format des identifiants générés par VERIFLOW (même règle que le service et le serveur). */
 const ZID = z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/, 'Identifiant invalide.');
+/** Réauthentification pour les opérations sensibles (sauvegarde, restauration) : mot de passe du compte connecté. */
+async function reauth(accountPassword: string) {
+  const h = (svc!.db.prepare('SELECT password_hash FROM users WHERE id = ?').get(sess!.userId) as { password_hash: string } | undefined)?.password_hash;
+  if (!h || !(await verifyPassword(h, accountPassword))) throw new Error('Mot de passe du compte incorrect : opération refusée.');
+}
+/** Journalise une action propre au poste (déverrouillage, sauvegarde, export…) dans le journal chaîné. */
+function hostAudit(action: string, details: Record<string, unknown> = {}, orgId: string | null = null) {
+  if (svc && sess) appendAudit(svc.db, { user_id: sess.userId, org_id: orgId, action, details });
+}
 const hostActions: Record<string, (p: any) => Promise<unknown> | unknown> = {
   state: () => ({ stage: startupError ? 'error' : !ks ? 'setup' : sess ? 'unlocked' : 'locked', error: startupError, osProtection: ks ? ks.os_protection : (osProtector.available() ? osProtector.name : null), autoLockMinutes: prefs.autoLockMinutes, dataDir: DATA(), appVersion: APP_VERSION }),
   setup: async (p) => {
@@ -137,6 +146,7 @@ const hostActions: Record<string, (p: any) => Promise<unknown> | unknown> = {
       saveKeystore();
       openService(key);
       sess = sessionFor(x.username); lastActivity = Date.now();
+      hostAudit('auth.unlock');
       return { ok: true };
     } catch (e) { saveKeystore(); if (svc && !sess) lock('failed'); throw e; }
   },
@@ -153,7 +163,7 @@ const hostActions: Record<string, (p: any) => Promise<unknown> | unknown> = {
       svc!.db.prepare('UPDATE users SET password_hash = ?, failed_attempts = 0, locked_until = NULL WHERE id = ?').run(await hashPassword(x.newPassword), u.id);
       await setUserPassword(ks, key, u.username, x.newPassword, osProtector); saveKeystore();
       sess = sessionFor(u.username); lastActivity = Date.now();
-      svc!.call('session.me', {}, sess); // journalise l'accès
+      hostAudit('auth.recovery', { username: u.username });
       return { ok: true };
     } catch (e) { lock('failed'); throw e; }
   },
@@ -171,19 +181,22 @@ const hostActions: Record<string, (p: any) => Promise<unknown> | unknown> = {
     const { password } = z.object({ password: PW }).strict().parse(p);
     await unlockWithPassword(ks!, sess!.username, password, osProtector).catch((e) => { saveKeystore(); throw e; });
     const recoveryKey = await rotateRecoveryKey(ks!, dbKey!); saveKeystore();
+    hostAudit('security.recovery_rotate');
     return { recoveryKey };
   },
   'backup.create': async (p) => {
-    const x = z.object({ password: z.string().max(200), label: z.string().max(200).default('') }).strict().parse(p);
+    const x = z.object({ password: z.string().max(200), accountPassword: z.string().max(200), label: z.string().max(200).default('') }).strict().parse(p);
+    await reauth(x.accountPassword);
     const file = await saveDialog(`VERIFLOW_${new Date().toISOString().slice(0, 10)}.vfbak`, [{ name: 'Sauvegarde VERIFLOW', extensions: ['vfbak'] }]);
     if (!file) return { cancelled: true };
     const r = await createBackup(svc!.db, dbKey!, P.att(), x.password, file, { appVersion: APP_VERSION, label: x.label, tmpDir: app.getPath('temp') });
-    svc!.call('session.me', {}, sess!);
+    hostAudit('backup.create', { size: r.size, sha256: r.sha256, label: x.label });
     return { file: r.file, size: r.size, sha256: r.sha256 };
   },
   'backup.restore': async (p) => {
-    const x = z.object({ password: z.string().max(200), file: z.string().max(1000).optional() }).strict().parse(p);
+    const x = z.object({ password: z.string().max(200), accountPassword: z.string().max(200), file: z.string().max(1000).optional() }).strict().parse(p);
     if (!sess?.isSystemAdmin) throw new Error('Restauration réservée à l\'administrateur système.');
+    await reauth(x.accountPassword);
     let file = isTest ? x.file : undefined;
     if (!file) { const r = await dialog.showOpenDialog(win!, { properties: ['openFile'], filters: [{ name: 'Sauvegarde VERIFLOW', extensions: ['vfbak'] }] }); if (r.canceled || !r.filePaths[0]) return { cancelled: true }; file = r.filePaths[0]; }
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
@@ -191,6 +204,7 @@ const hostActions: Record<string, (p: any) => Promise<unknown> | unknown> = {
     mkdirSync(stage, { recursive: true });
     const key = Buffer.from(dbKey!);
     const res = await restoreBackup(readFileSync(file), x.password, path.join(stage, 'veriflow.db'), path.join(stage, 'attachments'), key);
+    const who = sess!.userId;
     lock('restore');
     const prev = path.join(app.getPath('userData'), `previous-${stamp}`);
     mkdirSync(prev, { recursive: true });
@@ -198,6 +212,7 @@ const hostActions: Record<string, (p: any) => Promise<unknown> | unknown> = {
     renameSync(path.join(stage, 'veriflow.db'), P.db());
     renameSync(path.join(stage, 'attachments'), P.att());
     rmSync(stage, { recursive: true, force: true });
+    { const rdb = openDatabase(P.db(), key); try { appendAudit(rdb, { user_id: who, org_id: null, action: 'backup.restore', details: { attachments: res.attachments, file: path.basename(file) } }); } finally { rdb.close(); } }
     key.fill(0);
     win?.webContents.send('vf:event', 'locked', { reason: 'restore' });
     return { ok: true, attachments: res.attachments, previousData: prev };
@@ -208,6 +223,7 @@ const hostActions: Record<string, (p: any) => Promise<unknown> | unknown> = {
     const file = await saveDialog(safe, [{ name: 'Fichier', extensions: [path.extname(safe).slice(1) || '*'] }]);
     if (!file) return { cancelled: true };
     writeFileSync(file, Buffer.from(x.contentBase64, 'base64'));
+    hostAudit('export.file', { fileName: path.basename(file) });
     return { file };
   },
   'file.openWord': async (p) => {
@@ -222,6 +238,7 @@ const hostActions: Record<string, (p: any) => Promise<unknown> | unknown> = {
     mkdirSync(P.exports(), { recursive: true, mode: 0o700 });
     const file = path.join(P.exports(), safe);
     writeFileSync(file, buf, { mode: 0o600 });
+    hostAudit('export.open_word', { fileName: safe });
     if (isTest) return { file };
     const err = await shell.openPath(file);
     if (err) throw new Error(`Impossible d'ouvrir le document (Word ou un traitement de texte compatible est-il installé ?) : ${err}`);
@@ -233,6 +250,7 @@ const hostActions: Record<string, (p: any) => Promise<unknown> | unknown> = {
     // Publier une organisation du poste : rôle de gestion requis. Rejoindre une organisation du serveur : administrateur du poste.
     if (local ? !['admin_systeme', 'admin_org', 'chef_mission'].includes(svc!.roleFor(sess!, x.orgId) ?? '') : !sess!.isSystemAdmin) throw new Error('Permission insuffisante pour associer cette organisation.');
     const r = await linkOrg(svc!, fetcher, { ...x, deviceName: `${hostname()} (VERIFLOW ${APP_VERSION})`, localUserId: sess!.userId });
+    hostAudit('sync.link', { server: new URL(normalizeServerUrl(x.serverUrl)).host, joined: !local, role: r.role }, x.orgId);
     if (!local) await syncOrg(svc!, fetcher, x.orgId);
     return { ...r, joined: !local };
   },

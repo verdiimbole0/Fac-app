@@ -150,9 +150,10 @@ function Devices() {
 }
 
 function Backup() {
-  const [b, setB] = useState({ password: '', confirm: '', label: '' });
-  const [r, setR] = useState({ password: '' });
+  const [b, setB] = useState({ password: '', confirm: '', label: '', accountPassword: '' });
+  const [r, setR] = useState({ password: '', accountPassword: '' });
   const { run, busy } = useAction();
+  const [done, setDone] = useState<{ file: string; size: number; sha256: string } | null>(null);
   return (
     <div className="grid2">
       <div className="card col">
@@ -161,13 +162,16 @@ function Backup() {
         <Field label="Libellé"><input value={b.label} onChange={(e) => setB({ ...b, label: e.target.value })} /></Field>
         <Field label="Mot de passe de sauvegarde (12 caractères min.)"><input type="password" autoComplete="new-password" value={b.password} onChange={(e) => setB({ ...b, password: e.target.value })} /></Field>
         <Field label="Confirmation"><input type="password" autoComplete="new-password" value={b.confirm} onChange={(e) => setB({ ...b, confirm: e.target.value })} /></Field>
-        <button className="btn primary" disabled={busy || !b.password || b.password !== b.confirm} onClick={async () => { const x = await run<any>(() => host('backup.create', { password: b.password, label: b.label })); if (x?.file) { setB({ password: '', confirm: '', label: '' }); } }}>{busy ? 'Sauvegarde…' : 'Choisir l\'emplacement et sauvegarder'}</button>
+        <Field label="Votre mot de passe (confirmation de l'opération)"><input type="password" autoComplete="current-password" value={b.accountPassword} onChange={(e) => setB({ ...b, accountPassword: e.target.value })} /></Field>
+        <button className="btn primary" disabled={busy || !b.password || b.password !== b.confirm || !b.accountPassword} onClick={async () => { const x = await run<any>(() => host('backup.create', { password: b.password, label: b.label, accountPassword: b.accountPassword }), 'Sauvegarde créée.'); if (x?.file) { setB({ password: '', confirm: '', label: '', accountPassword: '' }); setDone(x); } }}>{busy ? 'Sauvegarde…' : 'Choisir l\'emplacement et sauvegarder'}</button>
+        {done && <div className="alert ok small">Sauvegarde enregistrée : <span className="mono">{done.file}</span> ({Math.round(done.size / 1024)} Ko)<br />Empreinte SHA-256 : <span className="mono" style={{ wordBreak: 'break-all' }}>{done.sha256}</span></div>}
       </div>
       <div className="card col">
         <h3>Restaurer</h3>
         <div className="alert warn small">La restauration remplace les données de ce poste par celles de la sauvegarde. Les données actuelles sont conservées dans un dossier daté (non supprimées). L'application redémarre ensuite.</div>
-        <Field label="Mot de passe de la sauvegarde"><input type="password" value={r.password} onChange={(e) => setR({ password: e.target.value })} /></Field>
-        <button className="btn danger" disabled={busy || !r.password} onClick={() => run(() => host('backup.restore', { password: r.password }))}>Choisir le fichier et restaurer</button>
+        <Field label="Mot de passe de la sauvegarde"><input type="password" value={r.password} onChange={(e) => setR({ ...r, password: e.target.value })} /></Field>
+        <Field label="Votre mot de passe (confirmation de l'opération)"><input type="password" autoComplete="current-password" value={r.accountPassword} onChange={(e) => setR({ ...r, accountPassword: e.target.value })} /></Field>
+        <button className="btn danger" disabled={busy || !r.password || !r.accountPassword} onClick={() => run(() => host('backup.restore', r))}>Choisir le fichier et restaurer</button>
       </div>
     </div>
   );

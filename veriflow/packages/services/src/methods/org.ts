@@ -180,7 +180,8 @@ export const orgMethods: Record<string, MethodDef<any>> = {
 
   // ---------------------------------------------------------------- journal d'audit
   'audit.list': method({ input: z.object({ orgId: zId, limit: z.number().int().min(1).max(500).default(100), before: z.number().int().positive().optional() }).strict(), scope: 'org', perm: 'audit.read', run: (c, p) =>
-    (c.svc.db.prepare(`SELECT a.seq, a.at, a.user_id, u.username, a.action, a.entity, a.entity_id, a.details FROM audit_log a LEFT JOIN users u ON u.id = a.user_id WHERE a.org_id = ?${p.before ? ' AND a.seq < ?' : ''} ORDER BY a.seq DESC LIMIT ?`)
-      .all(...[c.orgId, ...(p.before ? [p.before] : []), p.limit]) as any[]).map((r) => ({ ...r, details: JSON.parse(r.details) })) }),
+    (c.svc.db.prepare(`SELECT a.seq, a.at, a.user_id, u.username, a.action, a.entity, a.entity_id, a.details FROM audit_log a LEFT JOIN users u ON u.id = a.user_id WHERE (a.org_id = ? OR (? = 1 AND a.org_id IS NULL))${p.before ? ' AND a.seq < ?' : ''} ORDER BY a.seq DESC LIMIT ?`)
+      // Les entrées sans organisation (connexions, sauvegardes, exports du poste) ne sont visibles que de l'administrateur système.
+      .all(...[c.orgId, c.s.isSystemAdmin ? 1 : 0, ...(p.before ? [p.before] : []), p.limit]) as any[]).map((r) => ({ ...r, details: JSON.parse(r.details) })) }),
   'audit.verify': method({ input: z.object({ orgId: zId }).strict(), scope: 'org', perm: 'audit.read', run: (c) => verifyAudit(c.svc.db) }),
 };

@@ -48,7 +48,7 @@ await step('Mot de passe faible refusé', async () => {
   await page.locator('.toast.err').first().waitFor();
 });
 
-let recoveryKey = '';
+let recoveryKey = ''; let backupFile = '';
 await step('Création du compte administrateur et affichage unique de la clé de récupération', async () => {
   await page.getByLabel('Mot de passe', { exact: false }).first().fill(PASSWORD);
   await page.getByLabel('Confirmer le mot de passe').fill(PASSWORD);
@@ -266,11 +266,50 @@ await step('Récupération d\'accès avec la clé de récupération', async () =
 });
 
 await step('Sauvegarde chiffrée .vfbak', async () => {
-  const r = await page.evaluate(() => window.veriflow.host('backup.create', { password: 'Sauvegarde-Forte-2026', label: 'e2e' }));
+  const refused = await page.evaluate(() => window.veriflow.host('backup.create', { password: 'Sauvegarde-Forte-2026', label: 'e2e', accountPassword: 'pas-le-bon' }));
+  assert.equal(refused.ok, false, 'sauvegarde sans réauthentification refusée');
+  const r = await page.evaluate(() => window.veriflow.host('backup.create', { password: 'Sauvegarde-Forte-2026', label: 'e2e', accountPassword: 'Nouveau-Secret-2026' }));
   assert.equal(r.ok, true, JSON.stringify(r));
   const head = readFileSync(r.result.file).subarray(0, 6).toString('latin1');
   assert.equal(head, 'VFBAK\x01');
   assert.ok(!readFileSync(r.result.file).includes(Buffer.from('ONG Espoir Kivu')));
+  backupFile = r.result.file;
+});
+
+await step('Journal d\'audit : déverrouillages, récupération, sauvegarde et export tracés', async () => {
+  const me = await page.evaluate(() => window.veriflow.rpc('session.me', {}));
+  const orgId = me.result.orgs.find((o) => o.name === 'ONG Espoir Kivu').id;
+  const log = await page.evaluate((id) => window.veriflow.rpc('audit.list', { orgId: id, limit: 500 }), orgId);
+  const actions = log.result.map((a) => a.action);
+  for (const a of ['auth.unlock', 'auth.recovery', 'backup.create', 'export.file', 'export.open_word']) assert.ok(actions.includes(a), `${a} attendu dans le journal`);
+  assert.ok(!JSON.stringify(log.result).includes('Sauvegarde-Forte-2026'), 'aucun mot de passe dans le journal');
+});
+
+await step('Sauvegarde altérée refusée, données intactes ; restauration réelle de la sauvegarde', async () => {
+  const bad = readFileSync(backupFile); bad[bad.length - 20] ^= 0xff;
+  const badFile = path.join(userData, 'altere.vfbak'); writeFileSync(badFile, bad);
+  const r1 = await page.evaluate((f) => window.veriflow.host('backup.restore', { password: 'Sauvegarde-Forte-2026', accountPassword: 'Nouveau-Secret-2026', file: f }), badFile);
+  assert.equal(r1.ok, false);
+  assert.ok((await page.evaluate(() => window.veriflow.rpc('session.me', {}))).ok, 'session et données intactes après un refus');
+  // création d'un élément APRÈS la sauvegarde : il doit disparaître à la restauration
+  const me = await page.evaluate(() => window.veriflow.rpc('session.me', {}));
+  const orgId = me.result.orgs.find((o) => o.name === 'ONG Espoir Kivu').id;
+  const tmp = await page.evaluate((id) => window.veriflow.rpc('mission.create', { orgId: id, data: { reference: 'APRES-SAUVEGARDE', title: 'Créée après la sauvegarde', type: 'revue_ci' } }), orgId);
+  assert.ok(tmp.ok);
+  const r2 = await page.evaluate((f) => window.veriflow.host('backup.restore', { password: 'Sauvegarde-Forte-2026', accountPassword: 'Nouveau-Secret-2026', file: f }), backupFile);
+  assert.equal(r2.ok, true, JSON.stringify(r2));
+  await page.getByLabel('Identifiant').waitFor();
+  await page.getByLabel('Identifiant').fill('auditrice');
+  await page.getByLabel('Mot de passe').fill('Nouveau-Secret-2026');
+  await page.getByRole('button', { name: 'Déverrouiller' }).click();
+  await page.locator('nav.sidebar').waitFor();
+  const ms = await page.evaluate((id) => window.veriflow.rpc('mission.list', { orgId: id }), orgId);
+  assert.ok(ms.result.some((m) => m.data.reference === 'M-2026-01'), 'données de la sauvegarde présentes');
+  assert.ok(!ms.result.some((m) => m.data.reference === 'APRES-SAUVEGARDE'), 'état ramené à la date de la sauvegarde');
+  const log = await page.evaluate((id) => window.veriflow.rpc('audit.list', { orgId: id, limit: 50 }), orgId);
+  assert.ok(log.result.some((a) => a.action === 'backup.restore'), 'restauration tracée');
+  const v = await page.evaluate((id) => window.veriflow.rpc('audit.verify', { orgId: id }), orgId);
+  assert.equal(v.result.ok, true, 'chaîne du journal intègre après restauration');
 });
 
 await app.close();
