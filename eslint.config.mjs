@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Projet VERIFLOW indépendant (son propre outillage, voir veriflow/).
+    "veriflow/**",
   ]),
 ]);
 

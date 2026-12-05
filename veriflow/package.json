@@ -1,0 +1,55 @@
+{
+  "name": "veriflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VERIFLOW — contrôle interne, détection d'anomalies et mémorandums d'audit (local-first)",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "build:web": "vite build --config apps/web/vite.config.mts",
+    "build:desktop": "node apps/desktop/build.mjs",
+    "build:server": "node apps/server/build.mjs",
+    "build": "npm run build:web && npm run build:desktop && npm run build:server",
+    "start:desktop": "npm run build && electron apps/desktop/dist/main.cjs",
+    "start:server": "node apps/server/dist/server.cjs",
+    "e2e": "node tests/e2e/run-all.mjs",
+    "dist:win": "npm run build && npm run stage:desktop && cd apps/desktop && electron-builder --config electron-builder.yml --win",
+    "dist:linux": "npm run build && npm run stage:desktop && cd apps/desktop && electron-builder --config electron-builder.yml --linux",
+    "stage:desktop": "node apps/desktop/stage.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/papaparse": "5.5.2",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "11.3.0",
+    "@node-rs/argon2": "2.2.2",
+    "better-sqlite3-multiple-ciphers": "13.2.0",
+    "exceljs": "4.4.0",
+    "fastify": "5.12.8",
+    "jszip": "3.10.2",
+    "lucide-react": "1.88.0",
+    "papaparse": "5.7.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  }
+}

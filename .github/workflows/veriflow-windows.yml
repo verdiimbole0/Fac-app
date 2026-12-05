@@ -1,0 +1,103 @@
+# Construction et tests de VERIFLOW sur Windows : tests unitaires, E2E de l'application de bureau réelle,
+# installateurs NSIS (.exe) et MSI. Signature Authenticode si les secrets sont configurés (jamais dans le dépôt).
+name: VERIFLOW — Windows
+
+on:
+  push:
+    paths: ['veriflow/**', '.github/workflows/veriflow-windows.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: veriflow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: veriflow/package-lock.json
+      - name: Dépendances (versions verrouillées, sans scripts d'installation tiers)
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node node_modules/electron/install.js
+          npx playwright install chromium
+      - name: Audit des dépendances (production)
+        run: npm audit --omit=dev --audit-level=high
+      - name: Construction
+        run: npm run build
+      - name: Typage
+        run: npm run typecheck
+      - name: Tests unitaires et d'intégration
+        run: npx vitest run
+      - name: E2E de l'application de bureau (Electron réel, Windows)
+        env:
+          VERIFLOW_SHOTS: ${{ github.workspace }}/veriflow/tests/e2e/screenshots
+        run: node tests/e2e/desktop.e2e.mjs
+      - name: E2E en ligne + synchronisation
+        env:
+          VERIFLOW_SHOTS: ${{ github.workspace }}/veriflow/tests/e2e/screenshots
+        run: node tests/e2e/web-sync.e2e.mjs
+      - name: Préparation du dossier applicatif
+        run: npm run stage:desktop
+      - name: Installateurs Windows (NSIS + MSI)
+        working-directory: veriflow/apps/desktop
+        env:
+          # Facultatif : certificat de signature de code (PFX encodé base64) et son mot de passe, en secrets du dépôt.
+          CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --config electron-builder.yml --win nsis msi --publish never
+      - name: Empreintes SHA-256 des installateurs
+        shell: pwsh
+        run: Get-ChildItem release -File -Include *.exe,*.msi -Recurse | Get-FileHash -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $([IO.Path]::GetFileName($_.Path))" } | Tee-Object -FilePath release/SHA256SUMS.txt
+      - name: Installation silencieuse réelle (NSIS) et lancement de l'application installée
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem release -Filter 'VERIFLOW-Setup-*.exe' | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $exe = Join-Path $env:LOCALAPPDATA 'Programs\VERIFLOW\VERIFLOW.exe'
+          if (-not (Test-Path $exe)) { throw "Exécutable installé introuvable : $exe" }
+          Write-Host "Installé : $exe"
+          # Version installée : le débogage à distance doit être refusé (code 1)
+          $dbg = Start-Process $exe -ArgumentList '--remote-debugging-port=9333' -PassThru -Wait
+          if ($dbg.ExitCode -ne 1) { throw "Option de débogage non refusée (code $($dbg.ExitCode))" }
+          Write-Host "Débogage à distance refusé (code 1)"
+          # Lancement normal : l'application doit rester ouverte (modules natifs chargés, fenêtre créée)
+          $p = Start-Process $exe -PassThru
+          Start-Sleep -Seconds 15
+          if ($p.HasExited) { throw "L'application installée s'est arrêtée (code $($p.ExitCode))" }
+          if (-not (Test-Path (Join-Path $env:APPDATA 'VERIFLOW'))) { throw 'Dossier de données non créé' }
+          Write-Host "Application installée lancée et ouverte après 15 s ; dossier de données créé"
+          Stop-Process -Id $p.Id -Force
+          Get-Process VERIFLOW -ErrorAction SilentlyContinue | Stop-Process -Force
+      - name: Installation silencieuse réelle (MSI)
+        shell: pwsh
+        run: |
+          $msi = Get-ChildItem release -Filter 'VERIFLOW-*.msi' | Select-Object -First 1
+          $log = Join-Path $env:RUNNER_TEMP 'msi.log'
+          $r = Start-Process msiexec.exe -ArgumentList "/i `"$($msi.FullName)`" /qn /l*v `"$log`"" -Wait -PassThru
+          if ($r.ExitCode -ne 0) { Get-Content $log -Tail 50; throw "msiexec code $($r.ExitCode)" }
+          $exe = Get-ChildItem "$env:ProgramFiles\VERIFLOW", "${env:ProgramFiles(x86)}\VERIFLOW" -Filter VERIFLOW.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw 'Exécutable installé par le MSI introuvable' }
+          Write-Host "MSI installé : $($exe.FullName)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VERIFLOW-windows
+          path: |
+            veriflow/release/*.exe
+            veriflow/release/*.msi
+            veriflow/release/SHA256SUMS.txt
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: VERIFLOW-windows-e2e
+          path: veriflow/tests/e2e/screenshots
