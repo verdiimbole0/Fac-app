@@ -15,12 +15,20 @@ import {
 import { linkOrg, linkedOrgs, ping, syncOrg, unlinkOrg, type Fetch } from './syncClient';
 
 const APP_VERSION = app.getVersion();
-const isTest = process.env.VERIFLOW_E2E === '1';
+// Points d'entrée de test (dialogues contournés, coffre simulé) : jamais actifs dans l'application installée.
+const isTest = process.env.VERIFLOW_E2E === '1' && !app.isPackaged;
 if (process.env.VERIFLOW_USER_DATA) app.setPath('userData', process.env.VERIFLOW_USER_DATA); // tests / installations portables
 const DATA = () => path.join(app.getPath('userData'), 'data');
 const P = { keystore: () => path.join(DATA(), 'keystore.json'), db: () => path.join(DATA(), 'veriflow.db'), att: () => path.join(DATA(), 'attachments'), prefs: () => path.join(DATA(), 'preferences.json'), exports: () => path.join(app.getPath('temp'), 'veriflow-exports') };
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
+app.commandLine.appendSwitch('lang', 'fr'); // messages natifs (validation des formulaires) en français
+// Version installée : refus des options de débogage à distance, qui permettraient à un autre programme de piloter
+// l'application déverrouillée (les options d'inspection Node sont, elles, neutralisées par les fusibles Electron).
+if (app.isPackaged && ['remote-debugging-port', 'remote-debugging-pipe', 'inspect', 'inspect-brk'].some((f) => app.commandLine.hasSwitch(f))) {
+  console.error('VERIFLOW : options de débogage refusées dans la version installée.');
+  app.exit(1);
+}
 if (!app.requestSingleInstanceLock()) app.quit();
 
 // ------------------------------------------------------------------ coffre du système

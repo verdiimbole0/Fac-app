@@ -21,8 +21,9 @@
     "start:desktop": "npm run build && electron apps/desktop/dist/main.cjs",
     "start:server": "node apps/server/dist/server.cjs",
     "e2e": "node tests/e2e/run-all.mjs",
-    "dist:win": "npm run build && electron-builder --config apps/desktop/electron-builder.yml --win nsis msi",
-    "dist:linux": "npm run build && electron-builder --config apps/desktop/electron-builder.yml --linux AppImage"
+    "dist:win": "npm run build && npm run stage:desktop && cd apps/desktop && electron-builder --config electron-builder.yml --win",
+    "dist:linux": "npm run build && npm run stage:desktop && cd apps/desktop && electron-builder --config electron-builder.yml --linux",
+    "stage:desktop": "node apps/desktop/stage.mjs"
   },
   "devDependencies": {
     "@types/node": "22.20.7",
@@ -50,5 +51,8 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "4.6.7"
+  },
+  "overrides": {
+    "tar": "8.1.3"
   }
 }

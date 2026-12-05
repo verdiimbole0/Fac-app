@@ -1,0 +1,70 @@
+# Construction et tests de VERIFLOW sur Windows : tests unitaires, E2E de l'application de bureau réelle,
+# installateurs NSIS (.exe) et MSI. Signature Authenticode si les secrets sont configurés (jamais dans le dépôt).
+name: VERIFLOW — Windows
+
+on:
+  push:
+    paths: ['veriflow/**', '.github/workflows/veriflow-windows.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: veriflow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: veriflow/package-lock.json
+      - name: Dépendances (versions verrouillées)
+        run: npm ci --no-audit --no-fund
+      - name: Audit des dépendances (production)
+        run: npm audit --omit=dev --audit-level=high
+      - name: Construction
+        run: npm run build
+      - name: Typage
+        run: npm run typecheck
+      - name: Tests unitaires et d'intégration
+        run: npx vitest run
+      - name: E2E de l'application de bureau (Electron réel, Windows)
+        env:
+          VERIFLOW_SHOTS: ${{ github.workspace }}/veriflow/tests/e2e/screenshots
+        run: node tests/e2e/desktop.e2e.mjs
+      - name: E2E en ligne + synchronisation
+        env:
+          VERIFLOW_SHOTS: ${{ github.workspace }}/veriflow/tests/e2e/screenshots
+        run: node tests/e2e/web-sync.e2e.mjs
+      - name: Préparation du dossier applicatif
+        run: npm run stage:desktop
+      - name: Installateurs Windows (NSIS + MSI)
+        working-directory: veriflow/apps/desktop
+        env:
+          # Facultatif : certificat de signature de code (PFX encodé base64) et son mot de passe, en secrets du dépôt.
+          CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --config electron-builder.yml --win nsis msi --publish never
+      - name: Empreintes SHA-256 des installateurs
+        shell: pwsh
+        run: Get-ChildItem release -File -Include *.exe,*.msi -Recurse | Get-FileHash -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $([IO.Path]::GetFileName($_.Path))" } | Tee-Object -FilePath release/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VERIFLOW-windows
+          path: |
+            veriflow/release/*.exe
+            veriflow/release/*.msi
+            veriflow/release/SHA256SUMS.txt
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: VERIFLOW-windows-e2e
+          path: veriflow/tests/e2e/screenshots

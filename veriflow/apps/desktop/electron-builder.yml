@@ -1,0 +1,69 @@
+# Empaquetage de VERIFLOW (bureau). Voir docs/INSTALLATION_WINDOWS.md (construction, signature, mises à jour).
+appId: app.veriflow.desktop
+productName: VERIFLOW
+copyright: Copyright © 2026 VERIFLOW
+electronVersion: 45.6.1
+directories:
+  app: app            # préparé par stage.mjs (code compilé + dépendances natives d'exécution)
+  buildResources: build
+  output: ../../release
+# Modules N-API : binaires préconstruits déjà corrects pour Electron, aucune recompilation.
+npmRebuild: false
+nodeGypRebuild: false
+asar: true
+asarUnpack:
+  - "**/*.node"
+files:
+  - "**/*"
+  - "!**/*.map"
+  - "!**/{test,tests,docs,example,examples}/**"
+  - "!**/*.{md,ts,d.ts}"
+# Durcissement du binaire Electron (fusibles) : pas d'exécution comme Node, pas d'injection par variables
+# d'environnement ou options d'inspection, intégrité de l'archive vérifiée, application chargée uniquement depuis l'asar.
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: msi
+      arch: [x64]
+  # Signature Authenticode : fournie par la CI (variables CSC_LINK / CSC_KEY_PASSWORD, ou signtool via
+  # Azure Trusted Signing). Aucun certificat n'est stocké dans le dépôt.
+  signtoolOptions:
+    publisherName: VERIFLOW
+    signingHashAlgorithms: [sha256]
+  artifactName: VERIFLOW-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: VERIFLOW
+  deleteAppDataOnUninstall: false   # les données d'audit chiffrées ne sont jamais supprimées à la désinstallation
+  artifactName: VERIFLOW-Setup-${version}.${ext}
+msi:
+  oneClick: false
+  perMachine: true
+  createDesktopShortcut: true
+  shortcutName: VERIFLOW
+  artifactName: VERIFLOW-${version}.${ext}
+
+linux:
+  icon: build/icon.png
+  category: Office
+  target: [AppImage]
+  artifactName: VERIFLOW-${version}-${arch}.${ext}
+
+# Mises à jour : publication manuelle des installateurs signés (voir docs/INSTALLATION_WINDOWS.md §Mises à jour).
+publish: null
