@@ -194,8 +194,16 @@ await step('Génération du mémorandum Word et export DOCX', async () => {
   const zip = await JSZip.loadAsync(readFileSync(path.join(saveDir, files[0])));
   const xml = await zip.file('word/document.xml').async('string');
   assert.ok(xml.includes('MÉMORANDUM') || xml.includes('M&#201;MORANDUM') || xml.includes('MEMORANDUM'), 'titre du mémorandum attendu');
-  await page.locator('.alert.ok').getByRole('button', { name: 'Ouvrir dans Word' }).waitFor();
+  await page.locator('.alert.ok').getByRole('button', { name: 'Ouvrir dans Word' }).click();
+  await page.waitForTimeout(500);
+  assert.ok(!(await page.locator('.toast.err', { hasText: 'Document refusé' }).count()), 'le mémorandum généré doit passer le contrôle de sécurité avant ouverture');
   await shot(page, '09-reports');
+});
+
+await step('« Ouvrir dans Word » refuse un contenu qui n\'est pas un document Word sûr', async () => {
+  const exe = Buffer.from('MZ\x90\x00fake').toString('base64');
+  const r = await page.evaluate((b) => window.veriflow.host('file.openWord', { fileName: 'piege.docx', contentBase64: b }), exe);
+  assert.equal(r.ok, false); assert.match(r.error.message, /refusé/);
 });
 
 await step('Journal d\'audit intègre', async () => {

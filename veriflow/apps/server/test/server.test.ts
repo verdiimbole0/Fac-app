@@ -10,6 +10,7 @@ import { createLocalUser, createVeriflow, openDatabase, randomKey, totp, listCon
 process.env.VERIFLOW_FAST_KDF = '1';
 const PW = 'Serveur-Solide-2026';
 let dir: string; let s: Server;
+const opened: { close(): void }[] = []; // bases des postes simulés, fermées avant suppression (verrous Windows)
 
 beforeEach(async () => {
   dir = mkdtempSync(path.join(tmpdir(), 'vf-srv-'));
@@ -18,7 +19,7 @@ beforeEach(async () => {
   s = await buildServer({ dataDir: path.join(dir, 'data'), masterKey: randomBytes(32), webDir: web, secureCookies: false, rateLimit: { max: 100000, loginMax: 1000 } });
   await bootstrapAdmin(s, 'admin', 'Admin', PW);
 });
-afterEach(async () => { await s.close(); rmSync(dir, { recursive: true, force: true }); });
+afterEach(async () => { await s.close(); for (const d of opened.splice(0)) d.close(); rmSync(dir, { recursive: true, force: true }); });
 
 async function login(username: string, password: string, code?: string) {
   const r = await s.app.inject({ method: 'POST', url: '/api/v1/host/login', payload: { username, password, ...(code ? { totp: code } : {}) } });
@@ -151,7 +152,7 @@ describe('serveur — synchronisation des postes', () => {
   };
   function client(name: string) {
     const d = path.join(dir, name); mkdirSync(d);
-    const db = openDatabase(path.join(d, 'v.db'), randomKey());
+    const db = openDatabase(path.join(d, 'v.db'), randomKey()); opened.push(db);
     return createVeriflow({ db, mode: 'client', attachmentsDir: path.join(d, 'att'), host: { appVersion: 't' } });
   }
   const sess = (u: any): Session => ({ userId: u.id, username: u.username, displayName: u.display_name, isSystemAdmin: true });

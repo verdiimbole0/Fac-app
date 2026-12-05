@@ -13,6 +13,7 @@ import {
   type KeystoreFile, type OsProtector, type Session, type Veriflow,
 } from '@veriflow/services';
 import { linkOrg, linkedOrgs, ping, syncOrg, unlinkOrg, type Fetch } from './syncClient';
+import { checkFile } from '@veriflow/core';
 
 const APP_VERSION = app.getVersion();
 // Points d'entrée de test (dialogues contournés, coffre simulé) : jamais actifs dans l'application installée.
@@ -213,9 +214,14 @@ const hostActions: Record<string, (p: any) => Promise<unknown> | unknown> = {
     const x = z.object({ fileName: z.string().max(255), contentBase64: z.string() }).strict().parse(p);
     const safe = path.basename(x.fileName).replace(/[^A-Za-z0-9._-]/g, '_');
     if (!safe.toLowerCase().endsWith('.docx')) throw new Error('Seuls les documents Word peuvent être ouverts.');
+    // Défense en profondeur : le contenu confié à Word doit être un document Word valide, sans macro, ActiveX,
+    // objet incorporé ni lien externe (même si l'interface était compromise).
+    const buf = Buffer.from(x.contentBase64, 'base64');
+    const chk = checkFile(safe, buf);
+    if (!chk.ok || chk.kind !== 'docx' || chk.warnings.length) throw new Error(`Document refusé : ${chk.reason ?? chk.warnings.join(' ')}`);
     mkdirSync(P.exports(), { recursive: true, mode: 0o700 });
     const file = path.join(P.exports(), safe);
-    writeFileSync(file, Buffer.from(x.contentBase64, 'base64'), { mode: 0o600 });
+    writeFileSync(file, buf, { mode: 0o600 });
     if (isTest) return { file };
     const err = await shell.openPath(file);
     if (err) throw new Error(`Impossible d'ouvrir le document (Word ou un traitement de texte compatible est-il installé ?) : ${err}`);
