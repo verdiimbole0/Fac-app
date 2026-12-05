@@ -5,20 +5,35 @@ import { ApiError } from './api';
 import { formatAmount } from '@veriflow/core-browser';
 
 // ------------------------------------------------------------------ notifications (toasts)
-type Toast = { id: number; kind: 'ok' | 'err' | 'info'; text: string };
+type Toast = { id: number; kind: 'ok' | 'err' | 'info'; text: string; leaving?: boolean };
 const ToastCtx = createContext<(kind: Toast['kind'], text: string) => void>(() => {});
+
+/** Durée des animations de sortie : nulle si l'utilisateur demande moins de mouvement. */
+export const exitDelay = (ms: number) => (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : ms);
+
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<Toast[]>([]);
+  // Sortie par le même chemin que l'entrée, puis retrait.
+  const dismiss = useCallback((id: number) => {
+    setItems((x) => x.map((t) => (t.id === id ? { ...t, leaving: true } : t)));
+    setTimeout(() => setItems((x) => x.filter((t) => t.id !== id)), exitDelay(160));
+  }, []);
   const push = useCallback((kind: Toast['kind'], text: string) => {
     const id = Date.now() + Math.random();
-    setItems((x) => [...x.slice(-4), { id, kind, text }]);
-    setTimeout(() => setItems((x) => x.filter((t) => t.id !== id)), kind === 'err' ? 8000 : 3500);
-  }, []);
+    // Une nouvelle notification remplace une notification identique encore affichée, au lieu de s'empiler.
+    setItems((x) => [...x.filter((t) => t.text !== text).slice(-3), { id, kind, text }]);
+    setTimeout(() => dismiss(id), kind === 'err' ? 8000 : 3500);
+  }, [dismiss]);
   return (
     <ToastCtx.Provider value={push}>
       {children}
       <div className="toasts" role="status" aria-live="polite">
-        {items.map((t) => <div key={t.id} className={`toast ${t.kind}`}>{t.text}</div>)}
+        {items.map((t) => (
+          <div key={t.id} className={`toast ${t.kind}${t.leaving ? ' leaving' : ''}`}>
+            <span>{t.text}</span>
+            <button type="button" className="x" aria-label="Fermer la notification" onClick={() => dismiss(t.id)}><X /></button>
+          </div>
+        ))}
       </div>
     </ToastCtx.Provider>
   );
@@ -55,18 +70,36 @@ export function useLoad<T>(fn: () => Promise<T>, deps: unknown[]): { data: T | u
 }
 
 // ------------------------------------------------------------------ éléments
+/** Fermeture animée (sortie par le chemin d'entrée) et retour du focus à l'élément qui a ouvert la fenêtre. */
+function useAnimatedClose(onClose: () => void, ms: number) {
+  const [closing, setClosing] = useState(false);
+  const opener = useRef<Element | null>(typeof document !== 'undefined' ? document.activeElement : null);
+  const done = useRef(false);
+  useEffect(() => () => { const el = opener.current; if (el instanceof HTMLElement && el.isConnected) el.focus(); }, []);
+  const close = useCallback(() => {
+    if (done.current) return;
+    done.current = true;
+    setClosing(true);
+    setTimeout(onClose, exitDelay(ms));
+  }, [onClose, ms]);
+  return { closing, close };
+}
+
 export function Modal({ title, onClose, children, size, footer }: { title: string; onClose: () => void; children: ReactNode; size?: 'wide' | 'narrow'; footer?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  const { closing, close } = useAnimatedClose(onClose, 140);
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', k);
     ref.current?.querySelector<HTMLElement>('input, select, textarea, button')?.focus();
+  }, []);
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
+    window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
-  }, [onClose]);
+  }, [close]);
   return (
-    <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className={`overlay${closing ? ' closing' : ''}`} onMouseDown={(e) => e.target === e.currentTarget && close()}>
       <div className={`modal ${size ?? ''}`} role="dialog" aria-modal="true" aria-label={title} ref={ref}>
-        <div className="row between" style={{ marginBottom: 12 }}><h2 style={{ margin: 0 }}>{title}</h2><button className="btn ghost sm" onClick={onClose} aria-label="Fermer"><X /></button></div>
+        <div className="row between" style={{ marginBottom: 12 }}><h2 style={{ margin: 0 }}>{title}</h2><button className="btn ghost sm" onClick={close} aria-label="Fermer"><X /></button></div>
         {children}
         {footer && <div className="row end" style={{ marginTop: 18 }}>{footer}</div>}
       </div>
@@ -75,12 +108,14 @@ export function Modal({ title, onClose, children, size, footer }: { title: strin
 }
 
 export function Drawer({ title, onClose, children }: { title: ReactNode; onClose: () => void; children: ReactNode }) {
-  useEffect(() => { const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [onClose]);
+  const { closing, close } = useAnimatedClose(onClose, 160);
+  // Échap ferme d'abord la fenêtre ouverte par-dessus le panneau, pas les deux à la fois.
+  useEffect(() => { const k = (e: KeyboardEvent) => e.key === 'Escape' && !document.querySelector('.modal') && close(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [close]);
   return (
     <>
-      <div className="overlay" style={{ background: 'rgba(0,0,0,.15)', zIndex: 39 }} onMouseDown={onClose} />
-      <aside className="drawer" role="dialog" aria-modal="true">
-        <div className="row between" style={{ marginBottom: 12 }}><h2 style={{ margin: 0 }}>{title}</h2><button className="btn ghost sm" onClick={onClose} aria-label="Fermer"><X /></button></div>
+      <div className={`overlay${closing ? ' closing' : ''}`} style={{ background: 'rgba(0,0,0,.15)', zIndex: 39 }} onMouseDown={close} />
+      <aside className={`drawer${closing ? ' closing' : ''}`} role="dialog" aria-modal="true">
+        <div className="row between" style={{ marginBottom: 12 }}><h2 style={{ margin: 0 }}>{title}</h2><button className="btn ghost sm" onClick={close} aria-label="Fermer"><X /></button></div>
         {children}
       </aside>
     </>
@@ -90,15 +125,34 @@ export function Drawer({ title, onClose, children }: { title: ReactNode; onClose
 /** Confirmation, éventuellement avec saisie du mot de passe (opérations sensibles). */
 export function Confirm({ title, message, danger, withPassword, confirmLabel, onConfirm, onClose }: { title: string; message: ReactNode; danger?: boolean; withPassword?: boolean; confirmLabel?: string; onConfirm: (password?: string) => void | Promise<void>; onClose: () => void }) {
   const [pw, setPw] = useState('');
+  const [busy, setBusy] = useState(false);
   return (
     <Modal title={title} onClose={onClose} size="narrow" footer={<>
-      <button className="btn" onClick={onClose}>Annuler</button>
-      <button className={`btn ${danger ? 'danger solid' : 'primary'}`} disabled={withPassword && !pw} onClick={async () => { await onConfirm(withPassword ? pw : undefined); onClose(); }}>{confirmLabel ?? 'Confirmer'}</button>
+      <button className="btn" onClick={onClose} disabled={busy}>Annuler</button>
+      <button className={`btn ${danger ? 'danger solid' : 'primary'}`} disabled={busy || (withPassword && !pw)} aria-busy={busy} onClick={async () => { setBusy(true); try { await onConfirm(withPassword ? pw : undefined); } finally { setBusy(false); } onClose(); }}>{busy ? 'Opération en cours…' : confirmLabel ?? 'Confirmer'}</button>
     </>}>
       <div className="col">
         <div>{message}</div>
         {withPassword && <Field label="Votre mot de passe (confirmation de sécurité)"><input type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} /></Field>}
       </div>
+    </Modal>
+  );
+}
+
+/** Saisie d'une valeur dans une fenêtre de l'application (remplace window.prompt, non pris en charge par Electron). */
+export function Prompt({ title, label, hint, type, minLength = 1, submitLabel, onSubmit, onClose }: { title: string; label: string; hint?: string; type?: 'text' | 'password'; minLength?: number; submitLabel?: string; onSubmit: (value: string) => void | Promise<unknown>; onClose: () => void }) {
+  const [v, setV] = useState('');
+  const [busy, setBusy] = useState(false);
+  const ok = v.trim().length >= minLength;
+  const submit = async () => { if (!ok || busy) return; setBusy(true); try { await onSubmit(v); } finally { setBusy(false); } };
+  return (
+    <Modal title={title} onClose={onClose} size="narrow" footer={<>
+      <button className="btn" onClick={onClose} disabled={busy}>Annuler</button>
+      <button className="btn primary" disabled={!ok || busy} aria-busy={busy} onClick={submit}>{busy ? 'Opération en cours…' : submitLabel ?? 'Valider'}</button>
+    </>}>
+      <form onSubmit={(e) => { e.preventDefault(); submit(); }}>
+        <Field label={label} hint={hint}><input type={type ?? 'text'} autoComplete={type === 'password' ? 'new-password' : 'off'} value={v} onChange={(e) => setV(e.target.value)} /></Field>
+      </form>
     </Modal>
   );
 }

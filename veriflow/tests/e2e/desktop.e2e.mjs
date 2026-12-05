@@ -213,6 +213,20 @@ await step('Journal d\'audit intègre', async () => {
   await page.locator('.alert.ok', { hasText: 'Chaîne intègre' }).waitFor();
 });
 
+await step('Réinitialisation d\'un mot de passe : saisie dans une fenêtre de l\'application (window.prompt est inopérant sous Electron)', async () => {
+  await page.getByRole('tab', { name: 'Utilisateurs' }).click();
+  await page.getByRole('button', { name: 'Réinitialiser' }).first().click();
+  const dlg = page.getByRole('dialog', { name: /Réinitialiser le mot de passe/ });
+  await dlg.waitFor();
+  const next = dlg.getByRole('button', { name: 'Continuer' });
+  await dlg.getByLabel(/Nouveau mot de passe provisoire/).fill('court');
+  assert.equal(await next.isDisabled(), true, 'mot de passe trop court accepté');
+  await page.keyboard.press('Escape');
+  await dlg.waitFor({ state: 'detached' });
+  // Le focus revient au bouton qui a ouvert la fenêtre.
+  assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Réinitialiser');
+});
+
 await step('Thème sombre', async () => {
   await page.getByRole('button', { name: 'Changer de thème' }).click();
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');

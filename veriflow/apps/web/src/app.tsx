@@ -38,7 +38,14 @@ export const useApp = () => useContext(Ctx);
 // ------------------------------------------------------------------ thème
 function applyTheme(theme: string) {
   const dark = theme === 'dark' || (theme === 'system' && window.matchMedia?.('(prefers-color-scheme: dark)').matches);
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const root = document.documentElement;
+  const next = dark ? 'dark' : 'light';
+  // Passage clair ↔ sombre en fondu bref plutôt qu'un saut brutal de luminosité (sauf au premier affichage).
+  if (root.dataset.theme && root.dataset.theme !== next) {
+    root.classList.add('theme-switching');
+    setTimeout(() => root.classList.remove('theme-switching'), 260);
+  }
+  root.dataset.theme = next;
 }
 
 // ------------------------------------------------------------------ racine : accès
@@ -234,10 +241,10 @@ function Shell({ initialMe, theme, setTheme, onLogout }: { initialMe: Me; theme:
             {missions.map((m) => <option key={m.id} value={m.id}>{m.data.reference} — {m.data.title}</option>)}
           </select>
           <div className="spacer" />
-          <span className="row small muted" style={{ whiteSpace: 'nowrap' }} title={syncStatus.label}><span className={`dot ${syncStatus.cls}`} />{syncStatus.label}</span>
+          <span className="sync small muted" title={syncStatus.label}><span className={`dot ${syncStatus.cls}`} />{syncStatus.label}</span>
           <button className="btn ghost sm" title="Notifications" aria-label="Notifications" onClick={() => toast('info', sync?.conflicts ? `${sync.conflicts} conflit(s) de synchronisation à résoudre (Paramètres > Synchronisation).` : 'Aucune notification.')}><Bell />{!!sync?.conflicts && <Badge kind="danger">{sync.conflicts}</Badge>}</button>
           <button className="btn ghost sm" title="Thème clair / sombre" aria-label="Changer de thème" onClick={() => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')}>{document.documentElement.dataset.theme === 'dark' ? <Sun /> : <Moon />}</button>
-          <span className="small" title={role ? ROLES[role] : ''}><b>{me.user.display_name}</b>{role && <span className="muted"> · {ROLES[role]}</span>}</span>
+          <span className="small who" title={`${me.user.display_name}${role ? ' · ' + ROLES[role] : ''}`}><b>{me.user.display_name}</b>{role && <span className="muted"> · {ROLES[role]}</span>}</span>
           <button className="btn ghost sm" onClick={onLogout} title={isDesktop ? 'Verrouiller' : 'Se déconnecter'} aria-label={isDesktop ? 'Verrouiller' : 'Se déconnecter'}>{isDesktop ? <Lock /> : <LogOut />}</button>
         </header>
         <main className="main" id="main">{pages[page]}</main>

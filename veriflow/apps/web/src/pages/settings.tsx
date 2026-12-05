@@ -4,7 +4,7 @@ import { ROLES } from '@veriflow/core-browser';
 import { call, host, isDesktop } from '../api';
 import { useApp } from '../app';
 import { t } from '../i18n';
-import { Badge, Confirm, Empty, Field, Modal, NeedContext, Select, Tabs, fmtDate, useAction, useLoad } from '../ui';
+import { Badge, Confirm, Empty, Field, Modal, NeedContext, Prompt, Select, Tabs, fmtDate, useAction, useLoad } from '../ui';
 
 type Tab = 'general' | 'account' | 'users' | 'security' | 'backup' | 'sync' | 'audit' | 'trash' | 'demo' | 'ai' | 'about';
 
@@ -83,6 +83,7 @@ function Users() {
   const [create, setCreate] = useState<any | null>(null);
   const [confirm, setConfirm] = useState<{ title: string; action: (pw: string) => Promise<unknown> } | null>(null);
   const { run } = useAction();
+  const [resetFor, setResetFor] = useState<any | null>(null);
   return (
     <div className="card">
       <div className="row end"><button className="btn" onClick={() => setCreate({ username: '', display_name: '', email: '', new_password: '', is_system_admin: false })}>Nouvel utilisateur</button></div>
@@ -90,8 +91,11 @@ function Users() {
         {l.data?.map((u) => <tr key={u.id}><td className="mono">{u.username}</td><td>{u.display_name}</td><td>{u.is_system_admin ? 'Oui' : ''}</td><td>{fmtDate(u.last_login_at)}</td>
           <td>{u.disabled ? <Badge kind="danger">Désactivé</Badge> : u.locked_until && u.locked_until > new Date().toISOString() ? <Badge kind="warn">Verrouillé</Badge> : <Badge kind="ok">Actif</Badge>}</td>
           <td className="num"><button className="btn ghost sm" onClick={() => setConfirm({ title: u.disabled ? 'Réactiver le compte' : 'Désactiver le compte', action: (password) => call('users.setDisabled', { userId: u.id, disabled: !u.disabled, password }) })}>{u.disabled ? 'Réactiver' : 'Désactiver'}</button>
-            <button className="btn ghost sm" onClick={() => { const np = window.prompt('Nouveau mot de passe provisoire (12 caractères min., majuscules, minuscules, chiffres)'); if (np) setConfirm({ title: 'Réinitialiser le mot de passe', action: (password) => call('users.resetPassword', { userId: u.id, new_password: np, password }) }); }}>Réinitialiser</button></td></tr>)}
+            <button className="btn ghost sm" onClick={() => setResetFor(u)}>Réinitialiser</button></td></tr>)}
       </tbody></table>
+      {resetFor && <Prompt title={`Réinitialiser le mot de passe de ${resetFor.username}`} label="Nouveau mot de passe provisoire" hint="12 caractères min., majuscules, minuscules, chiffres" type="password" minLength={12} submitLabel="Continuer"
+        onClose={() => setResetFor(null)}
+        onSubmit={(np) => { const u = resetFor; setResetFor(null); setConfirm({ title: 'Réinitialiser le mot de passe', action: (password) => call('users.resetPassword', { userId: u.id, new_password: np, password }) }); }} />}
       {create && <Modal title="Nouvel utilisateur" onClose={() => setCreate(null)} footer={<><button className="btn" onClick={() => setCreate(null)}>Annuler</button><button className="btn primary" onClick={() => setConfirm({ title: 'Créer l\'utilisateur', action: async (password) => { await call('users.create', { ...create, password }); setCreate(null); } })}>Créer</button></>}>
         <div className="grid2">
           <Field label="Identifiant"><input value={create.username} onChange={(e) => setCreate({ ...create, username: e.target.value })} /></Field>

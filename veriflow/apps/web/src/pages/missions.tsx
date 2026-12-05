@@ -3,7 +3,7 @@ import { Plus, Upload, Trash2 } from 'lucide-react';
 import { MISSION_STATUSES, MISSION_TRANSITIONS, MISSION_TYPES, type MissionStatus } from '@veriflow/core-browser';
 import { call, fileToBase64 } from '../api';
 import { useApp } from '../app';
-import { Badge, Confirm, Drawer, Empty, Field, ListInput, Modal, NeedContext, Select, Tabs, fmtDate, useAction, useLoad } from '../ui';
+import { Badge, Confirm, Drawer, Empty, Field, ListInput, Modal, NeedContext, Prompt, Select, Tabs, fmtDate, useAction, useLoad } from '../ui';
 
 const STATUS_KIND: Record<string, 'ok' | 'warn' | 'grey' | 'danger'> = { preparation: 'grey', en_cours: 'warn', revue: 'warn', finalisee: 'ok', archivee: 'grey' };
 
@@ -197,6 +197,7 @@ function DataPanel() {
   const rows = useLoad<any>(() => (cur ? call('records.list', { missionId, dataset: cur, offset, limit: 100, q }) : Promise.resolve(null)), [missionId, cur, offset, q]);
   const [rec, setRec] = useState<any | null>(null);
   const [corr, setCorr] = useState({ field: '', value: '', reason: '' });
+  const [cancelCorr, setCancelCorr] = useState<any | null>(null);
   const { run } = useAction();
   const open = (id: string) => call('records.get', { id }).then(setRec);
   const cols = rows.data?.rows[0] ? Object.keys(rows.data.rows[0].values).slice(0, 9) : [];
@@ -218,7 +219,7 @@ function DataPanel() {
         {!rec.corrections.length ? <p className="muted small">Aucune.</p> : rec.corrections.map((c: any) => <div key={c.id} className="card flat small" style={{ marginBottom: 6 }}>
           <b>{c.data.field}</b> : {String(c.data.old_value ?? '∅')} → {String(c.data.new_value ?? '∅')} <Badge kind={c.data.status === 'active' ? 'ok' : 'grey'}>{c.data.status}</Badge><br />
           <span className="muted">{c.data.reason} — {c.data.by}, {fmtDate(c.created_at)}</span>
-          {c.data.status === 'active' && can('assessment.edit') && <button className="btn ghost sm" onClick={async () => { const reason = window.prompt('Motif de l\'annulation (5 caractères minimum)'); if (reason && await run(() => call('corrections.cancel', { id: c.id, reason, version: c.version }), 'Correction annulée.')) open(rec.id); }}>Annuler</button>}
+          {c.data.status === 'active' && can('assessment.edit') && <button className="btn ghost sm" onClick={() => setCancelCorr(c)}>Annuler</button>}
         </div>)}
         {can('assessment.edit') && <div className="col" style={{ marginTop: 10 }}>
           <Field label="Champ à corriger"><Select value={corr.field} allowEmpty="—" options={Object.keys(rec.values).map((k) => [k, k])} onChange={(field) => setCorr({ ...corr, field })} /></Field>
@@ -227,6 +228,9 @@ function DataPanel() {
           <button className="btn primary" disabled={!corr.field} onClick={async () => { if (await run(() => call('corrections.add', { id: rec.id, field: corr.field, value: corr.value, reason: corr.reason }), 'Correction enregistrée.')) { setCorr({ field: '', value: '', reason: '' }); open(rec.id); rows.reload(); } }}>Enregistrer la correction</button>
         </div>}
       </Drawer>}
+      {cancelCorr && rec && <Prompt title="Annuler la correction" label="Motif de l'annulation" hint="5 caractères minimum" minLength={5} submitLabel="Annuler la correction"
+        onClose={() => setCancelCorr(null)}
+        onSubmit={async (reason) => { if (await run(() => call('corrections.cancel', { id: cancelCorr.id, reason, version: cancelCorr.version }), 'Correction annulée.')) { setCancelCorr(null); open(rec.id); } }} />}
     </div>
   );
 }

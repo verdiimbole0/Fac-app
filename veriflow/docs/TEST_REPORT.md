@@ -9,7 +9,7 @@ Tous les résultats ci-dessous proviennent d'**exécutions réelles**. Rien n'es
 | Construction (web, bureau, serveur) + vérification des types | Linux | ✔ |
 | Tests unitaires et d'intégration (vitest) | Linux | **150 / 150** réussis, 0 ignoré |
 | Tests unitaires et d'intégration (vitest) | Windows (CI) | **149 réussis, 1 ignoré** (rendu LibreOffice, absent de la machine) |
-| E2E application de bureau, **réseau coupé** (`unshare -n`) | Linux | **23 / 23** étapes |
+| E2E application de bureau, **réseau coupé** (`unshare -n`) | Linux | **24 / 24** étapes |
 | E2E application de bureau | Windows (CI) | **23 / 23** étapes |
 | E2E en ligne : serveur HTTPS + navigateur + poste synchronisé | Linux et Windows (CI) | **15 / 15** étapes |
 | Test de fumée de l'application **empaquetée** | Linux | **4 / 4** vérifications |
@@ -34,7 +34,7 @@ CI Windows (`.github/workflows/veriflow-windows.yml`, `windows-latest`) : exécu
 | `apps/server/test/server.test.ts` | 11 | en-têtes de sécurité ; verrouillage après 5 échecs ; identifiant inconnu = mauvais mot de passe ; cookie, CSRF, révocation ; TOTP exigé et anti-rejeu ; isolation des organisations ; robustesse (2 Mio → 413, Origin `null` → 403, cookie mal encodé → 401, URL malformée < 500) ; verrouillage sur codes TOTP erronés ; révocation des sessions au changement de mot de passe ; traversée de répertoire ; scénario de synchronisation complet (association, second poste, conflit, pièce falsifiée refusée, autre organisation 403, membre retiré refusé, poste révoqué) |
 | **Total** | **150** | |
 
-## 3. E2E application de bureau (réseau coupé) — 23 / 23
+## 3. E2E application de bureau (réseau coupé) — 24 / 24
 
 Exécuté dans un espace de noms réseau sans aucune interface externe (`unshare -rn`, boucle locale seule) : l'application démarre et fonctionne entièrement hors ligne.
 
@@ -53,6 +53,7 @@ Exécuté dans un espace de noms réseau sans aucune interface externe (`unshare
 13. Génération du mémorandum Word et export DOCX
 14. « Ouvrir dans Word » refuse un contenu qui n'est pas un document Word sûr
 15. Journal d'audit intègre
+15 bis. Réinitialisation d'un mot de passe : saisie dans une fenêtre de l'application (longueur minimale, Échap, focus rendu) — ajoutée avec l'audit de l'interface (`AUDIT_DESIGN.md`)
 16. Thème sombre
 17. Page sans accès réseau : toute requête externe bloquée
 18. Verrouillage, mot de passe erroné refusé, déverrouillage
