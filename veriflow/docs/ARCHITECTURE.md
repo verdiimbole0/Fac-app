@@ -41,18 +41,18 @@ veriflow/
 ```
  ┌──────────── Poste (Electron) ────────────┐            ┌──────── Serveur (Fastify) ────────┐
  │ Renderer React (sandbox, CSP, sans Node) │            │ Navigateur → même UI React        │
- │        │ window.veriflow.invoke()        │            │        │ HTTPS /api/v1/rpc        │
+ │        │ window.veriflow.rpc()/host()    │            │        │ HTTPS /api/v1/rpc        │
  │ Preload (contextBridge, liste blanche)   │            │ Auth (Argon2id, TOTP, sessions)   │
  │        │ IPC                             │   HTTPS    │        │                          │
  │ Main : services RPC (zod + RBAC)  ───────┼──sync────► │ Services RPC identiques (zod+RBAC)│
  │        │                                 │  (outbox)  │        │                          │
- │ SQLCipher local + pièces AES-256-GCM     │ ◄──pull─── │ 1 base SQLCipher PAR organisation │
+ │ SQLCipher local + pièces AES-256-GCM     │ ◄──pull─── │ Base SQLCipher + base de contrôle │
  │ Clé maître : safeStorage + mot de passe  │            │ Clé maître serveur (env/fichier)  │
  └──────────────────────────────────────────┘            └───────────────────────────────────┘
 ```
 
 ## 5. Stockage et chiffrement
-- **Base locale** : SQLite chiffrée (SQLCipher via sqlite3mc). La clé de 256 bits est générée aléatoirement à l'installation, **jamais stockée en clair** : elle est enveloppée (AES-256-GCM) par une clé dérivée du mot de passe (Argon2id) **puis** par le coffre-fort OS (`safeStorage`). Une **clé de récupération** affichée une seule fois enveloppe aussi la clé. Sans coffre-fort sûr (Linux sans libsecret), l'application refuse de démarrer sauf activation explicite et tracée du mode « mot de passe seul » (documenté dans `ADMIN_SECURITY_GUIDE.md`).
+- **Base locale** : SQLite chiffrée (SQLCipher via sqlite3mc). La clé de 256 bits est générée aléatoirement à l'installation, **jamais stockée en clair** : elle est enveloppée (AES-256-GCM) par une clé dérivée du mot de passe (Argon2id) **puis** par le coffre-fort OS (`safeStorage`). Une **clé de récupération** affichée une seule fois enveloppe aussi la clé. Sans coffre-fort sûr (Linux sans trousseau : `safeStorage` en mode `basic_text`), l'enveloppe ne dépend que du mot de passe (Argon2id) ; l'utilisateur en est averti à la création du compte (voir `KNOWN_LIMITATIONS.md`).
 - Si la clé est indisponible ou incorrecte : **échec sûr**, message explicite, aucune base non chiffrée n'est ouverte ni créée.
 - **Pièces jointes** : fichiers chiffrés AES-256-GCM (clé dérivée HKDF par pièce), noms de fichiers aléatoires, empreinte SHA-256 vérifiée à la lecture.
 - **Migrations** versionnées (`packages/services/src/migrations.ts`), exécutées dans une transaction, avec `PRAGMA integrity_check` au démarrage.
@@ -65,21 +65,24 @@ veriflow/
 - **Conflits** : stockés dans `sync_conflicts` avec les deux versions, l'auteur et les dates ; l'utilisateur choisit « garder ma version » (re-push forcé tracé) ou « prendre la version serveur » (version locale archivée dans le conflit). Tout est journalisé.
 - **Suppression** : logique (`deleted_at`) → corbeille restaurable ; la purge définitive est une action administrateur tracée.
 - Tables append-only (journal d'audit, historique d'alertes) : insertion seule, sans conflit possible.
-- **Isolation** : une base par organisation côté serveur ; chaque requête vérifie l'appartenance du compte à l'organisation et le rôle.
+- **Isolation** : base serveur unique ; la couche service vérifie, à chaque requête, l'appartenance du compte à l'organisation et son rôle ; les jetons d'appareil sont liés à une organisation et le rôle est recalculé à chaque requête (voir `KNOWN_LIMITATIONS.md` pour la séparation physique par organisation, non retenue dans cette version).
+- **Association** : un poste publie une organisation (créée sur le serveur au premier envoi, l'utilisateur en devient administrateur) ou rejoint une organisation existante (rôle accordé par le serveur, reporté localement). Le jeton d'appareil est stocké dans la base chiffrée du poste et sous forme d'empreinte sur le serveur. Les requêtes de synchronisation passent par une session réseau dédiée du processus principal (la page n'a aucun accès réseau).
+- **Pièces jointes** : envoyées avant leur ligne de métadonnées ; le serveur refuse une ligne dont le contenu reçu ne correspond pas à l'empreinte ; un contenu enregistré n'est jamais écrasé.
 
-## 7. Sécurité applicative (résumé — détail dans `MODELE_MENACE.md` et `ADMIN_SECURITY_GUIDE.md`)
+## 7. Sécurité applicative (résumé — détail dans `THREAT_MODEL.md` et `ADMIN_SECURITY_GUIDE.md`)
 - Electron : `contextIsolation`, `sandbox`, `nodeIntegration:false`, `webSecurity`, CSP `default-src 'self'`, navigation et nouvelles fenêtres bloquées, permissions (caméra, géoloc…) refusées, protocole `app://` local, fuses (désactivation `RunAsNode`, inspection, chargement de modules hors asar).
 - RPC : liste blanche de méthodes, schéma zod par méthode, contrôle de permission par rôle **et** par organisation dans la couche service (pas dans l'UI).
 - SQL exclusivement paramétré ; noms de tables/colonnes issus de listes blanches.
 - Fichiers importés : extension + signature binaire + taille + nombre d'entrées/ratio de compression des archives ; macros (`vbaProject.bin`), exécutables et scripts refusés.
-- Mots de passe Argon2id ; verrouillage progressif ; messages génériques ; verrouillage de session après inactivité ; réauthentification pour les opérations sensibles (sauvegarde/restauration, purge, changement de rôle, export de clé).
+- Mots de passe Argon2id ; verrouillage progressif ; messages génériques ; verrouillage de session après inactivité ; réauthentification pour les opérations sensibles (sauvegarde/restauration, suppression d'organisation, gestion des comptes, nouvelle clé de récupération).
+- Version installée : fusibles Electron, options de débogage à distance refusées, points d'entrée de test inactifs.
 - Journal d'audit append-only (déclencheurs SQLite interdisant UPDATE/DELETE) avec **chaîne de hachage** vérifiable.
 
 ## 8. Génération Word
 Le générateur écrit directement du WordprocessingML (tableaux Word natifs, en-têtes/pieds, champs `PAGE`, lignes d'en-tête répétées `tblHeader`, lignes insécables `cantSplit`), d'après les mesures exactes relevées dans `ANALYSE_MODELE_MEMO.md`. Un modèle `.docx` importé est conservé intact ; Veriflow en reprend les styles, le thème, les en-têtes et pieds (avec remplacement de champs `{{...}}`), et génère le corps. Les rendus sont contrôlés par conversion LibreOffice → PDF → PNG dans les tests.
 
 ## 9. IA facultative
-Désactivée par défaut. Activation par un administrateur avec consentement explicite ; clé API chiffrée par le coffre-fort ; pseudonymisation des noms, montants et identifiants avant envoi ; toute sortie marquée `Suggestion IA – à valider`, éditable et refusable ; l'IA ne modifie jamais un statut, un montant ou une conclusion.
+**Cette version ne contient aucun connecteur IA** : l'onglet « Assistance IA » l'indique et rien n'est envoyé à l'extérieur. Les fondations sont en place et testées : module de pseudonymisation (`packages/core/src/pseudonymize.ts` : noms, montants, identifiants remplacés par des jetons réversibles localement), point d'extension `host.ai` du service (nul par défaut), libellé `Suggestion IA – à valider`. Le futur connecteur devra : rester désactivé par défaut, exiger l'activation explicite d'un administrateur, chiffrer la clé API, n'envoyer que du texte pseudonymisé (jamais de pièce), et ne jamais modifier un statut, un montant ou une conclusion.
 
 ## 10. Internationalisation
 Interface en français ; les libellés sont centralisés dans `apps/web/src/i18n/fr.ts` pour permettre d'autres langues.
