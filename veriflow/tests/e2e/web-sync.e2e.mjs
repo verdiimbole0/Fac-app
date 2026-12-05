@@ -126,6 +126,20 @@ await step('Requête sans jeton anti-CSRF refusée par le serveur', async () => 
   assert.equal(status, 403);
 });
 
+await step('Injection de contenu actif (XSS) dans un champ : affichée comme texte, jamais exécutée', async () => {
+  const payload = '<img src=x onerror="window.__xss=1"><script>window.__xss=2</script>';
+  const r = await webRpc('mission.create', { orgId, data: { reference: 'XSS-1', title: payload, type: 'revue_ci' } });
+  assert.ok(r.ok, JSON.stringify(r));
+  await web.reload();
+  await nav(web, 'Missions');
+  const row = web.locator('table.t tr', { hasText: 'XSS-1' }).first();
+  await row.waitFor({ timeout: 20000 });
+  assert.ok((await row.textContent()).includes(payload), 'le contenu doit apparaître littéralement');
+  assert.equal(await web.evaluate(() => window.__xss), undefined);
+  assert.equal(await web.locator('img[src="x"]').count(), 0);
+  assert.ok((await webRpc('mission.delete', { missionId: r.result.id })).ok);
+});
+
 // ---------- Poste de bureau ----------
 const userData = mkdtempSync(path.join(tmpdir(), 'vf-e2e-desk-'));
 electronApp = await electron.launch({ args: ['--no-sandbox', path.join(root, 'apps/desktop/dist/main.cjs')], env: { ...process.env, VERIFLOW_USER_DATA: userData, VERIFLOW_E2E: '1', VERIFLOW_NO_OS_VAULT: '1', ELECTRON_DISABLE_SECURITY_WARNINGS: '1' } });

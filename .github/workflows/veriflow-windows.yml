@@ -24,8 +24,11 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: veriflow/package-lock.json
-      - name: Dépendances (versions verrouillées)
-        run: npm ci --no-audit --no-fund
+      - name: Dépendances (versions verrouillées, sans scripts d'installation tiers)
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node node_modules/electron/install.js
+          npx playwright install chromium
       - name: Audit des dépendances (production)
         run: npm audit --omit=dev --audit-level=high
       - name: Construction

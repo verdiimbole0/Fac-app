@@ -27,6 +27,7 @@ const pkg = {
   dependencies: Object.fromEntries(RUNTIME.map((d) => [d, rootPkg.dependencies[d]])),
 };
 writeFileSync(path.join(out, 'package.json'), JSON.stringify(pkg, null, 2));
-// Versions exactes, sans scripts tiers autres que la récupération des binaires préconstruits des modules natifs.
-execSync('npm install --omit=dev --no-audit --no-fund --no-package-lock', { cwd: out, stdio: 'inherit' });
+// Versions exactes, SANS exécuter de scripts tiers : les modules natifs embarquent leurs binaires N-API préconstruits
+// (better-sqlite3-multiple-ciphers : prebuilds/<plateforme>.node ; @node-rs/argon2 : paquet optionnel par plateforme).
+execSync('npm install --omit=dev --ignore-scripts --no-audit --no-fund --no-package-lock', { cwd: out, stdio: 'inherit' });
 console.log('dossier applicatif prêt →', out);
