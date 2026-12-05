@@ -1,7 +1,7 @@
 // Base locale chiffrée (SQLCipher via SQLite3MultipleCiphers). Ouverture « fail-safe » : sans clé valide,
 // aucune donnée n'est lue et une erreur explicite est levée ; jamais de repli vers une base en clair.
 import Database from 'better-sqlite3-multiple-ciphers';
-import { existsSync, readFileSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readSync } from 'node:fs';
 import { MIGRATIONS } from './migrations';
 
 export type DB = Database.Database;
@@ -24,7 +24,9 @@ export interface OpenOptions { readonly?: boolean; skipMigrations?: boolean }
 export function openDatabase(file: string, key: Buffer | null | undefined, opts: OpenOptions = {}): DB {
   if (!key) throw new DatabaseLockedError();
   if (file !== ':memory:' && existsSync(file)) {
-    const head = readFileSync(file).subarray(0, 16);
+    const head = Buffer.alloc(16);
+    const fd = openSync(file, 'r');
+    try { head.fill(0); const n = readSync(fd, head, 0, 16, 0); if (n < 16) head.fill(0); } finally { closeSync(fd); }
     if (head.length === 16 && head.equals(PLAIN_HEADER)) throw new DatabaseLockedError('Base non chiffrée détectée : ouverture refusée.');
   }
   const db = new Database(file, { readonly: !!opts.readonly, fileMustExist: !!opts.readonly });

@@ -10,3 +10,4 @@ release/
 test-output/
 coverage/
 *.vfbak
+tests/e2e/screenshots/

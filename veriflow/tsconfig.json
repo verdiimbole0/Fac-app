@@ -16,6 +16,7 @@
     "baseUrl": ".",
     "paths": {
       "@veriflow/core": ["packages/core/src/index.ts"],
+      "@veriflow/core-browser": ["packages/core/src/browser.ts"],
       "@veriflow/reporting": ["packages/reporting/src/index.ts"],
       "@veriflow/services": ["packages/services/src/index.ts"]
     }
