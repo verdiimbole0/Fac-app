@@ -17,6 +17,7 @@ export const fr = {
   'status.synced': 'Synchronisé',
   'status.error': 'Erreur de synchronisation',
   'status.local': 'Local uniquement (non synchronisé)',
+  'status.server': 'En ligne — données du serveur',
   'status.encrypted': 'Base chiffrée',
   'common.save': 'Enregistrer',
   'common.cancel': 'Annuler',

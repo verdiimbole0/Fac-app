@@ -83,13 +83,27 @@ function lock(reason = 'manual') {
 // ------------------------------------------------------------------ actions de l'hôte (validées)
 const S = z.string().max(500);
 const PW = z.string().min(1).max(200);
-const fetcher: Fetch = (url, init) => net.fetch(url, init as any) as any;
+/**
+ * Requêtes de synchronisation : session réseau dédiée, en mémoire, distincte de celle de la page (dont tout accès
+ * réseau est bloqué). Seul le processus principal l'utilise ; aucun cookie ni cache n'est conservé sur disque.
+ */
+let syncSession: Electron.Session | null = null;
+const fetcher: Fetch = (url, init) => {
+  if (!syncSession) {
+    syncSession = session.fromPartition('veriflow-sync');
+    syncSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
+    syncSession.setPermissionCheckHandler(() => false);
+  }
+  return syncSession.fetch(url, { ...(init as any), cache: 'no-store', credentials: 'omit' }) as any;
+};
 
 async function saveDialog(defaultName: string, filters: Electron.FileFilter[]) {
   const r = isTest && process.env.VERIFLOW_E2E_SAVE_DIR ? { canceled: false, filePath: path.join(process.env.VERIFLOW_E2E_SAVE_DIR, defaultName) } : await dialog.showSaveDialog(win!, { defaultPath: defaultName, filters });
   return r.canceled || !r.filePath ? null : r.filePath;
 }
 
+/** Format des identifiants générés par VERIFLOW (même règle que le service et le serveur). */
+const ZID = z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/, 'Identifiant invalide.');
 const hostActions: Record<string, (p: any) => Promise<unknown> | unknown> = {
   state: () => ({ stage: startupError ? 'error' : !ks ? 'setup' : sess ? 'unlocked' : 'locked', error: startupError, osProtection: ks ? ks.os_protection : (osProtector.available() ? osProtector.name : null), autoLockMinutes: prefs.autoLockMinutes, dataDir: DATA(), appVersion: APP_VERSION }),
   setup: async (p) => {
@@ -137,9 +151,9 @@ const hostActions: Record<string, (p: any) => Promise<unknown> | unknown> = {
   lock: () => { lock(); return { ok: true }; },
   activity: () => { lastActivity = Date.now(); return { ok: true }; },
   'net.status': async () => {
-    if (!net.isOnline()) return { online: false };
+    // Le serveur peut être sur le réseau local sans accès Internet : c'est sa joignabilité qui compte.
     const orgs = svc ? linkedOrgs(svc.db) : [];
-    if (!orgs.length) return { online: true };
+    if (!orgs.length) return { online: net.isOnline() };
     const url = (svc!.db.prepare('SELECT server_url FROM sync_state WHERE org_id = ?').get(orgs[0]) as any).server_url;
     return { online: await ping(fetcher, url) };
   },
@@ -200,15 +214,17 @@ const hostActions: Record<string, (p: any) => Promise<unknown> | unknown> = {
     return { file };
   },
   'sync.link': async (p) => {
-    const x = z.object({ orgId: z.string().uuid(), serverUrl: S, username: z.string().max(100), password: PW, totp: z.string().max(10).default('') }).strict().parse(p);
-    if (!svc!.roleFor(sess!, x.orgId) || !['admin_systeme', 'admin_org', 'chef_mission'].includes(svc!.roleFor(sess!, x.orgId)!)) throw new Error('Permission insuffisante pour associer cette organisation.');
-    const r = await linkOrg(svc!, fetcher, { ...x, deviceName: `${hostname()} (VERIFLOW ${APP_VERSION})` });
-    svc!.call('session.me', {}, sess!);
-    return r;
+    const x = z.object({ orgId: ZID, serverUrl: S, username: z.string().max(100), password: PW, totp: z.string().max(10).default('') }).strict().parse(p);
+    const local = !!svc!.db.prepare('SELECT 1 FROM organizations WHERE id = ? AND deleted_at IS NULL').get(x.orgId);
+    // Publier une organisation du poste : rôle de gestion requis. Rejoindre une organisation du serveur : administrateur du poste.
+    if (local ? !['admin_systeme', 'admin_org', 'chef_mission'].includes(svc!.roleFor(sess!, x.orgId) ?? '') : !sess!.isSystemAdmin) throw new Error('Permission insuffisante pour associer cette organisation.');
+    const r = await linkOrg(svc!, fetcher, { ...x, deviceName: `${hostname()} (VERIFLOW ${APP_VERSION})`, localUserId: sess!.userId });
+    if (!local) await syncOrg(svc!, fetcher, x.orgId);
+    return { ...r, joined: !local };
   },
-  'sync.unlink': (p) => { const { orgId } = z.object({ orgId: z.string().uuid() }).strict().parse(p); if (!svc!.roleFor(sess!, orgId)) throw new Error('Accès refusé.'); unlinkOrg(svc!.db, orgId); return { ok: true }; },
+  'sync.unlink': (p) => { const { orgId } = z.object({ orgId: ZID }).strict().parse(p); if (!svc!.roleFor(sess!, orgId)) throw new Error('Accès refusé.'); unlinkOrg(svc!.db, orgId); return { ok: true }; },
   'sync.now': async (p) => {
-    const { orgId } = z.object({ orgId: z.string().uuid() }).strict().parse(p);
+    const { orgId } = z.object({ orgId: ZID }).strict().parse(p);
     if (!svc!.roleFor(sess!, orgId)) throw new Error('Accès refusé.');
     if (syncing) throw new Error('Une synchronisation est déjà en cours.');
     syncing = true;
@@ -234,7 +250,7 @@ ipcMain.handle('vf:host', async (e, action: unknown, params: unknown) => {
   if (NEEDS_SESSION.has(action) && (!svc || !sess)) return { ok: false, error: { code: 'locked', message: 'Session verrouillée.' } };
   try { return { ok: true, result: await hostActions[action](params ?? {}) }; }
   catch (err) {
-    if (err instanceof z.ZodError) return { ok: false, error: { code: 'invalid', message: err.issues.map((i) => i.message).join(' ; ') } };
+    if (err instanceof z.ZodError) return { ok: false, error: { code: 'invalid', message: `Données invalides : ${err.issues.map((i) => `${i.path.join('.') || 'paramètres'} — ${i.message}`).join(' ; ')}` } };
     if (err instanceof KeystoreError) return { ok: false, error: { code: err.code === 'locked' ? 'locked' : 'invalid', message: err.message } };
     if (err instanceof DatabaseLockedError) return { ok: false, error: { code: 'locked', message: 'Base de données illisible avec cette clé.' } };
     return { ok: false, error: toPublicError(err) };

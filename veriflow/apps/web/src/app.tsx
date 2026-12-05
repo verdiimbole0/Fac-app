@@ -199,7 +199,8 @@ function Shell({ initialMe, theme, setTheme, onLogout }: { initialMe: Me; theme:
     role, can: (p) => can(role, p), page, go: setPage, theme, setTheme, sync, refreshSync,
   };
 
-  const syncStatus = !sync?.linked ? { cls: 'off', label: t('status.local'), icon: <CloudOff size={13} /> }
+  const syncStatus = !isDesktop ? { cls: 'ok', label: t('status.server'), icon: <Cloud size={13} /> }
+    : !sync?.linked ? { cls: 'off', label: t('status.local'), icon: <CloudOff size={13} /> }
     : sync.online === false ? { cls: 'off', label: t('status.offline'), icon: <CloudOff size={13} /> }
       : sync.state?.last_error ? { cls: 'err', label: t('status.error'), icon: <Cloud size={13} /> }
         : sync.pending > 0 || sync.conflicts > 0 ? { cls: 'warn', label: `${t('status.pending')} (${sync.pending}${sync.conflicts ? ` · ${sync.conflicts} conflit(s)` : ''})`, icon: <Cloud size={13} /> }

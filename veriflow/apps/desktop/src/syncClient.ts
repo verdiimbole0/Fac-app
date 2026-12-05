@@ -38,11 +38,21 @@ export async function ping(fetch: Fetch, serverUrl: string): Promise<boolean> {
   try { await req(fetch, `${serverUrl}/api/v1/health`, {}, 4000); return true; } catch { return false; }
 }
 
-export async function linkOrg(svc: Veriflow, fetch: Fetch, p: { orgId: string; serverUrl: string; username: string; password: string; totp?: string; deviceName: string }) {
+/**
+ * Associe le poste à une organisation du serveur. Si l'organisation existe déjà sur ce poste, elle est publiée
+ * (créée sur le serveur au premier envoi) ; sinon le poste rejoint une organisation existante du serveur et
+ * l'utilisateur local `localUserId` reçoit localement le rôle accordé par le serveur.
+ */
+export async function linkOrg(svc: Veriflow, fetch: Fetch, p: { orgId: string; serverUrl: string; username: string; password: string; totp?: string; deviceName: string; localUserId?: string }) {
   const base = normalizeServerUrl(p.serverUrl);
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(p.orgId)) throw new SyncError('Identifiant d\'organisation invalide.');
   const org = svc.db.prepare('SELECT data FROM organizations WHERE id = ? AND deleted_at IS NULL').get(p.orgId) as { data: string } | undefined;
-  if (!org) throw new SyncError('Organisation introuvable.');
-  const r = await req(fetch, `${base}/api/v1/sync/link`, { method: 'POST', body: { username: p.username, password: p.password, totp: p.totp || undefined, orgId: p.orgId, orgName: JSON.parse(org.data).name, deviceName: p.deviceName } });
+  const r = await req(fetch, `${base}/api/v1/sync/link`, { method: 'POST', body: { username: p.username, password: p.password, totp: p.totp || undefined, orgId: p.orgId, orgName: org ? JSON.parse(org.data).name : undefined, deviceName: p.deviceName } });
+  if (!org && p.localUserId) {
+    const has = svc.db.prepare('SELECT 1 FROM memberships WHERE org_id = ? AND user_id = ? AND deleted_at IS NULL').get(p.orgId, p.localUserId);
+    const localRole = r.role === 'admin_systeme' ? 'admin_org' : r.role;
+    if (!has) svc.repo.insert('memberships', { org_id: p.orgId, data: { via: 'sync.link' }, cols: { user_id: p.localUserId, role: localRole } }, p.localUserId);
+  }
   svc.db.prepare('INSERT INTO sync_state(org_id, server_url, last_pull_seq, data) VALUES (?, ?, 0, ?) ON CONFLICT(org_id) DO UPDATE SET server_url = excluded.server_url, data = excluded.data, last_error = NULL')
     .run(p.orgId, base, JSON.stringify({ device_token: r.deviceToken, device_id: r.deviceId, role: r.role, linked_at: new Date().toISOString() }));
   return { role: r.role, created: !!r.created };

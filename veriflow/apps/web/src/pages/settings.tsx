@@ -173,17 +173,60 @@ function Backup() {
   );
 }
 
+function JoinOrg() {
+  const { refreshMe, setOrgId, refreshSync } = useApp();
+  const [j, setJ] = useState({ orgId: '', serverUrl: 'https://', username: '', password: '', totp: '' });
+  const { run, busy } = useAction();
+  return (
+    <div className="card col">
+      <h3>Rejoindre une organisation du serveur</h3>
+      <p className="small muted">Pour travailler sur ce poste avec une organisation déjà publiée sur le serveur par un autre poste. Son identifiant est affiché dans l'onglet Synchronisation du poste d'origine. Vous recevez sur ce poste le rôle accordé par le serveur.</p>
+      <div className="grid2">
+        <Field label="Identifiant de l'organisation" className="span2"><input className="mono" value={j.orgId} onChange={(e) => setJ({ ...j, orgId: e.target.value.trim().toLowerCase() })} /></Field>
+        <Field label="Adresse du serveur" className="span2"><input value={j.serverUrl} onChange={(e) => setJ({ ...j, serverUrl: e.target.value })} /></Field>
+        <Field label="Identifiant serveur"><input value={j.username} onChange={(e) => setJ({ ...j, username: e.target.value })} /></Field>
+        <Field label="Mot de passe serveur"><input type="password" value={j.password} onChange={(e) => setJ({ ...j, password: e.target.value })} /></Field>
+        <Field label="Code de vérification (si activé)"><input inputMode="numeric" value={j.totp} onChange={(e) => setJ({ ...j, totp: e.target.value })} /></Field>
+      </div>
+      <div><button className="btn primary" disabled={busy || !j.orgId} onClick={async () => { if (await run(() => host('sync.link', j), 'Organisation rejointe et synchronisée.')) { const id = j.orgId; setJ({ ...j, orgId: '', password: '', totp: '' }); await refreshMe(); setOrgId(id); refreshSync(); } }}>Rejoindre</button></div>
+    </div>
+  );
+}
+
+const asData = (row: any): Record<string, unknown> | null => {
+  if (!row) return null;
+  const r = row.row ?? row;
+  const d = typeof r.data === 'string' ? (() => { try { return JSON.parse(r.data); } catch { return { valeur: r.data }; } })() : (r.data ?? {});
+  return { ...d, ...(r.deleted_at ? { '(supprimé le)': r.deleted_at } : {}) };
+};
+const showVal = (v: unknown) => v === undefined || v === null || v === '' ? '—' : typeof v === 'object' ? JSON.stringify(v) : String(v);
+
+/** Présentation lisible d'un conflit : seuls les champs qui diffèrent entre les deux versions. */
+function ConflictDiff({ local, remote }: { local: any; remote: any }) {
+  const l = asData(local); const r = asData(remote);
+  if (!r) return <div className="alert warn" style={{ marginTop: 6 }}>Modification refusée par le serveur : {local?.reason ?? remote?.reason ?? 'motif non précisé'}.</div>;
+  const keys = [...new Set([...Object.keys(l ?? {}), ...Object.keys(r)])].filter((k) => JSON.stringify(l?.[k]) !== JSON.stringify(r[k]));
+  return (
+    <table className="t small" style={{ marginTop: 6 }}>
+      <thead><tr><th>Champ</th><th>Version de ce poste</th><th>Version du serveur</th></tr></thead>
+      <tbody>{keys.length ? keys.map((k) => <tr key={k}><td className="mono">{k}</td><td>{showVal(l?.[k])}</td><td>{showVal(r[k])}</td></tr>)
+        : <tr><td colSpan={3} className="muted">Contenus identiques (seules les versions diffèrent).</td></tr>}</tbody>
+    </table>
+  );
+}
+
 function Sync() {
-  const { orgId, sync, refreshSync, can } = useApp();
+  const { orgId, sync, refreshSync, can, me } = useApp();
+  const join = isDesktop && me?.user.is_system_admin ? <JoinOrg /> : null;
   const conflicts = useLoad<any[]>(() => (orgId ? call('sync.conflicts', { orgId }) : Promise.resolve([])), [orgId, sync?.conflicts]);
   const [link, setLink] = useState({ serverUrl: 'https://', username: '', password: '', totp: '' });
   const { run, busy } = useAction();
-  if (!orgId) return <NeedContext what="org" />;
   if (!isDesktop) return <div className="card"><p>Vous utilisez la version en ligne : les données sont directement celles du serveur.</p></div>;
+  if (!orgId) return <>{join ?? <NeedContext what="org" />}</>;
   return (
     <>
       <div className="card col">
-        <dl className="kv"><dt>État</dt><dd>{sync?.linked ? (sync.online === false ? t('status.offline') : sync.state?.last_error ? `${t('status.error')} : ${sync.state.last_error}` : sync.pending ? t('status.pending') : t('status.synced')) : t('status.local')}</dd>
+        <dl className="kv"><dt>Identifiant de l'organisation</dt><dd className="mono">{orgId}</dd><dt>État</dt><dd>{sync?.linked ? (sync.online === false ? t('status.offline') : sync.state?.last_error ? `${t('status.error')} : ${sync.state.last_error}` : sync.pending ? t('status.pending') : t('status.synced')) : t('status.local')}</dd>
           {sync?.linked && <><dt>Serveur</dt><dd className="mono">{sync.state?.server_url}</dd><dt>Modifications en attente</dt><dd>{sync.pending}</dd><dt>Dernier envoi</dt><dd>{fmtDate(sync.state?.last_push_at)}</dd><dt>Dernière réception</dt><dd>{fmtDate(sync.state?.last_pull_at)}</dd></>}</dl>
         {sync?.linked ? <div className="row"><button className="btn primary" disabled={busy} onClick={async () => { await run(() => host('sync.now', { orgId }), 'Synchronisation terminée.'); refreshSync(); conflicts.reload(); }}><RefreshCw /> Synchroniser maintenant</button>
           {can('sync.manage') && <button className="btn" onClick={async () => { await run(() => host('sync.unlink', { orgId }), 'Synchronisation désactivée pour cette organisation.'); refreshSync(); }}>Dissocier</button>}</div>
@@ -202,11 +245,12 @@ function Sync() {
         <h3>Conflits à résoudre</h3>
         {!conflicts.data?.length ? <Empty>Aucun conflit.</Empty> : conflicts.data.map((c) => <div key={c.id} className="card flat" style={{ marginBottom: 8 }}>
           <b>{c.tbl}</b> <span className="mono small">{c.entity_id}</span> — détecté le {fmtDate(c.detected_at)}
-          <div className="grid2" style={{ marginTop: 6 }}><div><div className="small muted">Version locale</div><pre className="json">{JSON.stringify(c.local?.data ?? c.local, null, 1)}</pre></div><div><div className="small muted">Version serveur</div><pre className="json">{JSON.stringify(c.remote?.data ?? c.remote, null, 1)}</pre></div></div>
+          <ConflictDiff local={c.local} remote={c.remote} />
           {can('sync.manage') && <div className="row end"><button className="btn sm" onClick={async () => { if (await run(() => call('sync.resolve', { orgId, conflictId: c.id, choice: 'keep_local' }), 'Version locale conservée (sera renvoyée).')) { conflicts.reload(); refreshSync(); } }}>Garder la version locale</button>
             <button className="btn sm" onClick={async () => { if (await run(() => call('sync.resolve', { orgId, conflictId: c.id, choice: 'keep_remote' }), 'Version serveur appliquée.')) { conflicts.reload(); refreshSync(); } }}>Garder la version serveur</button></div>}
         </div>)}
       </div>
+      {join}
     </>
   );
 }
