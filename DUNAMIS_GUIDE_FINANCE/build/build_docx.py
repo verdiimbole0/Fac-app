@@ -63,3 +63,15 @@ open(os.path.join(BUILD, 'livre_docx.md'), 'w').write(md)
 subprocess.run(['pandoc', os.path.join(BUILD, 'livre_docx.md'), '-f', 'markdown+fenced_divs+pipe_tables', '-o', os.path.join(OUT, 'Livre_DUNAMIS_Finance.docx'),
                 '--reference-doc', ref_path, '--toc', '--toc-depth=2', '-M', 'toc-title=Table des matières'], check=True)
 print('docx ok')
+
+# remplace les puces en tiret ajoutées par pandoc par des puces rondes
+import zipfile, shutil
+src = os.path.join(OUT, 'Livre_DUNAMIS_Finance.docx'); tmp = src + '.tmp'
+with zipfile.ZipFile(src) as zi, zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zo:
+    for it in zi.infolist():
+        data = zi.read(it.filename)
+        if it.filename == 'word/numbering.xml':
+            data = data.decode('utf-8').replace('w:val="–"', 'w:val="◦"').replace('w:val="—"', 'w:val="▪"').encode('utf-8')
+        zo.writestr(it, data)
+shutil.move(tmp, src)
+print('puces ok')

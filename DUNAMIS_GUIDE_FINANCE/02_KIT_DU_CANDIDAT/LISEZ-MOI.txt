@@ -1,0 +1,45 @@
+LISEZ-MOI
+DUNAMIS · KIT DU CANDIDAT FINANCE
+Ressources du livre « NE SOIS PLUS JAMAIS LE CANDIDAT QUI ÉCHOUE »
+Contact : dunamis578@gmail.com
+
+CONTENU DU KIT
+
+02_CV_PROFESSIONNELS (Bonus 1)
+  Huit modèles de CV compatibles ATS (format .docx) : généraliste, audit, banque, conseil, assurance, contrôle de gestion, analyste financier, jeune diplômé. Tous les contenus sont fictifs et doivent être remplacés par ton parcours réel.
+
+03_FICHES_DE_REVISION (Bonus 2)
+  Fiches_Revision_Finance.pdf : douze fiches de synthèse.
+
+04_EXCEL_FINANCE (Bonus 3)
+  Onze classeurs avec formules réelles et Manuel_Utilisation_Excel.pdf.
+
+05_PACK_ENTRETIEN (Bonus 4)
+  Questions_Entretiens_Corriges.pdf : 100 questions FIT, 100 questions techniques, 30 questions pièges, 20 mises en situation, 10 simulations, grilles d'auto-évaluation, 19 fiches sectorielles.
+
+06_PERSONAL_BRANDING (Bonus 5)
+  Guide_Personal_Branding.pdf, Lettre_de_Motivation_Modele.docx, Benchmarking_Profils.xlsx, Suivi_Candidatures.xlsx.
+
+07_PROMPTS_IA (Bonus 6)
+  Bibliotheque_Prompts_IA.pdf : 32 prompts avec leurs précautions.
+  Règle absolue : ne copie jamais de données confidentielles d'un employeur, d'un client ou d'un tiers dans un outil d'IA non autorisé.
+
+08_PROGRAMME_90_JOURS (Bonus 7)
+  Programme_90_Jours.pdf et Suivi_Preparation.xlsx.
+
+09_LEXIQUE_FINANCIER (Bonus 8)
+  Lexique_Francais_Anglais.pdf.
+
+10_DOCUMENTATION (Bonus 9)
+  Bibliographie.pdf et Sources_et_Licences.txt.
+
+PAR OÙ COMMENCER ?
+  1. Lis l'introduction du livre et fais l'auto-diagnostic.
+  2. Ouvre Programme_90_Jours.pdf et Suivi_Preparation.xlsx.
+  3. Suis le programme semaine par semaine : chaque semaine indique les bonus à utiliser.
+
+LOGICIELS
+  PDF : tout lecteur PDF. DOCX : Microsoft Word, LibreOffice Writer ou équivalent. XLSX : Microsoft Excel 2010 ou ultérieur, LibreOffice Calc ou équivalent. Dans les classeurs, les cellules jaunes servent à la saisie et les cellules blanches contiennent les formules.
+
+DROITS
+  Ce kit est réservé à l'usage personnel de l'acheteur du livre. Toute reproduction, diffusion ou revente sans autorisation écrite est interdite. Voir 10_DOCUMENTATION/Sources_et_Licences.txt.

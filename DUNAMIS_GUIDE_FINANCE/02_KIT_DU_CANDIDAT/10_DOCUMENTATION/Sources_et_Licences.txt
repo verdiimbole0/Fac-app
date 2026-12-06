@@ -1,0 +1,24 @@
+SOURCES ET LICENCES
+Collection DUNAMIS · NE SOIS PLUS JAMAIS LE CANDIDAT QUI ÉCHOUE
+Kit du candidat · Contact : dunamis578@gmail.com
+
+1. CONTENUS ORIGINAUX
+Les textes, fiches, questions, prompts, tableaux, figures et classeurs de ce kit ont été rédigés et conçus pour la collection DUNAMIS. Ils sont réservés à l'usage personnel de l'acheteur du livre. Toute reproduction, diffusion, revente ou mise en ligne, totale ou partielle, sans autorisation écrite est interdite, dans les limites prévues par la loi applicable.
+
+2. DONNÉES FICTIVES
+Toutes les entreprises, personnes, montants et parcours utilisés dans les exemples (dont Kivu Distribution SARL, les CV et les candidatures) sont fictifs. Toute ressemblance avec des personnes ou organisations réelles serait fortuite.
+
+3. SOURCES CITÉES
+Les textes juridiques, normes et publications cités dans la bibliographie appartiennent à leurs auteurs et organismes respectifs (OHADA, IFRS Foundation, IAASB, IIA, COSO, Comité de Bâle, GAFI, BCC, BEAC, COBAC, BCEAO, ARCA, CIMA, Banque mondiale, FMI, BAD, Microsoft, NIST, Union européenne). Ils sont cités à titre de référence ; aucun extrait substantiel n'est reproduit. Consulte toujours la version officielle en vigueur sur le site de l'organisme.
+
+4. POLICES DE CARACTÈRES
+Les documents PDF utilisent les polices Montserrat et Source Sans 3, distribuées sous licence SIL Open Font License 1.1, et DejaVu (licence libre Bitstream Vera et domaine public) pour certains symboles.
+
+5. LOGICIELS
+Les classeurs sont au format Office Open XML (.xlsx) et les modèles au format .docx. Ils s'ouvrent avec Microsoft Office, LibreOffice ou tout logiciel compatible. Les noms de marques cités (Excel, LinkedIn, Power BI) appartiennent à leurs propriétaires.
+
+6. INTELLIGENCE ARTIFICIELLE
+Les prompts du Bonus 6 sont des modèles d'entraînement. Ne saisis jamais de données confidentielles d'un employeur, d'un client ou d'un tiers dans un outil d'IA non autorisé. Vérifie toute réponse produite par un outil d'IA auprès d'une source officielle.
+
+7. LIMITE DE RESPONSABILITÉ
+Ce kit a une vocation pédagogique. Il ne constitue ni un conseil juridique, fiscal, comptable ou financier, ni une garantie de réussite à un test ou à un recrutement. Les règles citées peuvent évoluer après la rédaction.

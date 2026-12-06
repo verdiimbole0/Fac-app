@@ -1,0 +1,76 @@
+# Rapport de contrôle qualité
+
+**Ouvrage :** NE SOIS PLUS JAMAIS LE CANDIDAT QUI ÉCHOUE (collection DUNAMIS)
+**Date du contrôle :** 6 décembre 2026
+
+## 1. Livre principal
+
+| Contrôle | Résultat |
+|---|---|
+| Nombre de pages du PDF (couverture et quatrième incluses) | 168 pages, dans la fourchette demandée de 150 à 170 |
+| Format | A4 |
+| Structure | 7 parties, 27 chapitres, corrigés en fin de chapitre, bibliographie |
+| Texte | Justifié, avec césure française |
+| Tableaux et figures | Bordures arrondies dans le PDF (30 figures SVG) |
+| Polices | Toutes incorporées : Montserrat, Source Sans 3 et DejaVu pour certains symboles |
+| Version DOCX | Environ 122 pages dans LibreOffice, avec table des matières automatique et figures en PNG |
+| Fichiers séparés | Couverture_Front.pdf et Quatrieme_de_couverture.pdf, une page chacun |
+
+**Limite connue.** Word ne permet pas d'arrondir les coins des tableaux. Dans la version DOCX, les tableaux ont donc des angles droits. Les figures gardent leur cadre arrondi, car ce sont des images.
+
+## 2. Kit du candidat (ZIP unique)
+
+Le fichier DUNAMIS_Kit_du_Candidat_Finance.zip contient 33 fichiers, plus un LISEZ-MOI.
+
+| Bonus | Contenu vérifié | Format |
+|---|---|---|
+| 1 | 8 CV compatibles ATS, une colonne, marqués comme exemples fictifs | DOCX |
+| 2 | 12 fiches de révision, 14 pages | PDF |
+| 3 | 11 classeurs avec formules, manuel de 15 pages | XLSX et PDF |
+| 4 | 100 questions FIT, 100 techniques, 30 pièges, 20 situations, 10 simulations, grilles d'auto-évaluation, 19 fiches sectorielles, 31 pages | PDF |
+| 5 | Guide de 8 pages, lettre de motivation, Benchmarking_Profils.xlsx, Suivi_Candidatures.xlsx | PDF, DOCX, XLSX |
+| 6 | 32 prompts, chacun avec sa précaution, et une règle de confidentialité placée en tête, 11 pages | PDF |
+| 7 | 13 semaines avec une tâche par jour, 16 pages, et Suivi_Preparation.xlsx | PDF et XLSX |
+| 8 | 257 termes et 64 abréviations, 20 pages | PDF |
+| 9 | Bibliographie de 4 pages et Sources_et_Licences.txt | PDF et TXT |
+
+## 3. Vérification des classeurs Excel
+
+Tous les classeurs ont été recalculés avec LibreOffice. Aucune cellule n'affiche d'erreur (#VALEUR!, #REF!, #N/A ou #DIV/0!) et tous les contrôles internes affichent « OK ». Les valeurs de démonstration correspondent à celles du livre.
+
+| Classeur | Valeur de contrôle |
+|---|---|
+| Tableau d'amortissement | Mensualité 5 054,09 ; coût du crédit 31 947,36 ; capital restant dû final 0 |
+| Analyse financière | FR 60 000 ; BFR 70 000 ; TN −10 000 ; ROE 19,1 % |
+| Bilan | Actif = passif = 370 000 |
+| Compte de résultat | Résultat net 28 700 |
+| Rapprochement bancaire | Soldes rectifiés égaux à 13 650 |
+| Analyse des écarts | 3 600 = 2 400 + 1 200 |
+| Rentabilité d'un investissement | VAN 13 723,60 ; TRI 15,24 % |
+| Grand livre | Débit = crédit = 26 550 ; balance équilibrée ; extrait du compte 521 correct |
+
+## 4. Conformité éditoriale
+
+| Règle | Résultat |
+|---|---|
+| Aucun tiret cadratin (—) ni demi-cadratin (–) | 0 occurrence dans les 69 fichiers contrôlés (PDF, DOCX, XLSX, TXT, sources) |
+| Seule adresse de contact : dunamis578@gmail.com | Conforme ; aucune autre adresse personnelle |
+| ISBN, éditeur, dépôt légal, prix | Aucun n'est inventé ; des emplacements vides sont prévus sur la page de droits |
+| Exemples de CV et entreprises | Tous signalés comme fictifs |
+| Mise en garde sur l'IA | Règle de confidentialité dans le chapitre 25, le Bonus 6, le LISEZ-MOI et Sources_et_Licences.txt |
+| Informations datées | Textes réglementaires datés ; le lecteur est invité à vérifier la version en vigueur |
+
+## 5. Points à compléter par l'auteur avant publication
+
+1. Renseigner l'année et la référence d'édition sur la page de droits, si tu souhaites les indiquer.
+2. Si tu publies chez un éditeur ou sur une plateforme, ajouter l'ISBN et les mentions de dépôt légal qu'ils te fourniront.
+3. Faire relire l'ensemble par un professionnel du secteur et vérifier les textes réglementaires à la date de publication.
+
+## 6. Reconstruction
+
+```
+python3 build/figures.py build/figures
+python3 build/build_book.py
+python3 build/build_docx.py build/ref_base.docx
+python3 build/bonus_build.py
+```
