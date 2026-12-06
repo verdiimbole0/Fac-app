@@ -23,8 +23,28 @@ def shade_style(name, fill, border):
     pPr.append(bdr)
     s.paragraph_format.left_indent = Pt(6); s.paragraph_format.right_indent = Pt(6)
     return s
-shade_style('Encadre', 'F3F5F8', 'C7A34F')
-s = shade_style('EncadreTitre', 'F3F5F8', 'C7A34F'); s.font.bold = True; s.font.color.rgb = RGBColor(0x0A, 0x1E, 0x3F); s.font.size = Pt(9)
+shade_style('Encadre', 'F4F1EC', 'C4161C')
+s = shade_style('EncadreTitre', 'F4F1EC', 'C4161C'); s.font.bold = True; s.font.color.rgb = RGBColor(0xC4, 0x16, 0x1C); s.font.size = Pt(9)
+for nm, col, sz in (('Heading 1', (0x1B, 0x1B, 0x1B), 20), ('Heading 2', (0xC4, 0x16, 0x1C), 15), ('Heading 3', (0x1B, 0x1B, 0x1B), 12.5), ('Heading 4', (0x8E, 0x10, 0x14), 11), ('Title', (0x1B, 0x1B, 0x1B), 28)):
+    try:
+        hs = st[nm]; hs.font.color.rgb = RGBColor(*col); hs.font.size = Pt(sz); hs.font.name = 'Oswald'
+        rpr = hs.element.get_or_add_rPr(); rf = rpr.find(qn('w:rFonts'))
+        if rf is None: rf = OxmlElement('w:rFonts'); rpr.append(rf)
+        for a in ('w:ascii', 'w:hAnsi', 'w:cs'): rf.set(qn(a), 'Oswald')
+        for a in ('w:asciiTheme', 'w:hAnsiTheme', 'w:cstheme'):
+            if rf.get(qn(a)) is not None: del rf.attrib[qn(a)]
+    except KeyError:
+        pass
+for nm in ('Normal', 'Body Text', 'First Paragraph', 'Compact'):
+    try:
+        bs = st[nm]; bs.font.name = 'Source Serif 4'
+        rpr = bs.element.get_or_add_rPr(); rf = rpr.find(qn('w:rFonts'))
+        if rf is None: rf = OxmlElement('w:rFonts'); rpr.append(rf)
+        for a in ('w:ascii', 'w:hAnsi', 'w:cs'): rf.set(qn(a), 'Source Serif 4')
+        for a in ('w:asciiTheme', 'w:hAnsiTheme', 'w:cstheme'):
+            if rf.get(qn(a)) is not None: del rf.attrib[qn(a)]
+    except KeyError:
+        pass
 ref_path = os.path.join(BUILD, 'ref_dunamis.docx'); ref.save(ref_path)
 
 def conv(md):

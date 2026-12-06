@@ -17,9 +17,6 @@ Collection DUNAMIS. Publication indépendante.
 
 *Note.* Les droits de l'auteur s'exercent conformément aux législations applicables, notamment celles relatives à la propriété intellectuelle et au droit d'auteur dans les pays où l'ouvrage est diffusé. La présente mention informe le lecteur de ces droits ; elle ne suffit pas, à elle seule, à empêcher toute copie ni à garantir une protection juridique identique dans tous les pays.
 
-Année de publication : ...................... Référence de l'édition : ......................
-(emplacements à compléter par l'auteur ; aucune formalité d'enregistrement n'est mentionnée ici)
-
 ### Avertissement et non-responsabilité {.unnumbered .nontoc}
 
 Les entreprises, personnes, montants, taux de change, taux d'imposition, situations et données chiffrées utilisés dans les exemples, exercices, études de cas, simulations et modèles de documents sont **fictifs et pédagogiques**, sauf mention contraire accompagnée d'une source. Toute ressemblance avec des entités ou des personnes réelles serait fortuite.

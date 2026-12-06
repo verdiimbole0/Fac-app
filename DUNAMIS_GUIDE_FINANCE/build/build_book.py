@@ -12,7 +12,7 @@ PARTIES = [
     ("II", "Maîtriser les connaissances techniques qui font la différence", "partie2",
      ["Lire et analyser des états financiers", "Maîtriser les bases de la banque, de l'audit, du contrôle de gestion, de l'assurance et des marchés", "S'entraîner sur des exercices et des cas corrigés"]),
     ("III", "Réussir les tests de recrutement", "partie3",
-     ["Comprendre la logique et les familles de tests", "S'entraîner sur plus de 200 questions corrigées", "Traiter une étude de cas avec méthode"]),
+     ["Comprendre la logique et les familles de tests", "S'entraîner sur plus de 130 questions corrigées", "Traiter une étude de cas avec méthode"]),
     ("IV", "Réussir les entretiens et convaincre les recruteurs", "partie4",
      ["Préparer ses réponses avec la méthode STAR", "Répondre aux questions FIT et techniques de son métier", "Réussir un entretien en anglais"]),
     ("V", "Devenir un professionnel qui se distingue", "partie5",
@@ -85,6 +85,7 @@ def chapter_html(path, n):
         return m.group(0)
     h = re.sub(r'<h1([^>]*)>(.*?)</h1>', h1, h, count=1)
     h = re.sub(r'<h2([^>]*)>(Corrigés du chapitre[^<]*)</h2>', r'<h2 class="corriges"\1>\2</h2>', h)
+    h = re.sub(r'<h2([^>]*)>(\d+\.\d+\.)\s', r'<h2\1><span class="n">\2</span>', h)
     # liens énoncé <-> corrigé
     h = re.sub(r'<strong>Exercice (\d+\.\d+)\.</strong>', lambda m: f'<strong id="ex{m.group(1)}"><a href="#co{m.group(1)}">Exercice {m.group(1)}.</a></strong>', h)
     h = re.sub(r'<strong>Corrigé (\d+\.\d+)\.</strong>', lambda m: f'<strong id="co{m.group(1)}"><a href="#ex{m.group(1)}">Corrigé {m.group(1)}.</a></strong>', h)
@@ -105,25 +106,33 @@ def liminaire_html(path, prefix):
 def figures_paths(h):
     return h.replace('src="figures/', 'src="' + os.path.join(BUILD, 'figures') + '/')
 
-COURBE = ('<svg class="courbe" viewBox="0 0 210 60" xmlns="http://www.w3.org/2000/svg">'
-          '<path d="M0 55 C 40 52, 60 48, 90 38 S 150 14, 210 4" stroke="#C7A34F" stroke-width="0.8" fill="none"/>'
-          '<path d="M0 58 C 50 56, 80 52, 110 44 S 170 24, 210 14" stroke="#C7A34F" stroke-width="0.35" fill="none" opacity="0.7"/>'
-          '<path d="M0 60 C 60 59, 100 56, 130 50 S 185 34, 210 26" stroke="#C7A34F" stroke-width="0.25" fill="none" opacity="0.5"/>'
-          '</svg>')
-TITRE = 'NE SOIS PLUS <span>JAMAIS</span> LE CANDIDAT QUI ÉCHOUE'
+FORME = ('<svg class="forme" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">'
+         '<defs><pattern id="rg" patternUnits="userSpaceOnUse" width="210" height="297">'
+         '<image href="textures/rouge.jpg" x="0" y="0" width="210" height="297" preserveAspectRatio="none"/></pattern></defs>'
+         '<polygon points="0,0 70,0 34,297 0,297" fill="url(#rg)"/><polygon points="74,0 79,0 43,297 38,297" fill="#C4161C"/></svg>')
+FORME_PARTIE = FORME.replace('70,0 34,297', '62,0 30,297').replace('74,0 79,0 43,297 38,297', '66,0 70,0 38,297 34,297')
+TRAIT = ('<svg class="trait" viewBox="0 0 120 22" xmlns="http://www.w3.org/2000/svg">'
+         '<path d="M4 15 C 18 6, 26 4, 30 9 C 33 13, 26 18, 22 14 C 30 6, 44 4, 52 10 C 58 14, 66 9, 74 8 C 86 7, 100 9, 116 6" '
+         'stroke="#C4161C" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+         '<path d="M40 18 L 112 14" stroke="#C4161C" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>')
+COURBE = TRAIT  # compatibilité avec les anciens appels
+TITRE = 'Ne sois plus<br/><span class="r">jamais</span><br/>le candidat<br/>qui <span class="r">échoue</span>'
+TITRE_LIGNE = 'Ne sois plus <span class="r">jamais</span><br/>le candidat qui <span class="r">échoue</span>'
 SOUS = "Le guide pratique pour réussir les tests, maîtriser les entretiens et conquérir les opportunités dans les métiers de la finance."
 
 
 def couverture():
-    return (f'<div class="couverture"><div class="bandeau">COLLECTION DUNAMIS</div>'
-            f'<div class="titre">{TITRE}</div><div class="sous">{SOUS}</div>'
-            f'<div class="kit">Avec le Kit du candidat : CV, Excel, pack entretien, prompts d\'IA, programme de 90 jours</div>'
-            f'{COURBE}<div class="pied">FINANCE · BANQUE · AUDIT · ASSURANCE · CONSEIL</div></div>')
+    return (f'<div class="couverture">{FORME}<div class="bandeau">LE GUIDE DU CANDIDAT EN FINANCE</div>'
+            f'<div class="titre">{TITRE}</div>{TRAIT}<div class="sous">{SOUS[:-1]}</div>'
+            '<div class="kit">+ LE KIT DU CANDIDAT : CV, EXCEL, ENTRETIENS, IA, 90 JOURS</div>'
+            '<div class="domaines">FINANCE · BANQUE · AUDIT · ASSURANCE · CONSEIL</div>'
+            '<div class="auteur">COLLECTION DUNAMIS</div></div>')
 
 
 def quatrieme():
-    return ('<div class="couverture quatrieme"><div class="texte">'
-            "<h2>Tu as le diplôme. Il te manque la méthode.</h2>"
+    return ('<div class="couverture quatrieme"><div class="panneau">'
+            '<h2>Tu as le diplôme.<br/><span>Il te manque la méthode.</span></h2>'
+            + TRAIT.replace('class="trait" ', '') +
             "<p>Tu te reconnais peut-être dans l'une de ces situations :</p><ul>"
             "<li>tu possèdes un diplôme, mais tu ne sais pas comment convaincre un recruteur ;</li>"
             "<li>tu envoies des CV, mais tu obtiens peu de retours ;</li>"
@@ -131,27 +140,27 @@ def quatrieme():
             "<li>tu connais la théorie, mais tu manques de pratique ;</li>"
             "<li>tu échoues à des entretiens sans comprendre pourquoi ;</li>"
             "<li>tu ne sais pas quelles compétences développer pour intégrer une banque, un cabinet d'audit ou une compagnie d'assurance.</li></ul>"
-            "<p>Ce guide a été conçu pour toi. Il t'accompagne pas à pas, de la découverte des métiers jusqu'à tes premiers mois en poste : "
+            "<p>Ce guide t'accompagne pas à pas, de la découverte des métiers jusqu'à tes premiers mois en poste : "
             "<strong>27 chapitres</strong>, des <strong>centaines de questions et d'exercices corrigés</strong>, des études de cas réalistes, "
-            "les questions d'entretien que posent réellement les recruteurs, un glossaire anglais de la finance, Excel, le CV, LinkedIn, "
+            "les questions que posent réellement les recruteurs, l'anglais de la finance, Excel, le CV, LinkedIn, "
             "l'usage responsable de l'intelligence artificielle et un programme de préparation de 90 jours.</p>"
-            "<p>Pensé pour les candidats d'Afrique francophone et de la République démocratique du Congo, il prépare aussi aux standards des employeurs internationaux.</p>"
-            "<p>Ce livre ne promet pas un emploi : aucun livre ne le peut. Il te donne ce qui fait la différence le jour de l'épreuve, <strong>une préparation sérieuse</strong>.</p>"
-            '<div class="encart"><strong>Rejoins la démarche DUNAMIS :</strong> prépare-toi comme un professionnel avant même de le devenir.<br/>'
-            "Contact : <strong>dunamis578@gmail.com</strong></div>"
-            f'</div>{COURBE}<div class="pied">COLLECTION DUNAMIS · PUBLICATION INDÉPENDANTE</div></div>')
+            "<p>Pensé pour les candidats d'Afrique francophone et de la République démocratique du Congo, il prépare aussi aux standards des employeurs internationaux. "
+            "Il ne promet pas un emploi : aucun livre ne le peut. Il te donne ce qui fait la différence le jour de l'épreuve, <strong>une préparation sérieuse</strong>.</p>"
+            '<div class="encart"><strong>Rejoins la démarche DUNAMIS :</strong> prépare-toi comme un professionnel avant même de le devenir. '
+            "Contact : <strong>dunamis578@gmail.com</strong></div></div>"
+            '<div class="bas"><div class="a">COLLECTION DUNAMIS</div><div class="d">FINANCE · BANQUE · AUDIT · ASSURANCE · CONSEIL</div></div></div>')
 
 
 def page_titre():
-    return (f'<div class="page-titre"><div class="coll">COLLECTION DUNAMIS</div><div class="t">{TITRE}</div>'
-            f'<div class="filet"></div><div class="st">{SOUS}</div>'
-            '<div class="contact">Collection DUNAMIS · Publication indépendante<br/>dunamis578@gmail.com</div></div>')
+    return (f'<div class="page-titre"><div class="coll">COLLECTION DUNAMIS</div><div class="t">{TITRE_LIGNE}</div>'
+            f'{TRAIT.replace("class=" + chr(34) + "trait" + chr(34) + " ", "")}<div class="st">{SOUS}</div>'
+            '<div class="contact">COLLECTION DUNAMIS · PUBLICATION INDÉPENDANTE<br/>dunamis578@gmail.com</div></div>')
 
 
 def partie_page(num, titre, objs, chaps, idx):
     lis = ''.join(f'<li>{o}</li>' for o in objs)
-    return (f'<div class="partie" id="partie{idx}" data-titre="Partie {num}. {titre}" data-signet="Partie {num}. {titre}">'
-            f'<div class="etiquette">PARTIE</div><div class="numero">{num}</div><div class="titre">{titre}</div>'
+    return (f'<div class="partie" id="partie{idx}" data-titre="Partie {num}. {titre}" data-signet="Partie {num}. {titre}">{FORME_PARTIE}'
+            f'<div class="etiquette">PARTIE</div><div class="numero">{num}</div><div class="titre">{titre}</div>{TRAIT}'
             f'<div class="objectifs"><div class="h">DANS CETTE PARTIE, TU VAS</div><ul>{lis}</ul></div>'
             f'<div class="chap">{chaps}</div></div>')
 
@@ -174,7 +183,7 @@ def build(mode='pdf'):
         toc.append(('toc-partie', f'Partie {num}. {titre}', f'partie{idx}'))
         body.append(partie_page(num, titre, objs, chaps, idx))
         for f, n in zip(files, nums):
-            body.append(chapter_html(f, n))
+            body.append(chapter_html(f, n).replace('<h1 class="chapitre"', f'<h1 class="chapitre" data-partie="Partie {num}. {titre}"', 1))
     body.append(liminaire_html(os.path.join(SRC, '99_fin.md'), 'fin-'))
     if mode == 'pdf':
         body.append(quatrieme())

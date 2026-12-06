@@ -24,9 +24,6 @@ Collection DUNAMIS. Publication indépendante.
 
 *Note.* Les droits de l'auteur s'exercent conformément aux législations applicables, notamment celles relatives à la propriété intellectuelle et au droit d'auteur dans les pays où l'ouvrage est diffusé. La présente mention informe le lecteur de ces droits ; elle ne suffit pas, à elle seule, à empêcher toute copie ni à garantir une protection juridique identique dans tous les pays.
 
-Année de publication : ...................... Référence de l'édition : ......................
-(emplacements à compléter par l'auteur ; aucune formalité d'enregistrement n'est mentionnée ici)
-
 ### Avertissement et non-responsabilité {.unnumbered .nontoc}
 
 Les entreprises, personnes, montants, taux de change, taux d'imposition, situations et données chiffrées utilisés dans les exemples, exercices, études de cas, simulations et modèles de documents sont **fictifs et pédagogiques**, sauf mention contraire accompagnée d'une source. Toute ressemblance avec des entités ou des personnes réelles serait fortuite.
@@ -1252,7 +1249,7 @@ Les normes de référence sont les **normes internationales d'audit (ISA)** de l
 
 Les assertions sont les affirmations implicites de la direction quand elle présente des états financiers. L'auditeur organise ses tests pour vérifier chacune d'elles.
 
-![Figure 14. Les assertions d'audit](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig14.png)
+![Figure 13. Les assertions d'audit](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig14.png)
 
 | Assertion | Question posée | Exemple de contrôle |
 |---|---|---|
@@ -1309,7 +1306,7 @@ Une bonne recommandation est **précise, réaliste, attribuée à un responsable
 
 Le référentiel **COSO** (*Internal Control, Integrated Framework*, version de 2013) est la référence la plus utilisée dans le monde pour structurer le contrôle interne. Il le définit comme un processus mis en œuvre par la gouvernance, la direction et le personnel, destiné à fournir une assurance raisonnable quant à la réalisation d'objectifs opérationnels, de reporting et de conformité. Il comprend **cinq composantes** déclinées en **dix-sept principes**.
 
-![Figure 13. Les cinq composantes du COSO](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig13.png)
+![Figure 14. Les cinq composantes du COSO](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig13.png)
 
 | Composante | Ce qu'elle recouvre | Exemple |
 |---|---|---|
@@ -1715,7 +1712,7 @@ Le prix d'une obligation est la valeur actuelle de ses flux futurs, actualisés 
 
 **Quand les taux montent, le prix des obligations existantes baisse**, et inversement. La logique est simple : si de nouvelles obligations rapportent 8 %, personne n'achètera au prix de 1 000 USD une ancienne obligation qui ne rapporte que 6 % ; son prix doit baisser jusqu'à offrir un rendement équivalent. Plus l'échéance est lointaine, plus le prix est sensible aux variations de taux.
 
-![Figure 20. Prix d'une obligation et taux d'intérêt](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig20.png)
+![Figure 19. Prix d'une obligation et taux d'intérêt](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig20.png)
 
 ### 10.4. Les devises
 
@@ -1745,7 +1742,7 @@ En finance, le **risque** désigne l'incertitude sur le rendement futur. On le m
 
 La diversification réduit le risque **spécifique** propre à chaque titre. Elle ne supprime pas le risque **systématique**, celui qui touche l'ensemble du marché (récession, crise financière).
 
-![Figure 19. Rendement, risque et diversification](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig19.png)
+![Figure 20. Rendement, risque et diversification](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig19.png)
 
 ### 10.7. Valorisation et portefeuille d'investissement
 
@@ -1804,7 +1801,7 @@ CHALLENGE-TOI
 **Dans cette partie, tu vas :**
 
 - Comprendre la logique et les familles de tests
-- S'entraîner sur plus de 200 questions corrigées
+- S'entraîner sur plus de 130 questions corrigées
 - Traiter une étude de cas avec méthode
 
 
@@ -2409,7 +2406,7 @@ L'étude de cas est l'épreuve qui ressemble le plus au travail réel. On te rem
 
 ### 15.1. Une méthode universelle en sept étapes
 
-![Figure 24. Méthode universelle d'étude de cas](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig24.png)
+![Figure 22. Méthode universelle d'étude de cas](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig24.png)
 
 1. **Comprendre le problème.** Reformule la question en une phrase. Qui décide ? Que doit-il décider ? Pour quand ? Une étude de cas mal comprise est une étude de cas ratée, même avec des calculs justes.
 2. **Identifier les informations importantes.** Lis le dossier en entier une première fois, sans calculer. Souligne les chiffres clés, les contraintes et les signaux faibles (un client qui représente 55 % des créances, une procédure non respectée).
@@ -2533,7 +2530,7 @@ VAN à 11 % = **+ 3 992 USD** ; TRI ≈ **12,6 %**. Le projet est acceptable, ma
 
 Un candidat peut être techniquement excellent et échouer parce qu'il ne sait pas présenter son parcours, défendre ses motivations ou démontrer son potentiel. L'entretien n'est pas un examen oral : c'est une conversation au cours de laquelle ton interlocuteur cherche à se faire une conviction. Pour le convaincre, il faut d'abord savoir **qui il est** et **ce qu'il cherche**.
 
-![Figure 25. Qui évalue quoi en entretien](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig25.png)
+![Figure 23. Qui évalue quoi en entretien](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig25.png)
 
 | Type d'entretien | Interlocuteur | Ce qu'il cherche surtout | Comment t'y préparer |
 |---|---|---|---|
@@ -2569,7 +2566,7 @@ Les questions dites « de FIT » évaluent l'adéquation entre ta personne et le
 
 ### 17.2. La méthode STAR
 
-![Figure 26. La méthode STAR](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig26.png)
+![Figure 24. La méthode STAR](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig26.png)
 
 | Étape | Contenu | Poids dans la réponse |
 |---|---|---|
@@ -3548,7 +3545,7 @@ ATTENTION AU PIÈGE
 
 De nombreux employeurs utilisent un logiciel de suivi des candidatures (*applicant tracking system*, ATS) qui lit le CV et le classe selon les mots-clés de l'offre. Pour rester lisible par ces outils :
 
-![Figure 27. Anatomie d'un CV compatible ATS](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig27.png)
+![Figure 25. Anatomie d'un CV compatible ATS](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig27.png)
 
 1. Utilise une **mise en page simple** : une ou deux colonnes, pas de texte dans des images, pas de tableaux complexes ni de zones de texte flottantes.
 2. Reprends **les mots exacts de l'offre** lorsqu'ils correspondent à ton expérience : si l'offre parle de « rapprochements bancaires » et de « SYSCOHADA », ces termes doivent figurer dans ton CV.
@@ -3698,7 +3695,7 @@ Dans les métiers de la finance, la confidentialité est une obligation légale 
 
 Un prompt efficace contient cinq éléments.
 
-![Figure 28. Comment fonctionne un assistant d'IA, version simplifiée](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig28.png)
+![Figure 26. Comment fonctionne un assistant d'IA, version simplifiée](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig28.png)
 
 1. **Le rôle** : « Tu es un recruteur senior d'un cabinet d'audit. »
 2. **Le contexte** : « Je prépare un entretien pour un poste d'auditeur junior. J'ai un master en comptabilité et un stage de quatre mois. »
@@ -3756,7 +3753,7 @@ L'automatisation transforme déjà certaines tâches : saisie des factures, rapp
 
 Le professionnel recherché demain sera celui qui comprend les chiffres, sait interroger les données, utilise les outils avec discernement et assume la responsabilité de ses conclusions. Aucun outil ne signe un rapport d'audit, n'accorde un crédit ou ne présente un budget à un conseil d'administration à ta place.
 
-![Figure 29. Tâches automatisables et compétences augmentées](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig29.png)
+![Figure 27. Tâches automatisables et compétences augmentées](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig29.png)
 
 ::: {custom-style="EncadreTitre"}
 CHALLENGE-TOI
@@ -3806,7 +3803,7 @@ Lire ce livre ne suffit pas : il faut s'entraîner. Ce programme organise ta pr�
 | 12 | Candidatures | 24, Bonus 1 et 5 | Adapter CV et lettre ; envoyer 5 à 10 candidatures ciblées | Tableau de suivi à jour |
 | 13 | Consolidation | Fiches, Bonus 2 | Révision ciblée des points faibles ; préparation du jour J | Checklist du jour J prête |
 
-![Figure 30. La frise des 90 jours](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig30.png)
+![Figure 28. La frise des 90 jours](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig30.png)
 
 ::: {custom-style="EncadreTitre"}
 LE CONSEIL DU PROFESSIONNEL
@@ -3905,7 +3902,7 @@ LE CONSEIL DU PROFESSIONNEL
 5. **Participer aux rumeurs et aux conflits** internes.
 6. **Oublier la confidentialité** en dehors du bureau : conversations en public, réseaux sociaux, documents laissés sur une table.
 
-![Figure 31. Le plan 30-60-90 jours en poste](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig31.png)
+![Figure 29. Le plan 30-60-90 jours en poste](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig31.png)
 
 ### 27.4. Construire sa carrière dès la première année
 
@@ -3938,7 +3935,7 @@ Tu arrives au terme de ce parcours. Tu as découvert les métiers de la finance,
 
 Il reste une chose que ce livre ne peut pas faire à ta place : **passer à l'action**. Les candidats qui réussissent ne sont pas ceux qui ont lu le plus de livres, mais ceux qui se sont entraînés le plus sérieusement, qui ont analysé leurs erreurs et qui ont persévéré après un refus.
 
-![Figure 32. Carte de synthèse de l'ouvrage](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig32.png)
+![Figure 30. Carte de synthèse de l'ouvrage](/home/user/Fac-app/DUNAMIS_GUIDE_FINANCE/build/png/fig32.png)
 
 Garde en tête cinq idées.
 

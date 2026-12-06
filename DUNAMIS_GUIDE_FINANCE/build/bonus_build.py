@@ -12,7 +12,7 @@ from docx import Document
 from docx.shared import Pt, RGBColor, Cm
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
-NAVY = RGBColor(0x0A, 0x1E, 0x3F); GOLD = RGBColor(0xC7, 0xA3, 0x4F)
+NAVY = RGBColor(0x1B, 0x1B, 0x1B); GOLD = RGBColor(0xC4, 0x16, 0x1C)
 pages = {}
 
 
@@ -301,7 +301,7 @@ def heading(doc, txt):
     from docx.oxml.ns import qn
     from docx.oxml import OxmlElement
     b = OxmlElement('w:pBdr'); bt = OxmlElement('w:bottom')
-    for k, v in (('w:val', 'single'), ('w:sz', '6'), ('w:space', '1'), ('w:color', 'C7A34F')): bt.set(qn(k), v)
+    for k, v in (('w:val', 'single'), ('w:sz', '6'), ('w:space', '1'), ('w:color', 'C4161C')): bt.set(qn(k), v)
     b.append(bt); pPr.append(b)
 
 
@@ -354,7 +354,7 @@ def lettre():
         p = doc.add_paragraph(x); p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     doc.add_paragraph('')
     p = doc.add_paragraph('[Prénom Nom]'); p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    note = doc.add_paragraph(); r = note.add_run('Rappels : une page maximum ; une lettre par offre ; aucune phrase générique ; relecture par une autre personne ; supprime les intertitres en doré et cette note avant envoi.')
+    note = doc.add_paragraph(); r = note.add_run('Rappels : une page maximum ; une lettre par offre ; aucune phrase générique ; relecture par une autre personne ; supprime les intertitres en rouge et cette note avant envoi.')
     r.italic = True; r.font.size = Pt(8.5)
     doc.core_properties.author = 'Collection DUNAMIS'; doc.core_properties.title = 'Modèle de lettre de motivation'
     doc.save(out('06_PERSONAL_BRANDING', 'Lettre_de_Motivation_Modele.docx'))

@@ -2,10 +2,10 @@
 import math, os, sys
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'figures'
 os.makedirs(OUT, exist_ok=True)
-NAVY, GOLD, GREY, DARK, WHITE = '#0A1E3F', '#C7A34F', '#F3F5F8', '#293548', '#FFFFFF'
-LNAVY, LGOLD = '#DCE3EE', '#F4EBD6'
+NAVY, GOLD, GREY, DARK, WHITE = '#1B1B1B', '#C4161C', '#F6F4F0', '#3A3A3A', '#FFFFFF'
+LNAVY, LGOLD = '#E8E5E0', '#FBE6E5'
 W = 680
-HF = "Montserrat, sans-serif"
+HF = "Oswald, sans-serif"
 BF = "'Source Sans 3', sans-serif"
 
 
@@ -38,6 +38,7 @@ class Fig:
 
     def box(self, x, y, w, h, s='', fill=NAVY, color=WHITE, size=12, rx=10, bold=False, stroke=None, width=None, font=BF, sw=1.2):
         st = f' stroke="{stroke}" stroke-width="{sw}"' if stroke else ''
+        if fill == GOLD and color == NAVY: color = WHITE
         self.e.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" fill="{fill}"{st}/>')
         if s:
             self.text(x + w/2, y + h/2, s, size, color, bold=bold, width=width or max(6, int(w / (size*0.52))), font=font)
@@ -61,6 +62,7 @@ class Fig:
 
     def circle(self, x, y, r, fill=GOLD, stroke=None, s='', color=WHITE, size=12, bold=True):
         st = f' stroke="{stroke}" stroke-width="1.5"' if stroke else ''
+        if fill == GOLD and color == NAVY: color = WHITE
         self.e.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}"{st}/>')
         if s: self.text(x, y, s, size, color, bold=bold, width=max(4, int(2*r/(size*0.5))))
 
@@ -82,7 +84,7 @@ def flow_h(f, items, y, h=58, x0=24, x1=W-24, fill=NAVY, size=11, gap=18):
 
 # ---------- Figure 1 : pyramide
 f = Fig(300); f.title("Trois dimensions évaluées par les recruteurs")
-tiers = [("SAVOIR-ÊTRE", "Fiabilité, intégrité, communication, esprit d'équipe", GOLD, NAVY),
+tiers = [("SAVOIR-ÊTRE", "Fiabilité, intégrité, communication, esprit d'équipe", GOLD, WHITE),
          ("SAVOIR-FAIRE", "Analyser un bilan, rapprocher, calculer, rédiger", DARK, WHITE),
          ("SAVOIR", "Comptabilité, finance, réglementation, normes", NAVY, WHITE)]
 for i, (t, d, c, tc) in enumerate(tiers):
@@ -98,7 +100,7 @@ months = ["Mois 1", "Mois 2", "Mois 3", "Mois 4", "Mois 5", "Mois 6"]
 cx0, cw = 150, 85
 for i, m in enumerate(months):
     f.text(cx0 + i*cw + cw/2, 56, m, 11, NAVY, bold=True)
-    f.line(cx0 + i*cw, 66, cx0 + i*cw, 230, '#C9D1DD', 1, '3,3')
+    f.line(cx0 + i*cw, 66, cx0 + i*cw, 230, '#CFCAC2', 1, '3,3')
 rows = [("Passeport", 0, 3, "Démarches, délais variables", NAVY),
         ("Compte bancaire", 0, 2, "Ouvrir et utiliser", DARK),
         ("Anglais", 0, 3, "Plan de 90 jours", GOLD),
@@ -137,7 +139,7 @@ cols = [("FRONT OFFICE", "En contact avec le client", ["Chargés de clientèle",
         ("MIDDLE OFFICE", "Contrôle et risques", ["Analyse crédit", "Gestion des risques", "Conformité"], DARK),
         ("BACK OFFICE", "Traitement et règlement", ["Opérations et virements", "Comptabilité", "Archivage, KYC"], GOLD)]
 for i, (t, s, items, c) in enumerate(cols):
-    x = 24 + i*215; tc = WHITE if c != GOLD else NAVY
+    x = 24 + i*215; tc = WHITE
     f.box(x, 46, 200, 56, '', fill=c, rx=12)
     f.text(x+100, 64, t, 13, tc, bold=True, font=HF); f.text(x+100, 86, s, 11, tc)
     for k, it in enumerate(items):
@@ -180,7 +182,7 @@ for i, (c, v) in enumerate(comps):
     y = 82 + i*34
     f.box(24, y, 178, 28, c, fill=WHITE, color=DARK, size=11, stroke=NAVY, sw=0.8, rx=8)
     for j, k in enumerate(v):
-        f.circle(210 + j*75 + 34, y+14, 5 + 3.2*k, fill=[None, LGOLD, '#E3C98A', GOLD][k])
+        f.circle(210 + j*75 + 34, y+14, 5 + 3.2*k, fill=[None, LGOLD, '#EFA9A6', GOLD][k])
 f.text(W/2, 288, "Taille du cercle : importance de la compétence pour le métier", 10.5, DARK, italic=True)
 f.save('fig06')
 
@@ -205,8 +207,8 @@ f.text(145, 54, "EMPLOIS", 11, NAVY, bold=True, font=HF); f.text(385, 54, "RESSO
 f.box(520, 66, 136, 210, '', fill=WHITE, stroke=GOLD, rx=14, sw=1.5)
 f.text(588, 90, "FR = 240 000 − 180 000", 10, DARK); f.text(588, 110, "60 000", 13, NAVY, bold=True)
 f.text(588, 146, "BFR = 175 000 − 105 000", 10, DARK); f.text(588, 166, "70 000", 13, NAVY, bold=True)
-f.text(588, 202, "TN = 60 000 − 70 000", 10, DARK); f.text(588, 222, "− 10 000", 13, '#9B2C2C', bold=True)
-f.text(588, 254, "Trésorerie nette négative", 9.5, '#9B2C2C', italic=True)
+f.text(588, 202, "TN = 60 000 − 70 000", 10, DARK); f.text(588, 222, "− 10 000", 13, '#8E1014', bold=True)
+f.text(588, 254, "Trésorerie nette négative", 9.5, '#8E1014', italic=True)
 f.save('fig08')
 
 # ---------- Figure 9 : arbre des ratios
@@ -264,7 +266,7 @@ ph = [("Planifier", ["Acceptation", "Connaissance de l'entité", "Risques et seu
       ("Tester", ["Tests de procédures", "Contrôles substantifs"], NAVY),
       ("Conclure", ["Synthèse", "Rapport et recommandations"], GOLD)]
 for i, (t, it, c) in enumerate(ph):
-    x = 24 + i*162; tc = WHITE if c != GOLD else NAVY
+    x = 24 + i*162; tc = WHITE
     f.box(x, 50, 146, 40, t, fill=c, color=tc, size=13, bold=True, font=HF)
     for k, s in enumerate(it):
         f.box(x, 102 + k*44, 146, 36, s, fill=WHITE, color=DARK, size=10.5, stroke=c, sw=1.2)
@@ -305,11 +307,11 @@ for v in range(0, 500001, 100000):
 f.path(f"M{X(0)},{Y(0)} L{X(20000)},{Y(500000)}", NAVY, 2.6)
 f.path(f"M{X(0)},{Y(120000)} L{X(20000)},{Y(120000+15*20000)}", GOLD, 2.6)
 f.path(f"M{X(0)},{Y(120000)} L{X(20000)},{Y(120000)}", DARK, 1.2, dash='5,4')
-f.circle(X(12000), Y(300000), 6, fill='#9B2C2C')
-f.line(X(12000), Y(300000), X(12000), oy, '#9B2C2C', 1, '4,3')
-f.box(X(12000)-70, Y(300000)-46, 140, 28, "Seuil : 12 000 unités", fill=WHITE, color=NAVY, size=10.5, stroke='#9B2C2C', rx=12)
+f.circle(X(12000), Y(300000), 6, fill='#8E1014')
+f.line(X(12000), Y(300000), X(12000), oy, '#8E1014', 1, '4,3')
+f.box(X(12000)-70, Y(300000)-46, 140, 28, "Seuil : 12 000 unités", fill=WHITE, color=NAVY, size=10.5, stroke='#8E1014', rx=12)
 f.text(X(18500), Y(470000)-14, "Chiffre d'affaires", 10.5, NAVY, bold=True)
-f.text(X(17400), Y(395000)+20, "Coûts totaux", 10.5, '#8A6D1F', bold=True)
+f.text(X(17400), Y(395000)+20, "Coûts totaux", 10.5, '#8E1014', bold=True)
 f.text(X(3000), Y(120000)-10, "Coûts fixes : 120 000", 10, DARK)
 f.text(X(10000), oy+28, "Quantités vendues", 10, DARK, italic=True)
 f.save('fig15')
@@ -329,7 +331,7 @@ pts = ' L'.join(f"{X(r/1000):.1f},{Y(npv(r/1000)):.1f}" for r in range(0, 301, 5
 f.path("M" + pts, NAVY, 2.8)
 f.circle(X(0.1524), oy, 6, fill=GOLD)
 f.box(X(0.1524)+10, oy+20, 150, 28, "TRI ≈ 15,24 %", fill=GOLD, color=NAVY, size=11, bold=True, rx=12)
-f.circle(X(0.10), Y(npv(0.10)), 5, fill='#9B2C2C')
+f.circle(X(0.10), Y(npv(0.10)), 5, fill='#8E1014')
 f.box(X(0.10)+12, Y(npv(0.10))-30, 170, 26, "À 10 % : VAN = 13 724", fill=WHITE, color=NAVY, size=10.5, stroke=NAVY, rx=12)
 f.text(W/2, 288, "Projet : investissement de 100 000 USD, 30 000 USD par an pendant 5 ans", 10.5, DARK, italic=True)
 f.save('fig16')
@@ -365,7 +367,7 @@ f.line(ox, oy, ox+gw, oy, DARK, 1.2); f.line(ox, oy, ox, oy-gh, DARK, 1.2)
 sig = lambda n: math.sqrt(12**2 + (35**2 - 12**2)/n)
 f.path("M" + " L".join(f"{X(n):.1f},{Y(sig(n)):.1f}" for n in range(1, 31)), NAVY, 2.8)
 f.path(f"M{X(1)},{Y(12)} L{X(30)},{Y(12)}", GOLD, 2, dash='6,4')
-f.text(X(20), Y(12)+16, "Risque de marché (non diversifiable)", 10.5, '#8A6D1F', bold=True)
+f.text(X(20), Y(12)+16, "Risque de marché (non diversifiable)", 10.5, '#8E1014', bold=True)
 f.text(X(8), Y(25), "Risque total du portefeuille", 10.5, NAVY, bold=True, anchor='start')
 f.text(X(15), oy+18, "Nombre de titres en portefeuille", 10, DARK, italic=True)
 f.text(ox-10, oy-gh/2, "Risque", 10, DARK, italic=True, anchor='end')
@@ -393,7 +395,7 @@ fams = [("Psychotechniques", "Raisonnement"), ("Numériques", "Aisance chiffrée
         ("Personnalité", "Comportement"), ("Tests de groupe", "Coopération"), ("Langue", "Anglais pro"), ("Mises en situation", "Réactions")]
 for i, (t, s) in enumerate(fams):
     x = 24 + (i % 4)*160; y = 50 + (i//4)*104
-    c = [NAVY, DARK, GOLD, DARK, NAVY, GOLD, DARK, NAVY][i]; tc = WHITE if c != GOLD else NAVY
+    c = [NAVY, DARK, GOLD, DARK, NAVY, GOLD, DARK, NAVY][i]; tc = WHITE
     f.box(x, y, 148, 92, '', fill=c, rx=14)
     f.text(x+74, y+34, t, 12, tc, bold=True, font=HF, width=16)
     f.text(x+74, y+66, s, 11, tc)
@@ -431,9 +433,9 @@ star = [("S", "Situation", "Le contexte, en deux phrases", 15), ("T", "Tâche", 
 x = 24; tot = W-48
 for i, (l, t, s, p) in enumerate(star):
     w = tot*p/100 - 6
-    c = [DARK, DARK, NAVY, GOLD][i]; tc = WHITE if i < 3 else NAVY
+    c = [DARK, DARK, NAVY, GOLD][i]; tc = WHITE
     f.box(x, 50, w, 120, '', fill=c, rx=14)
-    f.text(x+w/2, 76, l, 26, GOLD if i < 3 else NAVY, bold=True, font=HF)
+    f.text(x+w/2, 76, l, 26, WHITE, bold=True, font=HF)
     f.text(x+w/2, 108, t, 12, tc, bold=True)
     f.text(x+w/2, 140, s, 10, tc, width=max(10, int(w/6)))
     f.text(x+w/2, 190, f"{p} % du temps", 10.5, NAVY, bold=True)
@@ -482,7 +484,7 @@ f = Fig(230); f.title("Le programme de 90 jours en trois phases")
 ph = [("Fondations", "Semaines 1 à 4", "Projet, bases techniques, CV", 4, NAVY), ("Entraînement intensif", "Semaines 5 à 9", "Tests chronométrés, STAR, pitch", 5, DARK), ("Simulation et candidature", "Semaines 10 à 13", "Simulations, candidatures, jour J", 4, GOLD)]
 x = 24; uw = (W-48)/13
 for t, s, d, n, c in ph:
-    w = n*uw - 6; tc = WHITE if c != GOLD else NAVY
+    w = n*uw - 6; tc = WHITE
     f.box(x, 50, w, 92, '', fill=c, rx=14)
     f.text(x+w/2, 72, t, 12.5, tc, bold=True, font=HF)
     f.text(x+w/2, 96, s, 11, tc)
@@ -496,7 +498,7 @@ f.save('fig30')
 # ---------- Figure 31 : 30-60-90
 f = Fig(260); f.title("Les 90 premiers jours en poste")
 for i, (t, s, c) in enumerate([("Jours 1 à 30\nComprendre", "Personnes, procédures, outils", NAVY), ("Jours 31 à 60\nContribuer", "Dossiers complets en autonomie", DARK), ("Jours 61 à 90\nApporter de la valeur", "Améliorer, aider, faire le bilan", GOLD)]):
-    h = 90 + i*50; x = 40 + i*205; y = 230 - h; tc = WHITE if c != GOLD else NAVY
+    h = 90 + i*50; x = 40 + i*205; y = 230 - h; tc = WHITE
     f.box(x, y, 190, h, '', fill=c, rx=14)
     t1, t2 = t.split('\n')
     f.text(x+95, y+24, t1, 11, tc)

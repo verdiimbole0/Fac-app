@@ -7,12 +7,13 @@
 
 | Contrôle | Résultat |
 |---|---|
-| Nombre de pages du PDF (couverture et quatrième incluses) | 168 pages, dans la fourchette demandée de 150 à 170 |
+| Nombre de pages du PDF (couverture et quatrième incluses) | 157 pages, dans la fourchette demandée de 150 à 170 |
 | Format | A4 |
 | Structure | 7 parties, 27 chapitres, corrigés en fin de chapitre, bibliographie |
 | Texte | Justifié, avec césure française |
 | Tableaux et figures | Bordures arrondies dans le PDF (30 figures SVG) |
-| Polices | Toutes incorporées : Montserrat, Source Sans 3 et DejaVu pour certains symboles |
+| Charte graphique | Rouge, noir et papier texturé, inspirée du modèle fourni ; titres en Oswald, texte en Source Serif 4, nom de collection en Cinzel |
+| Polices | Toutes incorporées : Oswald, Source Serif 4, Source Sans 3, Cinzel et DejaVu pour certains symboles |
 | Version DOCX | Environ 122 pages dans LibreOffice, avec table des matières automatique et figures en PNG |
 | Fichiers séparés | Couverture_Front.pdf et Quatrieme_de_couverture.pdf, une page chacun |
 
@@ -55,16 +56,15 @@ Tous les classeurs ont été recalculés avec LibreOffice. Aucune cellule n'affi
 |---|---|
 | Aucun tiret cadratin (—) ni demi-cadratin (–) | 0 occurrence dans les 69 fichiers contrôlés (PDF, DOCX, XLSX, TXT, sources) |
 | Seule adresse de contact : dunamis578@gmail.com | Conforme ; aucune autre adresse personnelle |
-| ISBN, éditeur, dépôt légal, prix | Aucun n'est inventé ; des emplacements vides sont prévus sur la page de droits |
+| ISBN, éditeur, dépôt légal, prix | Aucun n'est inventé ; la mention « Année de publication, référence de l'édition » a été supprimée à la demande de l'auteur |
 | Exemples de CV et entreprises | Tous signalés comme fictifs |
 | Mise en garde sur l'IA | Règle de confidentialité dans le chapitre 25, le Bonus 6, le LISEZ-MOI et Sources_et_Licences.txt |
 | Informations datées | Textes réglementaires datés ; le lecteur est invité à vérifier la version en vigueur |
 
 ## 5. Points à compléter par l'auteur avant publication
 
-1. Renseigner l'année et la référence d'édition sur la page de droits, si tu souhaites les indiquer.
-2. Si tu publies chez un éditeur ou sur une plateforme, ajouter l'ISBN et les mentions de dépôt légal qu'ils te fourniront.
-3. Faire relire l'ensemble par un professionnel du secteur et vérifier les textes réglementaires à la date de publication.
+1. Si tu publies chez un éditeur ou sur une plateforme, ajouter l'ISBN et les mentions de dépôt légal qu'ils te fourniront.
+2. Faire relire l'ensemble par un professionnel du secteur et vérifier les textes réglementaires à la date de publication.
 
 ## 6. Reconstruction
 
@@ -74,3 +74,18 @@ python3 build/build_book.py
 python3 build/build_docx.py build/ref_base.docx
 python3 build/bonus_build.py
 ```
+
+## 7. Audit de la version 2 (nouvelle charte)
+
+| Contrôle | Constat | Correction |
+|---|---|---|
+| Numérotation des figures | Ordre de lecture incorrect (figures 13 et 14, 19 et 20 inversées ; trou entre 21 et 24 ; figure 32 isolée) | Figures renumérotées de 1 à 30 dans l'ordre de lecture |
+| Chiffre annoncé en Partie III | « Plus de 200 questions corrigées » alors que la partie en contient 132 | Remplacé par « plus de 130 questions corrigées » |
+| En-têtes courants | Le titre du chapitre se répétait sur sa page d'ouverture | En-têtes supprimés sur les pages d'ouverture |
+| Pages peu remplies | Grands tableaux reportés à la page suivante, laissant des pages à moitié vides | Les longs tableaux se poursuivent d'une page à l'autre avec répétition de l'en-tête ; 11 pages gagnées |
+| Césure des en-têtes de tableaux | Mots coupés (« Di-men-sion ») | Césure désactivée dans les en-têtes et la première colonne |
+| Lettre de motivation | Consigne mentionnant des intertitres « en doré » | Corrigée en « en rouge » |
+| Débordements | Aucun texte hors des marges (contrôle automatique des 157 pages) | Aucune |
+| Orthographe | Contrôle par dictionnaire : seuls des sigles, noms propres et termes anglais volontaires sont signalés | Aucune |
+| Exercices et corrigés | Chaque exercice a son corrigé, dans les 27 chapitres | Aucune |
+| Tirets et adresse privée | 0 occurrence dans les 69 fichiers | Aucune |

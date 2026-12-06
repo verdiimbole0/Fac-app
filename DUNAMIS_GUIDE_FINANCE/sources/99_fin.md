@@ -4,7 +4,7 @@ Tu arrives au terme de ce parcours. Tu as découvert les métiers de la finance,
 
 Il reste une chose que ce livre ne peut pas faire à ta place : **passer à l'action**. Les candidats qui réussissent ne sont pas ceux qui ont lu le plus de livres, mais ceux qui se sont entraînés le plus sérieusement, qui ont analysé leurs erreurs et qui ont persévéré après un refus.
 
-![Figure 32. Carte de synthèse de l'ouvrage](figures/fig32.svg)
+![Figure 30. Carte de synthèse de l'ouvrage](figures/fig32.svg)
 
 Garde en tête cinq idées.
 

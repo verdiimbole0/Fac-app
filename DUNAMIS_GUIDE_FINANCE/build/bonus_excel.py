@@ -6,7 +6,7 @@ from openpyxl.formatting.rule import CellIsRule, FormulaRule
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.chart import LineChart, BarChart, Reference
 
-NAVY, GOLD, GREY, INPUT = '0A1E3F', 'C7A34F', 'F3F5F8', 'FFF4D6'
+NAVY, GOLD, GREY, INPUT = '1B1B1B', 'C4161C', 'F4F1EC', 'FFF4D6'
 thin = Side(style='thin', color='C9D1DD')
 B = Border(left=thin, right=thin, top=thin, bottom=thin)
 NUM = '#,##0;[Red]-#,##0'
@@ -16,7 +16,7 @@ PCT = '0.0%'
 
 def title(ws, t, sub='Données fictives à remplacer par les tiennes. Cellules jaunes : saisie ; cellules blanches : calculs.'):
     ws['A1'] = t; ws['A1'].font = Font(name='Calibri', size=15, bold=True, color=NAVY)
-    ws['A2'] = sub; ws['A2'].font = Font(italic=True, size=9, color='293548')
+    ws['A2'] = sub; ws['A2'].font = Font(italic=True, size=9, color='3A3A3A')
     ws['A3'] = 'Collection DUNAMIS · Kit du candidat'; ws['A3'].font = Font(size=8, color=GOLD, bold=True)
     ws.sheet_view.showGridLines = False
 
@@ -362,7 +362,7 @@ def grand_livre(path):
             if j == 0: c.number_format = 'dd/mm/yyyy'
             if j >= 4: c.number_format = NUM2
     last = 300
-    ws['G5'] = 'Rang (calcul)'; ws['G5'].font = Font(italic=True, size=8, color='293548')
+    ws['G5'] = 'Rang (calcul)'; ws['G5'].font = Font(italic=True, size=8, color='3A3A3A')
     for r in range(6, last + 1):
         ws[f'G{r}'] = f"=IF(AND(C{r}<>\"\",C{r}&\"\"='Grand livre'!$B$5&\"\"),COUNTIF($C$6:C{r},'Grand livre'!$B$5),\"\")"
         ws[f'G{r}'].font = Font(size=8, color='8A94A6')
