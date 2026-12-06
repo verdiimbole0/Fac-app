@@ -1,0 +1,135 @@
+/* Charte graphique de la collection DUNAMIS */
+:root { --navy:#0A1E3F; --gold:#C7A34F; --grey:#F3F5F8; --dark:#293548; }
+
+@page {
+  size: A4;
+  margin: 22mm 18mm 20mm 22mm;
+  @bottom-center { content: counter(page); font-family: Montserrat; font-weight: 700; font-size: 9pt; color: #C7A34F; }
+}
+@page :left {
+  margin: 22mm 22mm 20mm 18mm;
+  @top-left { content: string(partie); font-family: Montserrat; font-size: 7.5pt; color: #293548; letter-spacing: .4pt; text-transform: uppercase; vertical-align: bottom; padding-bottom: 3mm; border-bottom: .6pt solid #C7A34F; }
+}
+@page :right {
+  @top-right { content: string(chapitre); font-family: Montserrat; font-size: 7.5pt; color: #293548; letter-spacing: .4pt; vertical-align: bottom; padding-bottom: 3mm; border-bottom: .6pt solid #C7A34F; }
+}
+@page :blank { @top-left { content: none; border: none } @top-right { content: none; border: none } @bottom-center { content: none } }
+@page couverture { margin: 0; background: #0A1E3F; @bottom-center { content: none } @top-left { content: none; border: none } @top-right { content: none; border: none } }
+@page partie { margin: 0; background: #0A1E3F; @bottom-center { content: none } @top-left { content: none; border: none } @top-right { content: none; border: none } }
+@page liminaire { @top-left { content: none; border: none } @top-right { content: none; border: none } }
+
+html { lang: fr; }
+body { font-family: 'Source Sans 3', 'DejaVu Sans', sans-serif; font-size: 10.4pt; line-height: 1.38; color: #1d2433; hyphens: auto; text-align: justify; orphans: 3; widows: 3; }
+p { margin: 0 0 2.6mm 0; }
+li { margin-bottom: 1.2mm; text-align: justify; }
+ul, ol { padding-left: 6mm; margin: 0 0 2.6mm 0; }
+strong { color: #0A1E3F; font-weight: 700; }
+code { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-size: 8.4pt; background: #EEF1F6; padding: .2mm 1mm; border-radius: 3px; color: #0A1E3F; hyphens: none; }
+blockquote { margin: 3mm 0 3mm 0; padding: 3mm 5mm; background: #F3F5F8; border-left: 3pt solid #C7A34F; border-radius: 0 10px 10px 0; font-style: italic; }
+blockquote p:last-child { margin-bottom: 0 }
+a { color: inherit; text-decoration: none; }
+
+/* Titres */
+h1, h2, h3, h4 { font-family: Montserrat, sans-serif; color: #0A1E3F; text-align: left; hyphens: none; page-break-after: avoid; break-after: avoid; }
+h1.chapitre { page: auto; break-before: page; margin: 0 0 7mm 0; padding: 0 0 5mm 0; border-bottom: 1.2pt solid #C7A34F; font-size: 21pt; line-height: 1.15; font-weight: 800; bookmark-level: 2; }
+h1.chapitre .num { display: block; font-size: 10pt; font-weight: 700; color: #C7A34F; letter-spacing: 2.5pt; text-transform: uppercase; margin-bottom: 2.5mm; }
+h1.liminaire { break-before: page; font-size: 21pt; font-weight: 800; margin: 0 0 7mm 0; padding-bottom: 5mm; border-bottom: 1.2pt solid #C7A34F; string-set: chapitre content(text); bookmark-level: 1; }
+h2 { font-size: 13.2pt; font-weight: 700; margin: 6mm 0 2.8mm 0; bookmark-level: 3; }
+h2.corriges { background: #0A1E3F; color: #fff; padding: 3mm 5mm; border-radius: 10px; font-size: 12.5pt; }
+h3 { font-size: 11.2pt; font-weight: 700; margin: 4.5mm 0 2mm 0; color: #293548; bookmark-level: none; }
+h4 { font-size: 10.5pt; margin: 3mm 0 1.5mm 0; bookmark-level: none; }
+.nontoc { bookmark-level: none; }
+
+/* Tableaux à bordures arrondies */
+table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 3mm 0 4mm 0; font-size: 9.2pt; line-height: 1.3; border: .8pt solid #0A1E3F; border-radius: 10px; overflow: hidden; page-break-inside: avoid; break-inside: avoid; text-align: left; hyphens: auto; }
+thead th { background: #0A1E3F; color: #fff; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 8.4pt; padding: 2mm 2.2mm; text-align: left; vertical-align: bottom; }
+thead th:first-child { border-top-left-radius: 9px; }
+thead th:last-child { border-top-right-radius: 9px; }
+tbody td { padding: 1.6mm 2.2mm; vertical-align: top; border-top: .4pt solid #D5DBE5; }
+tbody tr:nth-child(even) td { background: #F3F5F8; }
+tbody tr:last-child td:first-child { border-bottom-left-radius: 9px; }
+tbody tr:last-child td:last-child { border-bottom-right-radius: 9px; }
+td[style*="right"], th[style*="right"] { text-align: right; font-variant-numeric: tabular-nums; }
+.glossaire table { font-size: 8.3pt; page-break-inside: auto; break-inside: auto; }
+.glossaire thead { display: table-header-group; }
+.glossaire tr { page-break-inside: avoid; break-inside: avoid; }
+.legende table { font-size: 9.4pt; }
+table.longue { page-break-inside: auto; break-inside: auto; }
+table.longue tr { break-inside: avoid; }
+
+/* Figures */
+figure { margin: 4mm 0 5mm 0; padding: 0; page-break-inside: avoid; break-inside: avoid; text-align: center; }
+figure img { width: 100%; max-height: 120mm; object-fit: contain; }
+figcaption { font-family: Montserrat, sans-serif; font-size: 8.2pt; color: #293548; margin-top: 1.6mm; text-align: center; font-weight: 600; }
+
+/* Encadrés pédagogiques */
+.encadre { border-radius: 12px; padding: 3.2mm 4.5mm 1.6mm 4.5mm; margin: 4mm 0; page-break-inside: avoid; break-inside: avoid; border: .8pt solid; }
+.encadre .label { font-family: Montserrat, sans-serif; font-weight: 800; font-size: 8pt; letter-spacing: 1.2pt; text-transform: uppercase; margin: 0 0 1.6mm 0; text-align: left; }
+.encadre .label::before { content: "\25C6\00A0\00A0"; }
+.retenir { background: #0A1E3F; border-color: #0A1E3F; color: #fff; }
+.retenir strong { color: #E8D3A0; } .retenir .label { color: #C7A34F; }
+.conseil { background: #F4EBD6; border-color: #C7A34F; } .conseil .label { color: #8A6D1F; }
+.piege { background: #FBEDEC; border-color: #B23B3B; } .piege .label { color: #9B2C2C; }
+.terrain { background: #EAF1EC; border-color: #3E7A57; } .terrain .label { color: #2F6146; }
+.vocabulaire { background: #EDF1F7; border-color: #5B6F92; } .vocabulaire .label { color: #3B4E72; }
+.challenge { background: #fff; border-color: #C7A34F; border-width: 1.4pt; border-style: dashed; } .challenge .label { color: #8A6D1F; }
+.recruteur { background: #293548; border-color: #293548; color: #fff; }
+.recruteur strong { color: #E8D3A0; } .recruteur .label { color: #C7A34F; }
+.encadre table { background: #fff; color: #1d2433; }
+
+/* Couverture */
+.couverture { page: couverture; height: 297mm; position: relative; color: #fff; break-after: page; }
+.couverture .bandeau { position: absolute; top: 18mm; left: 20mm; right: 20mm; font-family: Montserrat; font-size: 9pt; letter-spacing: 4pt; color: #C7A34F; font-weight: 700; border-bottom: .8pt solid #C7A34F; padding-bottom: 3mm; }
+.couverture .titre { position: absolute; top: 62mm; left: 20mm; right: 20mm; font-family: Montserrat; font-weight: 900; font-size: 39pt; line-height: 1.05; text-align: left; color: #fff; }
+.couverture .titre span { color: #C7A34F; }
+.couverture .sous { position: absolute; top: 158mm; left: 20mm; right: 34mm; font-family: 'Source Sans 3'; font-size: 13.5pt; line-height: 1.35; color: #E6EAF2; text-align: left; }
+.couverture .courbe { position: absolute; bottom: 38mm; left: 0; width: 210mm; }
+.couverture .pied { position: absolute; bottom: 16mm; left: 20mm; right: 20mm; font-family: Montserrat; font-size: 9pt; color: #C7A34F; letter-spacing: 2pt; text-align: left; }
+.couverture .kit { position: absolute; top: 196mm; left: 20mm; border: 1pt solid #C7A34F; border-radius: 14px; padding: 3mm 6mm; font-family: Montserrat; font-size: 9.5pt; color: #fff; }
+.quatrieme .texte { position: absolute; top: 34mm; left: 22mm; right: 22mm; font-size: 11.3pt; line-height: 1.45; text-align: justify; color: #F0F2F7; }
+.quatrieme .texte h2 { color: #C7A34F; font-size: 17pt; margin: 0 0 5mm 0; }
+.quatrieme .texte li { margin-bottom: 1.4mm; }
+.quatrieme .texte strong { color: #E8D3A0; }
+.quatrieme .encart { border: 1pt solid #C7A34F; border-radius: 14px; padding: 3.5mm 5mm; margin-top: 4mm; }
+
+/* Page de titre et liminaires */
+.page-titre { page: liminaire; height: 250mm; position: relative; break-after: page; text-align: center; }
+.page-titre .coll { font-family: Montserrat; letter-spacing: 4pt; font-size: 9pt; color: #C7A34F; font-weight: 700; margin-top: 30mm; }
+.page-titre .t { font-family: Montserrat; font-weight: 900; font-size: 27pt; color: #0A1E3F; line-height: 1.12; margin: 18mm 8mm 8mm 8mm; text-align: center; }
+.page-titre .t span { color: #C7A34F; }
+.page-titre .st { font-size: 13pt; color: #293548; margin: 0 14mm; text-align: center; line-height: 1.4; }
+.page-titre .filet { width: 40mm; height: 1.4pt; background: #C7A34F; margin: 12mm auto; }
+.page-titre .contact { position: absolute; bottom: 0; left: 0; right: 0; font-family: Montserrat; font-size: 9pt; color: #293548; text-align: center; }
+.droits { page: liminaire; font-size: 9.2pt; line-height: 1.38; break-after: page; }
+.droits h2 { font-size: 11.5pt; margin-top: 0; }
+.droits h3 { font-size: 10.5pt; margin-top: 5mm; }
+.dedicace { page: liminaire; break-after: page; padding-top: 95mm; text-align: right; font-style: italic; font-size: 13pt; color: #0A1E3F; }
+.dedicace p { text-align: right; }
+.liminaire-sec { page: liminaire; }
+
+/* Sommaire */
+.sommaire { page: liminaire; break-before: page; }
+.sommaire h1 { font-size: 21pt; font-weight: 800; border-bottom: 1.2pt solid #C7A34F; padding-bottom: 5mm; margin-bottom: 5mm; bookmark-level: 1; }
+.sommaire ul { list-style: none; padding: 0; margin: 0; }
+.sommaire li { margin: 0; text-align: left; }
+.sommaire a { display: block; }
+.sommaire a::after { content: leader(dotted) " " target-counter(attr(href), page); color: #0A1E3F; }
+.sommaire .toc-partie { font-family: Montserrat; font-weight: 800; font-size: 9.6pt; color: #0A1E3F; margin-top: 3.2mm; padding: 1.4mm 3mm; background: #F3F5F8; border-radius: 8px; }
+.sommaire .toc-partie a::after { color: #C7A34F; }
+.sommaire .toc-ch { font-size: 9.8pt; padding: .7mm 3mm .7mm 7mm; }
+.sommaire .toc-lim { font-family: Montserrat; font-weight: 700; font-size: 9.6pt; padding: 1mm 3mm; }
+
+/* Pages de partie */
+.partie { page: partie; height: 297mm; position: relative; color: #fff; break-before: page; break-after: page; string-set: partie attr(data-titre); bookmark-level: 1; bookmark-label: attr(data-signet); }
+.partie .numero { position: absolute; top: 36mm; left: 24mm; font-family: Montserrat; font-weight: 900; font-size: 120pt; color: #C7A34F; line-height: 1; }
+.partie .etiquette { position: absolute; top: 30mm; left: 26mm; font-family: Montserrat; font-size: 10pt; letter-spacing: 5pt; color: #C7A34F; font-weight: 700; }
+.partie .titre { hyphens: none; position: absolute; top: 112mm; left: 24mm; right: 24mm; font-family: Montserrat; font-weight: 800; font-size: 25pt; line-height: 1.15; text-align: left; }
+.partie .objectifs { position: absolute; top: 172mm; left: 24mm; right: 24mm; border: 1pt solid #C7A34F; border-radius: 16px; padding: 6mm 8mm; font-size: 11.5pt; color: #E6EAF2; }
+.partie .objectifs .h { font-family: Montserrat; font-weight: 700; font-size: 9pt; letter-spacing: 2.5pt; color: #C7A34F; margin-bottom: 3mm; }
+.partie .objectifs li { margin-bottom: 2mm; text-align: left; }
+.partie .chap { position: absolute; bottom: 20mm; left: 24mm; right: 24mm; font-family: Montserrat; font-size: 9pt; color: #C7A34F; text-align: left; }
+
+input[type=checkbox] { display: none; }
+.check { font-family: 'DejaVu Sans'; color: #C7A34F; }
+
+h1.chapitre .t { string-set: chapitre content(text); }
