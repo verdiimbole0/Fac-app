@@ -1,6 +1,6 @@
 # Le guide en un coup d'œil
 
-Ce guide complète le chapitre 24 du livre. Il contient : une liste de contrôle LinkedIn, un modèle de profil, un guide pour rédiger ton résumé, des modèles de messages aux recruteurs et aux professionnels, la méthode du pitch de 60 secondes, et le mode d'emploi des fichiers fournis dans ce dossier :
+Ce guide complète le chapitre 19 du tome 1. Il contient : une liste de contrôle LinkedIn, un modèle de profil, un guide pour rédiger ton résumé, des modèles de messages aux recruteurs et aux professionnels, la méthode du pitch de 60 secondes, et le mode d'emploi des fichiers fournis dans ce dossier :
 
 | Fichier | Usage |
 |---|---|

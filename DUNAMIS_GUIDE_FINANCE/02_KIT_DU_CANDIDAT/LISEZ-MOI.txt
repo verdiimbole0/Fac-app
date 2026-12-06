@@ -1,6 +1,7 @@
 LISEZ-MOI
 DUNAMIS · KIT DU CANDIDAT FINANCE
-Ressources du livre « NE SOIS PLUS JAMAIS LE CANDIDAT QUI ÉCHOUE »
+Ressources des deux tomes du livre « NE SOIS PLUS JAMAIS LE CANDIDAT QUI ÉCHOUE »
+Tome 1 : Comprendre et se préparer · Tome 2 : Calculs et applications pratiques
 Contact : dunamis578@gmail.com
 
 CONTENU DU KIT
@@ -34,7 +35,7 @@ CONTENU DU KIT
   Bibliographie.pdf et Sources_et_Licences.txt.
 
 PAR OÙ COMMENCER ?
-  1. Lis l'introduction du livre et fais l'auto-diagnostic.
+  1. Lis l'introduction du tome 1 et fais l'auto-diagnostic.
   2. Ouvre Programme_90_Jours.pdf et Suivi_Preparation.xlsx.
   3. Suis le programme semaine par semaine : chaque semaine indique les bonus à utiliser.
 

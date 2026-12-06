@@ -86,7 +86,7 @@ def amortissement(path):
     widths(ws2, {'A': 32, 'B': 18, 'C': 14, 'D': 14, 'E': 22})
     lisezmoi(wb, ["Onglet Emprunt : saisis le capital, le taux annuel, la durée en mois et la date de première échéance. Le tableau se construit automatiquement jusqu'à 360 mois.",
                   "La mensualité utilise la fonction VPM (PMT). La dernière échéance absorbe l'arrondi : le contrôle en B12 doit afficher OK.",
-                  "Onglet Immobilisation : amortissement linéaire au prorata temporis à partir de la date de mise en service (chapitre 5 du livre).",
+                  "Onglet Immobilisation : amortissement linéaire au prorata temporis à partir de la date de mise en service (chapitre 3 du tome 2).",
                   "Exemple fourni : 150 000 USD à 13 % sur 36 mois (mensualité d'environ 5 054 USD), camion de 60 000 USD sur 5 ans."])
     wb.save(path)
 
@@ -125,7 +125,7 @@ def ratios(path):
         cell(w, f'A{i}', fam); cell(w, f'B{i}', n, bold=True); cell(w, f'C{i}', f, fmt); cell(w, f'D{i}', d)
     widths(w, {'A': 14, 'B': 36, 'C': 14, 'D': 46})
     lisezmoi(wb, ["Saisis les postes du bilan et du compte de résultat dans l'onglet Données (cellules jaunes). Le contrôle B26 doit être égal à 0.",
-                  "L'onglet Ratios calcule FR, BFR, TN et les 12 ratios du chapitre 5. Les résultats de l'exemple correspondent à ceux du livre.",
+                  "L'onglet Ratios calcule FR, BFR, TN et les 12 ratios du chapitre 5 du tome 1. Les résultats de l'exemple correspondent à ceux du livre.",
                   "Interprète toujours un ratio dans le temps, par rapport au secteur et aux exigences des banques."])
     wb.save(path)
 
@@ -167,7 +167,7 @@ def resultat(path):
         if i != 20: cell(ws, f'C{i}', f'=IF($B$6=0,"",B{i}/$B$6)', PCT)
     widths(ws, {'A': 44, 'B': 14, 'C': 12})
     lisezmoi(wb, ["Saisis les charges en négatif et les produits en positif. Les soldes intermédiaires se calculent automatiquement.",
-                  "L'exemple reproduit le compte de résultat de Kivu Distribution SARL (chapitre 5) : résultat net 28 700."])
+                  "L'exemple reproduit le compte de résultat de Kivu Distribution SARL (tome 1, chapitre 5) : résultat net 28 700."])
     wb.save(path)
 
 
@@ -187,7 +187,7 @@ def rapprochement(path):
     widths(ws, {'A': 44, 'B': 16, 'C': 3, 'D': 40, 'E': 16})
     lisezmoi(wb, ["Saisis les deux soldes, puis les opérations connues d'un seul côté avec leur signe. Les soldes rectifiés doivent être égaux.",
                   "Seules les opérations du côté entreprise donnent lieu à des écritures comptables de régularisation.",
-                  "Exemple conforme à l'exercice du chapitre 5 : soldes rectifiés de 13 650."])
+                  "Exemple conforme au rapprochement du chapitre 3 du tome 2 : soldes rectifiés de 13 650."])
     wb.save(path)
 
 
@@ -216,7 +216,7 @@ def budget(path):
     ws.add_chart(ch, f'A{n + 3}')
     lisezmoi(wb, ["Saisis le budget annuel et le réalisé cumulé de chaque poste, ainsi que le nombre de mois écoulés.",
                   "Le budget à date est calculé au prorata (répartition linéaire). Si ton budget est saisonnier, remplace la colonne C par tes montants mensualisés.",
-                  "Le statut passe en Alerte au-delà du seuil fixé en B5 ; commente chaque alerte avant de présenter le suivi (chapitre 8)."])
+                  "Le statut passe en Alerte au-delà du seuil fixé en B5 ; commente chaque alerte avant de présenter le suivi (tome 1, chapitre 8 ; tome 2, chapitre 7)."])
     wb.save(path)
 
 
@@ -342,7 +342,7 @@ def investissement(path):
     ch.set_categories(Reference(s, min_col=1, min_row=6, max_row=18)); ch.legend = None; s.add_chart(ch, 'D5'); widths(s, {'A': 10, 'B': 14})
     lisezmoi(wb, ["Saisis l'investissement en négatif en année 0, puis les flux de trésorerie d'exploitation, la variation du BFR (négative si le BFR augmente) et la valeur résiduelle.",
                   "La fonction VAN d'Excel actualise le premier flux de sa plage : l'investissement de l'année 0 est donc ajouté à part (ligne de contrôle).",
-                  "Exemple du chapitre 8 : 100 000 investis, 30 000 par an pendant 5 ans à 10 % : VAN ≈ 13 724, TRI ≈ 15,24 %."])
+                  "Exemple du chapitre 8 du tome 1 : 100 000 investis, 30 000 par an pendant 5 ans à 10 % : VAN ≈ 13 724, TRI ≈ 15,24 %."])
     wb.save(path)
 
 
@@ -517,7 +517,7 @@ def suivi_preparation(path, semaines):
     widths(d, {'A': 5, 'B': 52, 'C': 16, 'D': 16, 'E': 10})
     lisezmoi(wb, ["Chaque dimanche, renseigne les heures réalisées, ton score aux tests, le nombre de questions préparées et de candidatures envoyées.",
                   "Une semaine est « Validée » si au moins 80 % des heures prévues sont réalisées et si le livrable est terminé.",
-                  "Remplis l'auto-diagnostic au début et à la fin du programme pour mesurer ta progression (introduction du livre)."])
+                  "Remplis l'auto-diagnostic au début et à la fin du programme pour mesurer ta progression (introduction du tome 1)."])
     wb.save(path)
 
 
@@ -538,7 +538,6 @@ if __name__ == '__main__':
     d5 = os.path.join(out, '06_PERSONAL_BRANDING'); os.makedirs(d5, exist_ok=True)
     benchmarking(os.path.join(d5, 'Benchmarking_Profils.xlsx'))
     suivi_candidatures(os.path.join(d5, 'Suivi_Candidatures.xlsx'))
-    from build_book import PARTIES  # noqa
     SEM = [(1, 'Projet et diagnostic'), (2, 'Comptabilité et analyse financière'), (3, 'Métier cible 1'), (4, 'Métier cible 2 et CV'), (5, 'Logique des tests'),
            (6, 'Tests numériques'), (7, 'Tests verbaux et études de cas'), (8, 'Entretien FIT'), (9, 'Entretien technique'), (10, 'Anglais et glossaire'),
            (11, 'Simulations complètes'), (12, 'Candidatures'), (13, 'Consolidation')]

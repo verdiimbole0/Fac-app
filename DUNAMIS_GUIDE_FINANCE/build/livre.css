@@ -93,6 +93,9 @@ figcaption { font-family: Oswald, sans-serif; font-size: 8.4pt; color: #3A3A3A; 
 .recruteur { background: #C4161C; border-color: #C4161C; color: #fff; }
 .recruteur strong { color: #fff; } .recruteur .label { color: #fff; } .recruteur li::marker { color: #fff; }
 .encadre table { color: #1B1B1B; }
+.renvoi { background: #F4F1EC; border-color: #C4161C; border-width: .6pt .6pt .6pt 4pt; } .renvoi .label { color: #C4161C; }
+.methode { background: #fff; border-color: #1B1B1B; border-width: .8pt; } .methode .label { color: #1B1B1B; } .methode .label::before { color: #C4161C; }
+.formule { background: #F1EEEA; border-color: #8E1014; border-width: .6pt .6pt .6pt 4pt; } .formule .label { color: #8E1014; }
 
 /* Couverture et quatrième */
 .couverture { page: couverture; width: 210mm; height: 297mm; position: relative; overflow: hidden; break-after: page; background: url(textures/papier_couverture.jpg); background-size: 210mm 297mm; }
@@ -103,6 +106,9 @@ figcaption { font-family: Oswald, sans-serif; font-size: 8.4pt; color: #3A3A3A; 
 .couverture svg.trait { position: absolute; top: 140mm; right: 14mm; width: 92mm; }
 .couverture .sous { position: absolute; top: 158mm; right: 15mm; width: 112mm; text-align: right; font-family: 'Source Serif 4'; font-size: 14pt; line-height: 1.34; color: #1B1B1B; hyphens: none; }
 .couverture .kit { position: absolute; top: 205mm; right: 15mm; font-family: Oswald; font-weight: 500; font-size: 10.5pt; letter-spacing: 1.2pt; color: #fff; background: #1B1B1B; padding: 2mm 4mm; border-radius: 6px; }
+.couverture .tomenum { position: absolute; left: 7mm; bottom: 26mm; width: 30mm; text-align: center; font-family: Oswald; font-weight: 700; font-size: 96pt; line-height: .9; color: #fff; }
+.couverture .tomenum span { display: block; font-size: 13pt; letter-spacing: 4pt; font-weight: 500; margin-bottom: 1mm; }
+.couverture .tomeligne { position: absolute; top: 190mm; right: 15mm; font-family: Oswald; font-weight: 700; font-size: 13pt; letter-spacing: 1.6pt; color: #C4161C; }
 .couverture .domaines { position: absolute; bottom: 33mm; right: 15mm; font-family: Oswald; font-weight: 500; font-size: 10pt; letter-spacing: 2.4pt; color: #C4161C; }
 .couverture .auteur { position: absolute; bottom: 16mm; right: 15mm; font-family: Cinzel; font-weight: 700; font-size: 19pt; letter-spacing: 3.6pt; color: #1B1B1B; }
 
@@ -126,6 +132,7 @@ figcaption { font-family: Oswald, sans-serif; font-size: 8.4pt; color: #3A3A3A; 
 .page-titre .t .r { color: #C4161C; }
 .page-titre svg { width: 70mm; margin: 2mm auto 6mm auto; display: block; }
 .page-titre .st { font-size: 13pt; color: #1B1B1B; margin: 0 16mm; text-align: center; line-height: 1.4; hyphens: none; }
+.page-titre .tome { font-family: Oswald; font-weight: 700; font-size: 13pt; letter-spacing: 1.6pt; color: #C4161C; margin-top: 8mm; }
 .page-titre .contact { position: absolute; bottom: 0; left: 0; right: 0; font-family: Oswald; font-weight: 500; letter-spacing: 1.2pt; font-size: 9pt; color: #3A3A3A; text-align: center; }
 
 /* Pages liminaires */
@@ -172,3 +179,5 @@ input[type=checkbox] { display: none; }
 /* Ouverture de chapitre : pas d'en-tête courant */
 h1.chapitre[data-partie] { string-set: partiech attr(data-partie); }
 thead th, tbody td:first-child { hyphens: manual; }
+.formulaire table { font-size: 8.1pt; line-height: 1.2; }
+.formulaire td, .formulaire th { padding-top: .7mm; padding-bottom: .7mm; }

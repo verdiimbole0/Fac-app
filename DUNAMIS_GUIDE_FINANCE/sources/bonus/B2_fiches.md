@@ -1,21 +1,21 @@
 # Mode d'emploi des fiches
 
-Ces douze fiches condensent les notions techniques que les recruteurs vérifient le plus souvent. Elles ne remplacent pas les chapitres du livre : elles servent à **réviser la veille d'un test ou d'un entretien**. Pour chaque fiche, lis l'essentiel, refais l'exemple sans regarder la solution, puis réponds aux trois questions d'autocontrôle. Les montants des exemples sont fictifs.
+Ces douze fiches condensent les notions techniques que les recruteurs vérifient le plus souvent. Elles ne remplacent pas les chapitres des deux tomes : elles servent à **réviser la veille d'un test ou d'un entretien**. Pour chaque fiche, lis l'essentiel, refais l'exemple sans regarder la solution, puis réponds aux trois questions d'autocontrôle. Les montants des exemples sont fictifs.
 
-| N° | Fiche | Chapitres du livre |
+| N° | Fiche | Chapitres (T1 : tome 1 ; T2 : tome 2) |
 |---|---|---|
-| 1 | La partie double et les états financiers | 5 |
-| 2 | FR, BFR et trésorerie nette | 5 |
-| 3 | Les 12 ratios essentiels | 5 |
-| 4 | Amortissements, provisions, régularisations | 5 |
-| 5 | Mathématiques financières | 6, 13 |
-| 6 | Le crédit bancaire et l'analyse de solvabilité | 6 |
-| 7 | L'audit : démarche, assertions, seuil | 7 |
-| 8 | Le contrôle interne et la gestion des risques | 7 |
-| 9 | Budget, écarts et seuil de rentabilité | 8 |
-| 10 | Décision d'investissement : VAN, TRI, délai | 8 |
-| 11 | L'assurance en dix notions | 9 |
-| 12 | Marchés financiers, obligations et LCB-FT | 10, 18 |
+| 1 | La partie double et les états financiers | T1 : 5 ; T2 : 3 |
+| 2 | FR, BFR et trésorerie nette | T1 : 5 ; T2 : 4 |
+| 3 | Les 12 ratios essentiels | T1 : 5 ; T2 : 4 |
+| 4 | Amortissements, provisions, régularisations | T1 : 5 ; T2 : 3 |
+| 5 | Mathématiques financières | T1 : 6 ; T2 : 2 et 11 |
+| 6 | Le crédit bancaire et l'analyse de solvabilité | T1 : 6 ; T2 : 5 |
+| 7 | L'audit : démarche, assertions, seuil | T1 : 7 ; T2 : 6 |
+| 8 | Le contrôle interne et la gestion des risques | T1 : 7 ; T2 : 6 |
+| 9 | Budget, écarts et seuil de rentabilité | T1 : 8 ; T2 : 7 |
+| 10 | Décision d'investissement : VAN, TRI, délai | T1 : 8 ; T2 : 7 |
+| 11 | L'assurance en dix notions | T1 : 9 ; T2 : 8 |
+| 12 | Marchés financiers, obligations et LCB-FT | T1 : 10 et 14 ; T2 : 9 |
 
 # Fiche 1. La partie double et les états financiers
 

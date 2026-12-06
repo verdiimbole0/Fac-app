@@ -3,19 +3,26 @@
 **Ouvrage :** NE SOIS PLUS JAMAIS LE CANDIDAT QUI ÉCHOUE (collection DUNAMIS)
 **Date du contrôle :** 6 décembre 2026
 
-## 1. Livre principal
+## 1. Les deux tomes
 
-| Contrôle | Résultat |
+L'ouvrage est désormais publié en deux tomes complémentaires. Le tome 1 explique (métiers, concepts, tests, entretiens, carrière) ; le tome 2 est exclusivement consacré aux calculs et aux applications pratiques.
+
+| Contrôle | Tome 1 : Comprendre et se préparer | Tome 2 : Calculs et applications pratiques |
+|---|---|---|
+| Pages du PDF (couverture et quatrième incluses) | 125 | 116 |
+| Structure | 5 parties, 22 chapitres | 6 parties, 15 chapitres |
+| Exercices | Exercices de compréhension corrigés, avec renvoi « Passe à la pratique » vers le tome 2 | 95 exercices chiffrés corrigés, 4 cas chiffrés, plus de 130 questions de tests, 2 examens blancs sur 100 points |
+| Figures | 29 figures numérotées de 1 à 29 | 3 figures numérotées de 1 à 3 |
+| Version DOCX (LibreOffice) | Environ 116 pages, table des matières automatique | Environ 100 pages, table des matières automatique |
+| Fichiers séparés | Couverture_Front_Tome1.pdf, Quatrieme_de_couverture_Tome1.pdf | Couverture_Front_Tome2.pdf, Quatrieme_de_couverture_Tome2.pdf |
+
+| Contrôle commun | Résultat |
 |---|---|
-| Nombre de pages du PDF (couverture et quatrième incluses) | 157 pages, dans la fourchette demandée de 150 à 170 |
 | Format | A4 |
-| Structure | 7 parties, 27 chapitres, corrigés en fin de chapitre, bibliographie |
 | Texte | Justifié, avec césure française |
-| Tableaux et figures | Bordures arrondies dans le PDF (30 figures SVG) |
-| Charte graphique | Rouge, noir et papier texturé, inspirée du modèle fourni ; titres en Oswald, texte en Source Serif 4, nom de collection en Cinzel |
+| Tableaux et figures | Bordures arrondies dans les PDF |
+| Charte graphique | Rouge, noir et papier texturé ; numéro de tome en blanc dans le bandeau rouge de la couverture ; ligne de tome sur la couverture et la page de titre |
 | Polices | Toutes incorporées : Oswald, Source Serif 4, Source Sans 3, Cinzel et DejaVu pour certains symboles |
-| Version DOCX | Environ 122 pages dans LibreOffice, avec table des matières automatique et figures en PNG |
-| Fichiers séparés | Couverture_Front.pdf et Quatrieme_de_couverture.pdf, une page chacun |
 
 **Limite connue.** Word ne permet pas d'arrondir les coins des tableaux. Dans la version DOCX, les tableaux ont donc des angles droits. Les figures gardent leur cadre arrondi, car ce sont des images.
 
@@ -37,7 +44,7 @@ Le fichier DUNAMIS_Kit_du_Candidat_Finance.zip contient 33 fichiers, plus un LIS
 
 ## 3. Vérification des classeurs Excel
 
-Tous les classeurs ont été recalculés avec LibreOffice. Aucune cellule n'affiche d'erreur (#VALEUR!, #REF!, #N/A ou #DIV/0!) et tous les contrôles internes affichent « OK ». Les valeurs de démonstration correspondent à celles du livre.
+Tous les classeurs ont été recalculés avec LibreOffice. Aucune cellule n'affiche d'erreur (#VALEUR!, #REF!, #N/A ou #DIV/0!) et tous les contrôles internes affichent « OK ». Les valeurs de démonstration correspondent à celles des deux tomes ; chaque classeur indique les chapitres concernés dans chaque tome.
 
 | Classeur | Valeur de contrôle |
 |---|---|
@@ -58,7 +65,7 @@ Tous les classeurs ont été recalculés avec LibreOffice. Aucune cellule n'affi
 | Seule adresse de contact : dunamis578@gmail.com | Conforme ; aucune autre adresse personnelle |
 | ISBN, éditeur, dépôt légal, prix | Aucun n'est inventé ; la mention « Année de publication, référence de l'édition » a été supprimée à la demande de l'auteur |
 | Exemples de CV et entreprises | Tous signalés comme fictifs |
-| Mise en garde sur l'IA | Règle de confidentialité dans le chapitre 25, le Bonus 6, le LISEZ-MOI et Sources_et_Licences.txt |
+| Mise en garde sur l'IA | Règle de confidentialité dans le chapitre 20 du tome 1, le Bonus 6, le LISEZ-MOI et Sources_et_Licences.txt |
 | Informations datées | Textes réglementaires datés ; le lecteur est invité à vérifier la version en vigueur |
 
 ## 5. Points à compléter par l'auteur avant publication
@@ -70,7 +77,7 @@ Tous les classeurs ont été recalculés avec LibreOffice. Aucune cellule n'affi
 
 ```
 python3 build/figures.py build/figures
-python3 build/build_book.py
+python3 build/build_book.py          # les deux tomes (ou : build_book.py 1, build_book.py 2)
 python3 build/build_docx.py build/ref_base.docx
 python3 build/bonus_build.py
 ```
@@ -89,3 +96,17 @@ python3 build/bonus_build.py
 | Orthographe | Contrôle par dictionnaire : seuls des sigles, noms propres et termes anglais volontaires sont signalés | Aucune |
 | Exercices et corrigés | Chaque exercice a son corrigé, dans les 27 chapitres | Aucune |
 | Tirets et adresse privée | 0 occurrence dans les 69 fichiers | Aucune |
+
+## 8. Audit de la version 3 (scission en deux tomes)
+
+| Contrôle | Constat | Correction |
+|---|---|---|
+| Répartition du contenu | Les calculs, exercices chiffrés, tests et cas étaient mêlés aux explications | Tome 1 recentré sur la compréhension ; tous les calculs regroupés et enrichis dans le tome 2 (9 chapitres de calcul nouveaux ou refondus, plus les tests, les cas, Excel et 2 examens blancs) |
+| Vérification des calculs | Tous les résultats chiffrés du tome 2 recalculés par programme | 3 erreurs corrigées pendant la rédaction (seuil de baisse d'EBE 26 %, ligne du tableau de duration, corrigé 6.7 clarifié) |
+| Renvois internes | Anciennes références au livre unique (chapitres 23 à 27, Partie VI et VII, tableaux numérotés) | Toutes converties en « chapitre N de ce tome » ou « tome 2, chapitre N » ; contrôle automatique : aucun renvoi vers un chapitre inexistant |
+| Numérotation des figures | Numéros hérités du livre unique | Renumérotées dans l'ordre de lecture, séparément dans chaque tome |
+| Exercices et corrigés | Appariement contrôlé chapitre par chapitre | Chaque exercice a son corrigé, dans les deux tomes ; liens cliquables exercice et corrigé dans le tome 2 |
+| Pages peu remplies | Aide-mémoire des formules reporté seul sur une page | Tableau compacté et autorisé à se poursuivre sur la page suivante |
+| Kit du candidat | Renvois vers les anciens numéros de chapitres | Classeurs Excel, fiches, programme de 90 jours, pack entretien, lexique, guide de marque personnelle et LISEZ-MOI renvoient désormais à « tome 1 » ou « tome 2 » |
+| Tirets et adresse privée | Contrôle de toutes les sources, des PDF, du ZIP et de ses DOCX et XLSX | 0 occurrence (hors notes de conception qui citent la règle elle-même) |
+| ISBN, éditeur, prix | Aucun ajout | Toujours à compléter par l'auteur |

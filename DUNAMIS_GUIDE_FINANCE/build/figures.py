@@ -509,7 +509,7 @@ f.save('fig31')
 # ---------- Figure 32 : carte de synthèse
 f = Fig(340); f.title("Sept étapes pour ne plus échouer")
 f.circle(W/2, 186, 62, fill=GOLD, s="Le candidat préparé", color=NAVY, size=12.5)
-parts = ["I. Comprendre les métiers", "II. Maîtriser la technique", "III. Réussir les tests", "IV. Convaincre en entretien", "V. Se distinguer", "VI. Utiliser l'IA avec discernement", "VII. Passer à l'action"]
+parts = ["Comprendre les métiers", "Maîtriser la technique", "S'entraîner aux calculs", "Réussir les tests", "Convaincre en entretien", "Se distinguer", "Passer à l'action"]
 for i, s in enumerate(parts):
     a = -math.pi/2 + i*2*math.pi/7
     x, y = W/2 + 235*math.cos(a), 186 + 118*math.sin(a)

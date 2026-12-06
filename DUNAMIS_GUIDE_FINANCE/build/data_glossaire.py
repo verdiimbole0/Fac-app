@@ -1,5 +1,5 @@
 # Glossaire DUNAMIS : (terme anglais, équivalent français, définition, contexte, phrase d'usage)
-# Les 120 premiers termes figurent dans le chapitre 22 ; l'ensemble (220) constitue le Bonus 8.
+# Les 120 premiers termes figurent dans le chapitre 18 du tome 1 ; l'ensemble (220) constitue le Bonus 8.
 G = [
 ("Accrual","Charge à payer, produit à recevoir","Charge ou produit rattaché à l'exercice avant réception ou émission de la facture.","Comptabilité","Pensez à l'accrual de l'électricité de décembre avant la clôture."),
 ("Action plan","Plan d'action","Liste d'actions datées, avec responsables, pour corriger un problème.","Gestion","Chaque recommandation d'audit doit déboucher sur un action plan validé."),

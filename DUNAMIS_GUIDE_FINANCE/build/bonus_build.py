@@ -33,23 +33,23 @@ def b2():
 
 # ---------------------------------------------------------------- Bonus 3 (manuel)
 CLASSEURS = [
-    ('Tableau_Amortissement.xlsx', 'Emprunt ; Immobilisation', 'Tableau d\'amortissement d\'un emprunt à mensualités constantes (jusqu\'à 360 mois) et plan d\'amortissement linéaire au prorata temporis.', 'VPM (PMT), MOIS.DECALER (EDATE), ARRONDI, SI, MIN', 'Mensualité 5 054,09 ; coût du crédit 31 947,36 ; contrôle OK', '5, 6, 23'),
-    ('Analyse_Financiere_Ratios.xlsx', 'Données ; Ratios', 'Calcul du fonds de roulement, du BFR, de la trésorerie nette et de douze ratios à partir du bilan et du compte de résultat de Kivu Distribution SARL (fictive).', 'Références entre onglets, SI, ABS', 'FR 60 000 ; BFR 70 000 ; TN −10 000 ; ROE 19,1 %', '5'),
-    ('Bilan.xlsx', 'Bilan', 'Bilan simplifié en colonnes brut, amortissements et net, avec contrôle d\'équilibre actif et passif.', 'SOMME, SI, TEXTE', 'Total 370 000 ; contrôle OK', '5'),
-    ('Compte_de_Resultat.xlsx', 'Compte de résultat', 'Compte de résultat en cascade avec soldes intermédiaires de gestion, poids en pourcentage du chiffre d\'affaires et CAF simplifiée.', 'SOMME, ARRONDI, MAX', 'Marge commerciale 180 000 ; EBE 65 000 ; résultat net 28 700', '5'),
-    ('Rapprochement_Bancaire.xlsx', 'Rapprochement', 'État de rapprochement bancaire en deux colonnes (entreprise et banque) avec contrôle automatique.', 'SOMME, SI, TEXTE', 'Soldes rectifiés 13 650 ; rapprochement équilibré', '5'),
-    ('Suivi_Budgetaire.xlsx', 'Suivi budgétaire', 'Suivi du budget par poste au prorata des mois écoulés, avec écarts, seuil d\'alerte, statut coloré et graphique.', 'SI imbriqués, mise en forme conditionnelle, graphique', 'Carburant en alerte ; formation en sous-consommation', '8'),
-    ('Analyse_des_Ecarts.xlsx', 'Écarts', 'Décomposition de l\'écart total sur charges en écart sur quantité et écart sur prix, avec contrôle.', 'Formules arithmétiques, SI, ABS', 'Carburant : 3 600 défavorable = 2 400 (quantité) + 1 200 (prix)', '8'),
-    ('Tableau_De_Bord.xlsx', 'Tableau de bord', 'Huit indicateurs avec cible, sens souhaité (liste déroulante), tendance et statut calculés.', 'SI, NB.SI (COUNTIF), validation de données, mise en forme conditionnelle', '4 indicateurs atteints sur 8', '8'),
-    ('Prevision_Tresorerie.xlsx', 'Plan de trésorerie', 'Plan de trésorerie sur douze mois : encaissements, décaissements, flux net, trésorerie de fin de mois reportée, alertes et graphique.', 'SOMME, SI, MIN, graphique en courbe', 'Trésorerie minimale −7 200 en janvier ; 26 300 en décembre', '8'),
-    ('Rentabilite_Investissement.xlsx', 'Projet ; Sensibilité', 'VAN, TRI, indice de profitabilité et délai de récupération d\'un projet, avec table de sensibilité de la VAN au taux.', 'VAN (NPV), TRI (IRR), EQUIV (MATCH), INDEX', 'VAN 13 723,60 ; TRI 15,24 % ; délai 3,33 ans', '8, 23'),
-    ('Grand_Livre.xlsx', 'Journal ; Plan de comptes ; Balance ; Grand livre', 'Saisie du journal, contrôle d\'équilibre par pièce, balance générale automatique et extrait du grand livre d\'un compte.', 'SOMME.SI (SUMIF), SOMMEPROD, NB.SI, INDEX, EQUIV', 'Total débit = total crédit = 26 550 ; balance équilibrée', '5, 23'),
+    ('Tableau_Amortissement.xlsx', 'Emprunt ; Immobilisation', 'Tableau d\'amortissement d\'un emprunt à mensualités constantes (jusqu\'à 360 mois) et plan d\'amortissement linéaire au prorata temporis.', 'VPM (PMT), MOIS.DECALER (EDATE), ARRONDI, SI, MIN', 'Mensualité 5 054,09 ; coût du crédit 31 947,36 ; contrôle OK', 'Tome 1 : 6 ; tome 2 : 2, 5 et 14'),
+    ('Analyse_Financiere_Ratios.xlsx', 'Données ; Ratios', 'Calcul du fonds de roulement, du BFR, de la trésorerie nette et de douze ratios à partir du bilan et du compte de résultat de Kivu Distribution SARL (fictive).', 'Références entre onglets, SI, ABS', 'FR 60 000 ; BFR 70 000 ; TN −10 000 ; ROE 19,1 %', 'Tome 1 : 5 ; tome 2 : 4'),
+    ('Bilan.xlsx', 'Bilan', 'Bilan simplifié en colonnes brut, amortissements et net, avec contrôle d\'équilibre actif et passif.', 'SOMME, SI, TEXTE', 'Total 370 000 ; contrôle OK', 'Tome 1 : 5 ; tome 2 : 4'),
+    ('Compte_de_Resultat.xlsx', 'Compte de résultat', 'Compte de résultat en cascade avec soldes intermédiaires de gestion, poids en pourcentage du chiffre d\'affaires et CAF simplifiée.', 'SOMME, ARRONDI, MAX', 'Marge commerciale 180 000 ; EBE 65 000 ; résultat net 28 700', 'Tome 1 : 5 ; tome 2 : 4'),
+    ('Rapprochement_Bancaire.xlsx', 'Rapprochement', 'État de rapprochement bancaire en deux colonnes (entreprise et banque) avec contrôle automatique.', 'SOMME, SI, TEXTE', 'Soldes rectifiés 13 650 ; rapprochement équilibré', 'Tome 2 : 3'),
+    ('Suivi_Budgetaire.xlsx', 'Suivi budgétaire', 'Suivi du budget par poste au prorata des mois écoulés, avec écarts, seuil d\'alerte, statut coloré et graphique.', 'SI imbriqués, mise en forme conditionnelle, graphique', 'Carburant en alerte ; formation en sous-consommation', 'Tome 1 : 8 ; tome 2 : 7'),
+    ('Analyse_des_Ecarts.xlsx', 'Écarts', 'Décomposition de l\'écart total sur charges en écart sur quantité et écart sur prix, avec contrôle.', 'Formules arithmétiques, SI, ABS', 'Carburant : 3 600 défavorable = 2 400 (quantité) + 1 200 (prix)', 'Tome 1 : 8 ; tome 2 : 7'),
+    ('Tableau_De_Bord.xlsx', 'Tableau de bord', 'Huit indicateurs avec cible, sens souhaité (liste déroulante), tendance et statut calculés.', 'SI, NB.SI (COUNTIF), validation de données, mise en forme conditionnelle', '4 indicateurs atteints sur 8', 'Tome 1 : 8 ; tome 2 : 14'),
+    ('Prevision_Tresorerie.xlsx', 'Plan de trésorerie', 'Plan de trésorerie sur douze mois : encaissements, décaissements, flux net, trésorerie de fin de mois reportée, alertes et graphique.', 'SOMME, SI, MIN, graphique en courbe', 'Trésorerie minimale −7 200 en janvier ; 26 300 en décembre', 'Tome 1 : 8 ; tome 2 : 7'),
+    ('Rentabilite_Investissement.xlsx', 'Projet ; Sensibilité', 'VAN, TRI, indice de profitabilité et délai de récupération d\'un projet, avec table de sensibilité de la VAN au taux.', 'VAN (NPV), TRI (IRR), EQUIV (MATCH), INDEX', 'VAN 13 723,60 ; TRI 15,24 % ; délai 3,33 ans', 'Tome 1 : 8 ; tome 2 : 7 et 14'),
+    ('Grand_Livre.xlsx', 'Journal ; Plan de comptes ; Balance ; Grand livre', 'Saisie du journal, contrôle d\'équilibre par pièce, balance générale automatique et extrait du grand livre d\'un compte.', 'SOMME.SI (SUMIF), SOMMEPROD, NB.SI, INDEX, EQUIV', 'Total débit = total crédit = 26 550 ; balance équilibrée', 'Tome 2 : 3 et 14'),
 ]
 
 
 def b3():
     md = ['# Présentation du kit Excel', '',
-          'Ce manuel accompagne les onze classeurs du dossier **04_EXCEL_FINANCE**. Chaque classeur contient un onglet « Lisez-moi », des **cellules jaunes** de saisie et des **cellules blanches** de calcul. Toutes les formules sont visibles : clique sur une cellule pour lire la formule dans la barre de formule. Les données de démonstration sont fictives et reprennent les exemples du livre, ce qui te permet de contrôler tes calculs.', '',
+          'Ce manuel accompagne les onze classeurs du dossier **04_EXCEL_FINANCE**. Chaque classeur contient un onglet « Lisez-moi », des **cellules jaunes** de saisie et des **cellules blanches** de calcul. Toutes les formules sont visibles : clique sur une cellule pour lire la formule dans la barre de formule. Les données de démonstration sont fictives et reprennent les exemples des deux tomes, ce qui te permet de contrôler tes calculs.', '',
           '::: {.conseil}', '**Le conseil du professionnel.** Avant de saisir tes propres données, fais une copie du classeur. Ne modifie pas les cellules blanches : elles contiennent les formules. Si un contrôle affiche « Erreur » ou « À vérifier », reprends ta saisie avant d\'interpréter les résultats.', ':::', '',
           '| Classeur | Onglets | Chapitres |', '|---|---|---|']
     md += [f'| {c[0]} | {c[1]} | {c[5]} |' for c in CLASSEURS]
@@ -61,7 +61,7 @@ def b3():
            '| INDEX et EQUIV | INDEX et MATCH | Recherches |', '| ARRONDI | ROUND | Arrondis financiers |', '| AUJOURDHUI | TODAY | Relances et statuts |', '| SIERREUR | IFERROR | Cellules vides propres |', '']
     for c in CLASSEURS:
         md += [f'# {c[0].replace(".xlsx", "").replace("_", " ")}', '', f'**Objet.** {c[2]}', '', f'**Onglets.** {c[1]}.', '',
-               f'**Fonctions utilisées.** {c[3]}.', '', f'**Résultat de l\'exemple fourni.** {c[4]}.', '', f'**Chapitres du livre.** {c[5]}.', '']
+               f'**Fonctions utilisées.** {c[3]}.', '', f'**Résultat de l\'exemple fourni.** {c[4]}.', '', f'**Chapitres des deux tomes.** {c[5]}.', '']
         if c[0].startswith('Rentab'):
             md += ['::: {.piege}', '**Attention au piège.** La fonction VAN d\'Excel actualise le premier flux de la plage sélectionnée. L\'investissement de l\'année 0 ne doit donc pas être inclus dans la plage : il est ajouté à part. C\'est l\'erreur la plus fréquente en entretien technique.', ':::', '']
         if c[0].startswith('Grand'):
@@ -89,7 +89,7 @@ GRILLE = ['| Critère | 1 | 2 | 3 | 4 | Note |', '|---|---|---|---|---|---|',
 
 def b4():
     md = ['# Mode d\'emploi du pack', '',
-          'Ce pack réunit **100 questions de motivation (FIT)**, **100 questions techniques**, **30 questions pièges**, **20 mises en situation**, **10 simulations complètes**, des **grilles d\'auto-évaluation** et **19 fiches sectorielles**. Les pistes de réponse ne sont pas des textes à réciter : elles indiquent ce que le recruteur attend. Construis tes réponses avec tes propres exemples (méthode STAR, chapitre 17).', '',
+          'Ce pack réunit **100 questions de motivation (FIT)**, **100 questions techniques**, **30 questions pièges**, **20 mises en situation**, **10 simulations complètes**, des **grilles d\'auto-évaluation** et **19 fiches sectorielles**. Les pistes de réponse ne sont pas des textes à réciter : elles indiquent ce que le recruteur attend. Construis tes réponses avec tes propres exemples (méthode STAR, chapitre 13 du tome 1).', '',
           '| Étape | Méthode |', '|---|---|',
           '| 1. Lire | Lis la question et cache la piste de réponse. |', '| 2. Répondre | Réponds à voix haute, en t\'enregistrant si possible. |',
           '| 3. Comparer | Compare ta réponse avec la piste. |', '| 4. Noter | Évalue-toi avec la grille de la dernière partie. |', '| 5. Recommencer | Reprends les questions notées 1 ou 2 la semaine suivante. |', '',
@@ -102,7 +102,7 @@ def b4():
             n += 1; md.append(f'| {n} | {esc(q)} | {esc(r)} |')
         md.append('')
     n = 0
-    md += ['# Partie B. 100 questions techniques', '', '::: {.conseil}', 'Les réponses techniques renvoient aux chapitres 5 à 10 et 19 du livre. Vérifie toujours les références réglementaires dans le texte officiel en vigueur.', ':::', '']
+    md += ['# Partie B. 100 questions techniques', '', '::: {.conseil}', 'Les réponses techniques renvoient aux chapitres 5 à 10 et 15 du tome 1, et aux chapitres 1 à 9 du tome 2. Vérifie toujours les références réglementaires dans le texte officiel en vigueur.', ':::', '']
     for cat, qs in E.TECH.items():
         md += [f'## {cat}', '', '| N° | Question | Éléments de réponse |', '|---|---|---|']
         for q, r in qs:
@@ -159,25 +159,25 @@ def b6():
 
 # ---------------------------------------------------------------- Bonus 7
 SEM = [
- (1, 'Projet et diagnostic', 'Introduction, chapitres 1, 3 et 4', ['Auto-diagnostic de l\'introduction et notes', 'Lister vingt métiers, en retenir deux', 'Lister dix employeurs cibles et leurs offres', 'Rédiger une page « mon projet »', 'Créer le classeur de suivi et bloquer les créneaux'], 'Une page « mon projet »'),
- (2, 'Comptabilité et analyse financière', 'Chapitre 5', ['Partie double et états financiers', 'FR, BFR, TN : refaire l\'exemple Kivu', 'Douze ratios avec le classeur Excel', 'Rapprochement bancaire et amortissements', 'Fiches 1 à 4 du Bonus 2'], 'Fiche de révision personnelle'),
- (3, 'Métier cible 1', 'Chapitre 6, 7 ou 8 selon la cible', ['Lecture du chapitre du métier', 'Exercices et corrigés', 'Questions techniques du métier (Bonus 4)', 'Préparer cinq questions pour un professionnel', 'Échange de 15 minutes avec un professionnel'], 'Compte rendu d\'échange'),
- (4, 'Métier cible 2 et CV', 'Chapitres 9, 10 et 24', ['Lecture du deuxième métier', 'Exercices du chapitre', 'Choisir un modèle de CV (Bonus 1)', 'Rédiger le CV avec réalisations chiffrées', 'Mettre à jour le profil LinkedIn (Bonus 5)'], 'CV version 1 et profil à jour'),
- (5, 'Logique des tests', 'Chapitres 11 et 12', ['Lecture : types de tests et méthode', 'Suites logiques : 20 items', 'Série psychotechnique chronométrée n° 1', 'Analyse des erreurs par type', 'Série chronométrée n° 2'], 'Score et types d\'erreurs'),
- (6, 'Tests numériques', 'Chapitre 13', ['Pourcentages et variations', 'Lecture de tableaux et graphiques', 'Série chronométrée n° 1', 'Fiche de formules personnelle', 'Séries chronométrées n° 2 et 3'], 'Progression du score'),
- (7, 'Tests verbaux et études de cas', 'Chapitres 14 et 15', ['Méthode Vrai, Faux, On ne peut pas savoir', 'Série verbale chronométrée', 'Méthode de l\'étude de cas', 'Étude de cas n° 1 en 90 minutes', 'Étude de cas n° 2 et note de synthèse'], 'Notes de synthèse rédigées'),
- (8, 'Entretien FIT', 'Chapitres 16, 17 et 18', ['Lecture : attentes du recruteur', 'Rédiger cinq histoires STAR', 'Pitch de 60 secondes', 'Réponses à 20 questions FIT à voix haute', 'Version de 3 minutes de « Parlez-moi de vous »'], 'Pitch enregistré'),
- (9, 'Entretien technique', 'Chapitres 19 et 23', ['30 questions techniques à voix haute', 'Exercices Excel du chapitre 23', 'Reconstruire deux classeurs du Bonus 3', 'Mini-cas chiffré avec un partenaire', 'Liste des points faibles et révision'], 'Liste des points faibles'),
- (10, 'Anglais et glossaire', 'Chapitres 21 et 22', ['30 termes du lexique (Bonus 8)', 'Se présenter en anglais en 2 minutes', '30 termes et phrases d\'usage', 'Questions d\'entretien en anglais', 'Simulation en anglais enregistrée'], 'Entretien en anglais enregistré'),
- (11, 'Simulations complètes', 'Chapitre 20 et Bonus 4', ['Simulation complète n° 1', 'Analyse avec la grille', 'Simulation complète n° 2', 'Travail des points faibles', 'Simulation complète n° 3'], 'Grilles d\'auto-évaluation remplies'),
- (12, 'Candidatures', 'Chapitre 24, Bonus 1 et 5', ['Analyser cinq offres', 'Adapter CV et lettre à chaque offre', 'Envoyer les candidatures', 'Messages LinkedIn et relances', 'Mettre à jour le suivi des candidatures'], 'Tableau de suivi à jour'),
- (13, 'Consolidation', 'Fiches du Bonus 2, chapitre 27', ['Révision des points faibles techniques', 'Série de tests de contrôle', 'Simulation finale', 'Préparation du jour J (liste du Bonus 4)', 'Auto-diagnostic de fin de programme'], 'Liste du jour J prête'),
+ (1, 'Projet et diagnostic', 'Tome 1 : introduction, chapitres 1, 3 et 4', ['Auto-diagnostic de l\'introduction et notes', 'Lister vingt métiers, en retenir deux', 'Lister dix employeurs cibles et leurs offres', 'Rédiger une page « mon projet »', 'Créer le classeur de suivi et bloquer les créneaux'], 'Une page « mon projet »'),
+ (2, 'Comptabilité et analyse financière', 'Tome 1 : chapitre 5 ; tome 2 : chapitres 3 et 4', ['Partie double et états financiers', 'FR, BFR, TN : refaire l\'exemple Kivu', 'Douze ratios avec le classeur Excel', 'Rapprochement bancaire et amortissements', 'Fiches 1 à 4 du Bonus 2'], 'Fiche de révision personnelle'),
+ (3, 'Métier cible 1', 'Tome 1 : chapitre 6, 7 ou 8 ; tome 2 : chapitre 5, 6 ou 7 selon la cible', ['Lecture du chapitre du métier', 'Exercices et corrigés', 'Questions techniques du métier (Bonus 4)', 'Préparer cinq questions pour un professionnel', 'Échange de 15 minutes avec un professionnel'], 'Compte rendu d\'échange'),
+ (4, 'Métier cible 2 et CV', 'Tome 1 : chapitres 9, 10 et 19 ; tome 2 : chapitres 8 et 9', ['Lecture du deuxième métier', 'Exercices du chapitre', 'Choisir un modèle de CV (Bonus 1)', 'Rédiger le CV avec réalisations chiffrées', 'Mettre à jour le profil LinkedIn (Bonus 5)'], 'CV version 1 et profil à jour'),
+ (5, 'Logique des tests', 'Tome 1 : chapitre 11 ; tome 2 : chapitre 10', ['Lecture : types de tests et méthode', 'Suites logiques : 20 items', 'Série psychotechnique chronométrée n° 1', 'Analyse des erreurs par type', 'Série chronométrée n° 2'], 'Score et types d\'erreurs'),
+ (6, 'Tests numériques', 'Tome 2 : chapitres 1, 2 et 11', ['Pourcentages et variations', 'Lecture de tableaux et graphiques', 'Série chronométrée n° 1', 'Fiche de formules personnelle', 'Séries chronométrées n° 2 et 3'], 'Progression du score'),
+ (7, 'Tests techniques et études de cas', 'Tome 2 : chapitres 12 et 13', ['Série technique chronométrée n° 1', 'Série technique chronométrée n° 2', 'Méthode de l\'étude de cas', 'Étude de cas n° 1 en 90 minutes', 'Étude de cas n° 2 et note de synthèse'], 'Notes de synthèse rédigées'),
+ (8, 'Entretien FIT', 'Tome 1 : chapitres 12, 13 et 14', ['Lecture : attentes du recruteur', 'Rédiger cinq histoires STAR', 'Pitch de 60 secondes', 'Réponses à 20 questions FIT à voix haute', 'Version de 3 minutes de « Parlez-moi de vous »'], 'Pitch enregistré'),
+ (9, 'Entretien technique', 'Tome 1 : chapitre 15 ; tome 2 : chapitre 14', ['30 questions techniques à voix haute', 'Exercices Excel (tome 2, chapitre 14)', 'Reconstruire deux classeurs du Bonus 3', 'Mini-cas chiffré avec un partenaire', 'Liste des points faibles et révision'], 'Liste des points faibles'),
+ (10, 'Anglais et glossaire', 'Tome 1 : chapitres 17 et 18', ['30 termes du lexique (Bonus 8)', 'Se présenter en anglais en 2 minutes', '30 termes et phrases d\'usage', 'Questions d\'entretien en anglais', 'Simulation en anglais enregistrée'], 'Entretien en anglais enregistré'),
+ (11, 'Simulations complètes', 'Tome 1 : chapitre 16 ; tome 2 : chapitre 15 ; Bonus 4', ['Simulation complète n° 1', 'Analyse avec la grille', 'Simulation complète n° 2 et examen blanc n° 1 (tome 2)', 'Travail des points faibles', 'Simulation complète n° 3'], 'Grilles d\'auto-évaluation remplies'),
+ (12, 'Candidatures', 'Tome 1 : chapitre 19 ; Bonus 1 et 5', ['Analyser cinq offres', 'Adapter CV et lettre à chaque offre', 'Envoyer les candidatures', 'Messages LinkedIn et relances', 'Mettre à jour le suivi des candidatures'], 'Tableau de suivi à jour'),
+ (13, 'Consolidation', 'Fiches du Bonus 2 ; tome 1 : chapitre 22', ['Révision des points faibles techniques', 'Série de tests de contrôle', 'Simulation finale', 'Préparation du jour J (liste du Bonus 4)', 'Auto-diagnostic de fin de programme'], 'Liste du jour J prête'),
 ]
 
 
 def b7():
     md = ['# Le principe du programme', '',
-          'Le programme dure treize semaines, à raison de 60 à 90 minutes par jour en semaine et de 2 à 3 heures le samedi. Il suit l\'ordre du livre : les bases techniques, puis les tests, puis l\'entretien, puis la candidature. Si ton concours a lieu plus tôt, garde l\'ordre et réduis la durée de chaque bloc (prompt n° 29 du Bonus 6).', '',
+          'Le programme dure treize semaines, à raison de 60 à 90 minutes par jour en semaine et de 2 à 3 heures le samedi. Il suit l\'ordre des deux tomes : les bases techniques, puis les tests, puis l\'entretien, puis la candidature. Si ton concours a lieu plus tôt, garde l\'ordre et réduis la durée de chaque bloc (prompt n° 29 du Bonus 6).', '',
           '| Jour | Type d\'activité |', '|---|---|', '| Lundi | Lecture et prise de notes |', '| Mardi | Exercices et corrigés |', '| Mercredi | Tests chronométrés ou travail pratique |',
           '| Jeudi | Préparation orale |', '| Vendredi | Anglais ou consolidation |', '| Samedi | Séance longue : étude de cas, simulation ou candidature |', '| Dimanche | Repos et bilan de 20 minutes dans le classeur |', '',
           '::: {.conseil}', '**Le conseil du professionnel.** Note chaque dimanche tes heures, ton score et le livrable dans **Suivi_Preparation.xlsx**. Une semaine est validée si tu as réalisé au moins 80 % des heures prévues et terminé le livrable.', ':::', '']
@@ -188,7 +188,7 @@ def b7():
         md += ['| Samedi | Séance longue : ' + ('étude de cas ou simulation' if n >= 7 else 'exercices de synthèse et rattrapage') + ' | ☐ |',
                '| Dimanche | Bilan : heures, score, livrable, priorité de la semaine suivante | ☐ |', '',
                '**Mon bilan.** Heures réalisées : ........     Score aux tests : ........     Point fort : ....................     Priorité : ....................', '']
-    md += ['# Après les 90 jours', '', 'Refais l\'auto-diagnostic de l\'introduction et compare-le avec ton premier résultat. Si tu n\'as pas encore obtenu le poste visé, reprends les semaines correspondant à tes points faibles et continue d\'envoyer des candidatures ciblées. Le chapitre 26 du livre explique comment analyser un échec et rebondir.']
+    md += ['# Après les 90 jours', '', 'Refais l\'auto-diagnostic de l\'introduction et compare-le avec ton premier résultat. Si tu n\'as pas encore obtenu le poste visé, reprends les semaines correspondant à tes points faibles et continue d\'envoyer des candidatures ciblées. Le chapitre 21 du tome 1 explique comment analyser un échec et rebondir.']
     pages['Programme'] = md_to_pdf('\n'.join(md), out('08_PROGRAMME_90_JOURS', 'Programme_90_Jours.pdf'), 'BONUS 7',
                                    'Programme de préparation en 90 jours', 'Treize semaines, une tâche par jour, un livrable par semaine.', 'Programme de 90 jours')
     return SEM
@@ -198,7 +198,7 @@ def b7():
 def b8():
     md = ['# Comment utiliser ce lexique', '',
           f'Ce lexique réunit **{len(GL.G)} termes** anglais de la finance avec leur équivalent français, une définition simple, le domaine d\'usage et une phrase d\'exemple, ainsi que **{len(GL.ABBR)} abréviations**. Apprends dix termes par jour : lis le terme, cache la traduction, dis la définition, puis lis la phrase à voix haute.', '',
-          '::: {.vocabulaire}', 'Les cent vingt premiers termes figurent aussi au chapitre 22 du livre. Les traductions proposées sont les plus courantes en contexte professionnel ; certains termes ont d\'autres équivalents selon le domaine.', ':::', '']
+          '::: {.vocabulaire}', 'Les cent vingt premiers termes figurent aussi au chapitre 18 du tome 1. Les traductions proposées sont les plus courantes en contexte professionnel ; certains termes ont d\'autres équivalents selon le domaine.', ':::', '']
     terms = sorted(GL.G, key=lambda t: t[0].lower())
     letter = None
     for en, fr, d, ctx, ph in terms:
@@ -219,7 +219,7 @@ def b8():
 
 # ---------------------------------------------------------------- Bonus 9
 def b9():
-    src = open(os.path.join(ROOT, 'sources', '99_fin.md'), encoding='utf-8').read()
+    src = open(os.path.join(ROOT, 'sources', 'tome1', '99_fin.md'), encoding='utf-8').read()
     bib = src[src.index('# Bibliographie et webographie'):src.index('# Le Kit du candidat')]
     bib = bib.replace('# Bibliographie et webographie {.unnumbered .liminaire}', '# Bibliographie et webographie')
     bib += ('\n# Comment vérifier une information\n\n| Type d\'information | Où la vérifier |\n|---|---|\n'
@@ -362,7 +362,8 @@ def lettre():
 
 LISEZMOI = """LISEZ-MOI
 DUNAMIS · KIT DU CANDIDAT FINANCE
-Ressources du livre « NE SOIS PLUS JAMAIS LE CANDIDAT QUI ÉCHOUE »
+Ressources des deux tomes du livre « NE SOIS PLUS JAMAIS LE CANDIDAT QUI ÉCHOUE »
+Tome 1 : Comprendre et se préparer · Tome 2 : Calculs et applications pratiques
 Contact : dunamis578@gmail.com
 
 CONTENU DU KIT
@@ -396,7 +397,7 @@ CONTENU DU KIT
   Bibliographie.pdf et Sources_et_Licences.txt.
 
 PAR OÙ COMMENCER ?
-  1. Lis l'introduction du livre et fais l'auto-diagnostic.
+  1. Lis l'introduction du tome 1 et fais l'auto-diagnostic.
   2. Ouvre Programme_90_Jours.pdf et Suivi_Preparation.xlsx.
   3. Suis le programme semaine par semaine : chaque semaine indique les bonus à utiliser.
 
