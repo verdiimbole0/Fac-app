@@ -123,3 +123,19 @@ def pilote_cards():
 def section_title(doc, title, level=1, first=False, kicker=None):
     k = f'<div class="kicker" style="margin-bottom:3pt;">{esc(kicker)}</div>' if kicker else ""
     return f'{doc.mark(title, level)}{k}<h2 class="{"first" if first else ""}">{esc(title)}</h2>'
+
+
+def essentiel(ideas, n):
+    """Page de synthèse en fin de chapitre : 3 idées, une phrase chacune (signalisation + pause de consolidation)."""
+    rows = "".join(
+        f'<div style="display:flex;gap:16pt;align-items:flex-start;margin:0 0 20pt 0;">'
+        f'<div style="flex:none;width:30pt;height:30pt;border-radius:50%;background:#{ROSE};color:#{NAVY};font-family:Montserrat;font-weight:800;font-size:13pt;display:flex;align-items:center;justify-content:center;">{i+1}</div>'
+        f'<div style="color:#{NAVY};font-size:13pt;line-height:1.55;padding-top:3pt;">{t}</div></div>'
+        for i, t in enumerate(ideas))
+    return (f'<div style="break-before:page;break-inside:avoid;padding-top:28mm;">'
+            f'<div style="display:flex;align-items:center;gap:9pt;font-family:Montserrat;font-weight:800;font-size:9pt;letter-spacing:2pt;color:#{ROSE};">'
+            f'{icon("sparkles", ROSE, 18)} CHAPITRE {n} · L\'ESSENTIEL</div>'
+            f'<div style="font-family:Montserrat;font-weight:800;font-size:24pt;color:#{NAVY};margin:8pt 0 4pt 0;line-height:1.15;">Trois idées à garder en tête.</div>'
+            f'<div style="width:15mm;height:1.5mm;background:#{ROSE};margin:10pt 0 26pt 0;"></div>{rows}'
+            f'<div style="margin-top:22pt;border-top:1pt dotted #{ROSE};padding-top:12pt;font-size:10.5pt;color:#6B7280;font-style:italic;">'
+            f'Fermez le document un instant et redites ces trois idées avec vos propres mots : c\'est ainsi qu\'elles s\'ancrent.</div></div>')

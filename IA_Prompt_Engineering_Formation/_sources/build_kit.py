@@ -41,13 +41,13 @@ B.append("<h3>Quel outil pour quel besoin ?</h3>" + table(["Mon besoin", "Outils
 B.append(box("ex", P(esc(PRICING_NOTE)), f"Tarifs vérifiés en {VERIF_DATE}"))
 for i, t in enumerate(TOOLS):
     if i % 2 == 0: B.append(br)
-    B.append(f'''<div class="avoid" style="border:1pt solid #E6DBCF;border-radius:9pt;overflow:hidden;margin-bottom:12pt;">
+    B.append(f'''<div class="avoid" style="border:1pt solid #E6DBCF;border-radius:5pt;overflow:hidden;margin-bottom:14pt;">
   <div style="background:#{LIGHT};padding:10pt 13pt;display:flex;gap:11pt;align-items:center;border-bottom:1pt solid #E6DBCF;">
     {badge(t["icon"], TEAL if i % 2 == 0 else NAVY, "FFFFFF", 38)}
     <div style="flex:1"><div style="font-family:Montserrat;font-weight:800;font-size:14pt;color:#{NAVY};line-height:1.1;">{esc(t["name"])}</div>
       <div class="small">{esc(t["editor"])} · <span style="color:#{TEAL};font-weight:600;">{esc(t["cat"])}</span></div></div>
     <div style="text-align:right">{level(t["level"])}</div></div>
-  <div style="padding:9pt 13pt 10pt 13pt;font-size:8.8pt;">
+  <div style="padding:10pt 14pt 11pt 14pt;font-size:9.3pt;line-height:1.5;">
     <p style="margin:0 0 6pt 0;"><b>Fonction principale :</b> {esc(t["func"])}</p>
     <div class="grid g2" style="margin:0;gap:10pt;">
       <div><div class="kicker" style="color:#{TEAL}">Ce qu'il peut faire</div>{UL([esc(c) for c in t["can"]])}

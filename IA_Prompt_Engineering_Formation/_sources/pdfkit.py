@@ -4,20 +4,17 @@ import os, re, json, subprocess, html as H
 from pypdf import PdfReader, PdfWriter
 from content import NAVY, GOLD, TEAL, LIGHT, INK, MUTED, RED, ORANGE, NAVY2, ROSE, BEIGE, CREAM
 from deco import DECO
+import icons
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(HERE, "build"); os.makedirs(BUILD, exist_ok=True)
 FONTS = os.path.join(HERE, "assets", "fonts")
-ICONS = os.path.join(HERE, "assets", "icons")
+ICONS = os.path.join(HERE, "assets", "icons_ph")
 
 def esc(t): return H.escape(t, quote=False)
 
-def icon(name, color=TEAL, size=18, stroke=2):
-    svg = open(os.path.join(ICONS, name + ".svg"), encoding="utf-8").read()
-    svg = re.sub(r"<!--.*?-->", "", svg, flags=re.S)
-    svg = svg.replace('stroke="currentColor"', f'stroke="#{color}"').replace('stroke-width="2"', f'stroke-width="{stroke}"')
-    svg = re.sub(r'width="24"\s+height="24"', f'width="{size}" height="{size}"', svg)
-    return f'<span class="ic">{svg}</span>'
+def icon(name, color=TEAL, size=18, stroke=2, accent=None):
+    return f'<span class="ic">{icons.svg(name, color, size, accent)}</span>'
 
 def badge(name, bg=TEAL, color="FFFFFF", d=34, isz=None):
     isz = isz or int(d * 0.55)
@@ -36,7 +33,7 @@ CSS = "".join([ff("Montserrat", "Montserrat-Regular.ttf", 400), ff("Montserrat",
 @page full{{margin:0;}}
 *{{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
 html,body{{margin:0;padding:0;background:#fff;}}
-body{{font-family:Inter,sans-serif;font-size:9.6pt;line-height:1.55;color:var(--ink);}}
+body{{font-family:Inter,sans-serif;font-size:10.2pt;line-height:1.65;color:var(--ink);}}
 p{{margin:0 0 7pt 0;}}
 h1,h2,h3,h4{{font-family:Montserrat,sans-serif;color:var(--navy);margin:0;line-height:1.2;}}
 h2{{font-size:19pt;font-weight:800;letter-spacing:-.2pt;margin:18pt 0 12pt 0;break-after:avoid;}}
@@ -44,7 +41,7 @@ h2::after{{content:'';display:block;width:15mm;height:1.5mm;background:var(--ros
 h2.first{{margin-top:0;}}
 h3{{font-size:12pt;font-weight:700;margin:13pt 0 6pt 0;color:var(--navy);break-after:avoid;}}
 h3 .num{{color:var(--rose);margin-right:5pt;}}
-h3{{display:table;background:linear-gradient(transparent 55%,#F1E2D6 55%);padding:0 3pt 0 0;}}
+h3{{border-left:3pt solid var(--rose);padding:1pt 0 1pt 8pt;margin-left:-11pt;}}
 h4{{font-size:10pt;font-weight:700;margin:9pt 0 4pt 0;break-after:avoid;}}
 .kicker{{font-family:Montserrat;font-weight:700;font-size:8pt;letter-spacing:1.2pt;text-transform:uppercase;color:var(--gold);}}
 ul,ol{{margin:3pt 0 8pt 0;padding-left:15pt;}} li{{margin:2pt 0;}}
@@ -65,7 +62,7 @@ strong{{color:var(--navy);font-weight:600;}}
 .tip{{background:#FBF0EB;border-left:4pt solid var(--gold);}} .tip .bt{{color:#A35F52;}}
 .ex{{background:var(--light);border-left:4pt solid var(--navy);}} .ex .bt{{color:var(--navy);}}
 .ask{{background:#fff;border:1.2pt dashed var(--teal);}} .ask .bt{{color:var(--teal);}}
-.prompt{{background:#0A2C5C;color:#fff;border-radius:6pt;padding:9pt 12pt;margin:7pt 0 9pt 0;font-size:8.9pt;line-height:1.5;white-space:pre-wrap;break-inside:avoid;font-family:Inter;}}
+.prompt{{background:#0A2C5C;color:#fff;border-radius:6pt;padding:9pt 12pt;margin:7pt 0 9pt 0;font-size:9.3pt;line-height:1.55;white-space:pre-wrap;break-inside:avoid;font-family:Inter;}}
 .prompt .pl{{display:block;font-family:Montserrat;font-weight:700;font-size:7.5pt;letter-spacing:1pt;color:var(--gold);margin-bottom:4pt;text-transform:uppercase;}}
 .answer{{background:var(--light);border-radius:6pt;padding:9pt 12pt;margin:6pt 0 9pt 0;font-size:8.9pt;white-space:pre-wrap;break-inside:avoid;border:1pt solid #E6DBCF;}}
 .answer .pl{{display:block;font-family:Montserrat;font-weight:700;font-size:7.5pt;letter-spacing:1pt;color:var(--teal);margin-bottom:4pt;text-transform:uppercase;}}
@@ -80,7 +77,7 @@ table.tbl tr{{break-inside:avoid;}}
 .grid{{display:grid;gap:8pt;margin:8pt 0 10pt 0;}} .g2{{grid-template-columns:1fr 1fr;}} .g3{{grid-template-columns:1fr 1fr 1fr;}} .g4{{grid-template-columns:repeat(4,1fr);}}
 .card{{background:var(--light);border-radius:4pt;padding:10pt 11pt;break-inside:avoid;}}
 .card h4{{margin-top:5pt;}}
-.card p{{font-size:8.8pt;margin:0;}}
+.card p{{font-size:9.4pt;line-height:1.55;margin:0;}}
 .chip{{display:inline-block;font-family:Montserrat;font-weight:700;font-size:7pt;letter-spacing:.6pt;padding:2.5pt 7pt;border-radius:10pt;text-transform:uppercase;}}
 /* quiz */
 .quiz-q{{background:#fff;border:1pt solid #E6DBCF;border-radius:7pt;padding:10pt 12pt;margin:8pt 0;break-inside:avoid;}}

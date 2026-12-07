@@ -10,24 +10,45 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.oxml.ns import qn
 from content import *
 from deco import DECO
+import icons
 from lxml import etree
 from pptx.enum.dml import MSO_LINE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ICON_DIR = os.path.join(HERE, "assets", "icons")
+ICON_DIR = os.path.join(HERE, "assets", "icons_ph")
 CACHE = os.path.join(HERE, "build", "icons_png"); os.makedirs(CACHE, exist_ok=True)
 TITLE_FONT = "Montserrat"; BODY_FONT = "Inter"
 
 def rgb(h): return RGBColor.from_string(h)
 
-def icon_png(name, color=NAVY, px=256, stroke=2):
-    out = os.path.join(CACHE, f"{name}_{color}_{px}_{stroke}.png")
+def icon_png(name, color=NAVY, px=384, stroke=2, accent=None):
+    out = os.path.join(CACHE, f"{name}_{color}_{accent}_{px}.png")
     if not os.path.exists(out):
-        svg = open(os.path.join(ICON_DIR, name + ".svg"), encoding="utf-8").read()
-        svg = re.sub(r"<!--.*?-->", "", svg, flags=re.S)
-        svg = svg.replace('stroke="currentColor"', f'stroke="#{color}"').replace('stroke-width="2"', f'stroke-width="{stroke}"')
-        cairosvg.svg2png(bytestring=svg.encode(), write_to=out, output_width=px, output_height=px)
+        cairosvg.svg2png(bytestring=icons.svg(name, color, accent=accent).encode(), write_to=out, output_width=px, output_height=px)
     return out
+
+SVG_URI = "{96DAC541-7B7A-43D3-8B79-37D633B846F1}"
+ASVG = "http://schemas.microsoft.com/office/drawing/2016/SVG/main"
+_SVG_PARTS = {}
+
+def attach_svg(pic, slide, name, color, accent=None):
+    """Ajoute la version vectorielle (SVG) de l'icône : PowerPoint 2016+ l'affiche en vectoriel,
+    la recolore et peut la convertir en formes ; l'image PNG reste en secours."""
+    from pptx.opc.package import Part
+    from pptx.opc.packuri import PackURI
+    from pptx.opc.constants import RELATIONSHIP_TYPE as RT
+    key = (name, color, accent)
+    if key not in _SVG_PARTS:
+        data = icons.svg(name, color, accent=accent).encode()
+        _SVG_PARTS[key] = Part(PackURI(f"/ppt/media/icon{len(_SVG_PARTS) + 1:03d}.svg"), "image/svg+xml", slide.part.package, data)
+    rid = slide.part.relate_to(_SVG_PARTS[key], RT.IMAGE)
+    blip = pic._element.find(".//" + qn("a:blip"))
+    ext_lst = blip.makeelement(qn("a:extLst"), {})
+    ext = ext_lst.makeelement(qn("a:ext"), {"uri": SVG_URI})
+    sb = etree.SubElement(ext, f"{{{ASVG}}}svgBlip", nsmap={"asvg": ASVG})
+    sb.set(qn("r:embed"), rid)
+    ext_lst.append(ext); blip.append(ext_lst)
+    return pic
 
 class Deck:
     def __init__(self):
@@ -63,9 +84,11 @@ class Deck:
         else: sh.line.fill.background()
         if radius is not None and shape == MSO_SHAPE.ROUNDED_RECTANGLE:
             sh.adjustments[0] = radius
-        if not shadow:
+        if not shadow:   # aplat net, sans ombre portée (style « flat » du modèle)
             sp = sh._element.spPr
             ef = sp.makeelement(qn("a:effectLst"), {}); sp.append(ef)
+            st = sh._element.find(qn("p:style"))
+            if st is not None: sh._element.remove(st)
         sh.text_frame.text = ""
         return sh
 
@@ -82,6 +105,8 @@ class Deck:
         return sh
 
     def _fmt(self, r, size, bold, color, font, italic=False):
+        # échelle typographique minimale pour la projection : aucun texte sous 11 pt
+        size = size + 1.5 if size <= 10 else (size + 1 if size < 13 else size)
         f = r.font; f.size = Pt(size); f.bold = bold; f.italic = italic; f.color.rgb = rgb(color); f.name = font
         rPr = r._r.get_or_add_rPr()
         for tag in ("a:latin", "a:ea", "a:cs"):
@@ -113,8 +138,9 @@ class Deck:
                 self._fmt(r, o.get("size", size), o.get("bold", bold), o.get("color", color), o.get("font", font), o.get("italic", italic))
         return tb
 
-    def icon(self, s, name, x, y, size, color=NAVY, stroke=2):
-        return s.shapes.add_picture(icon_png(name, color, stroke=stroke), Inches(x), Inches(y), Inches(size), Inches(size))
+    def icon(self, s, name, x, y, size, color=NAVY, stroke=2, accent=None):
+        pic = s.shapes.add_picture(icon_png(name, color, accent=accent), Inches(x), Inches(y), Inches(size), Inches(size))
+        return attach_svg(pic, s, name, color, accent)
 
     def icon_badge(self, s, name, x, y, d, bg=TEAL, color=WHITE, ratio=0.55):
         self.circle(s, x, y, d, fill=bg)
@@ -146,7 +172,6 @@ class Deck:
 
     def footer(self, s, dark=False):
         col = "9C8F8C" if not dark else "B9AFAE"
-        self.fix(s, self.text(s, 0.6, 7.07, 8, 0.3, "IA & PROMPT ENGINEERING APPLIQUÉS AUX ENTREPRISES", size=8, color=col, bold=True, font=TITLE_FONT))
         self.fix(s, self.text(s, 11.2, 7.04, 1.53, 0.32, str(self.count), size=10.5, color=NAVY if not dark else CREAM, bold=True, font=TITLE_FONT, align="r"))
 
     def chat_window(self, s, x, y, w, h, title="Assistant IA"):

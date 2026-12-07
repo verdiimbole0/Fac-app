@@ -6,3 +6,4 @@ python3 build_pptx.py
 python3 build_syllabus.py
 python3 build_kit.py
 python3 build_guide.py
+python3 build_audit.py

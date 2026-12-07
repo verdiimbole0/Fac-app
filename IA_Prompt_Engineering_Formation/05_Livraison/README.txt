@@ -17,27 +17,32 @@ CONTENU DU DOSSIER
       points à ne pas oublier, transition.
 
 02_Syllabus/Syllabus_IA_Prompt_Engineering.pdf
-    Guide pédagogique complet du participant (57 pages) : présentation, public,
+    Guide pédagogique complet du participant (64 pages) : présentation, public,
     prérequis, objectifs et compétences, programme minuté, cours détaillé des
     5 chapitres, quiz et corrigés, bibliothèque de prompts, bonnes pratiques,
     erreurs à éviter, check-list confidentialité, glossaire, fiche de révision
-    express, plan d'action personnel, conclusion.
+    express, plan d'action personnel, conclusion. Chaque chapitre se termine par
+    une page « L'essentiel : trois idées à garder en tête ».
 
 03_Bonus/Kit_IA_Professionnel.pdf
-    « Le Kit IA du professionnel moderne » (33 pages) : 18 outils sélectionnés
+    « Le Kit IA du professionnel moderne » (36 pages) : 18 outils sélectionnés
     (fonction, usages, exemple, niveau, tarification vérifiée en novembre 2026,
     lien officiel, conseil de démarrage), 25 prompts prêts à l'emploi,
     le prompt universel PILOTE, les 10 réflexes, le défi IA de 7 jours,
     la fiche « Ma boîte à idées IA ».
 
 04_Formateur/Guide_Formateur.pdf
-    Guide d'animation (26 pages) : esprit de la formation, préparation (J-7 à H-5),
+    Guide d'animation (28 pages) : esprit de la formation, préparation (J-7 à H-5),
     conducteur minuté diapositive par diapositive, notes détaillées, kit de
     démonstration, plan B sans connexion, animation des quiz et grille des
     réponses, FAQ des questions difficiles, adaptations, suivi.
 
 04_Formateur/Prompts_Demonstration.txt
     Tous les prompts et les notes de l'atelier, prêts à copier-coller en direct.
+
+05_Livraison/Rapport_Audit_Design.pdf
+    Audit design et pédagogie (2 pages) : failles relevées, corrections apportées
+    et principes appliqués (cohérence, signalisation, segmentation, lisibilité).
 
 06_Polices/
     Polices Montserrat et Inter (licence SIL Open Font License).
@@ -76,3 +81,5 @@ AVANT LA SESSION
 - Les chiffres de gain de temps présentés sont illustratifs.
 - Nova Distribution et les personnes du scénario sont fictives. L'exemple
   d'hallucination du chapitre 5 (organisme et chiffres) est volontairement inventé.
+- Icônes : Phosphor Icons (phosphoricons.com), licence MIT, intégrées en vectoriel
+  (SVG) ; licence dans _sources/assets/icons_ph/LICENSE-Phosphor.txt.

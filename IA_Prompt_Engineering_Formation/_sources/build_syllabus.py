@@ -135,6 +135,7 @@ B.append(P("Aujourd'hui, la frontière s'estompe : de nombreux assistants peuven
            "Le bon réflexe reste le même : pour une information <strong>factuelle, récente ou chiffrée</strong>, on remonte à la source et on l'ouvre."))
 B.append(box("ask", P("Pour chacune de ces demandes, choisiriez-vous un moteur de recherche ou un assistant IA ? 1) Connaître le taux de TVA applicable à un service. 2) Rédiger un courrier de relance aimable. 3) Résumer un article de 10 pages. 4) Trouver l'adresse d'un fournisseur.",
     "<em>Réponses : 1) source officielle (moteur de recherche ou assistant qui cite des sources officielles, puis vérification) ; 2) assistant IA ; 3) assistant IA ; 4) moteur de recherche.</em>")))
+B.append(essentiel(['Une IA générative <strong>prédit</strong> la suite la plus probable : elle produit du plausible, pas du vérifié.', 'Traitez-la comme un <strong>stagiaire surdoué</strong> : rapide et cultivé, mais sans contexte ni responsabilité.', "Elle excelle à rédiger, résumer, structurer ; elle ne garantit ni l'exactitude, ni l'actualité."], 1))
 B.append(br + quiz_html(1, doc) + br + corr_html(1, doc))
 
 # ------------------------------------------------------------------ CHAPITRE 2
@@ -180,6 +181,7 @@ B.append(table(["Étape", "Qui ?", "Ce qui se passe"], [
     ["4. Décider", "Vous", "Vous ajustez, validez, assumez et diffusez."]], ["18%", "12%", "70%"]))
 B.append(box("key", P("Trois étapes sur quatre restent humaines. L'IA accélère la production ; votre valeur se déplace vers le <strong>cadrage</strong>, le <strong>contrôle</strong> et la <strong>décision</strong>. Les décisions qui concernent des personnes (recrutement, évaluation, sanction) ou qui engagent l'entreprise ne doivent jamais être déléguées à une IA.")))
 B.append(box("ask", P("Listez trois tâches que vous réalisez chaque semaine. Pour chacune, notez : le super-pouvoir concerné, le temps passé, et ce que vous pourriez fournir à l'IA comme contexte. Vous les reprendrez dans votre plan d'action personnel.")))
+B.append(essentiel(['Six super-pouvoirs au quotidien : rédiger, résumer, reformuler, structurer, analyser, imaginer.', "Chaque fonction de l'entreprise a au moins une tâche répétitive à confier à l'IA.", "<strong>L'IA prépare, l'humain décide</strong> : cadrer, vérifier et décider restent votre travail."], 2))
 B.append(br + quiz_html(2, doc) + br + corr_html(2, doc))
 
 # ------------------------------------------------------------------ CHAPITRE 3
@@ -249,6 +251,7 @@ B.append(table(["Relance", "Formulation type"], [[esc(t), f"<i>{esc(q)}</i>"] fo
 B.append(P("La méthode d'itération tient en trois verbes : <strong>Demander → Observer → Préciser</strong>. Observez ce qui ne va pas (trop long ? trop vague ? mauvais ton ? information inventée ?) et transformez chaque défaut en instruction."))
 B.append(box("ask", P("Améliorez ce prompt faible avec la méthode PILOTE : <em>« Fais une annonce pour la réunion. »</em>",
    "<em>Proposition de correction :</em> « [P] Agis comme assistant de direction. [I] Réunion d'équipe mensuelle du service commercial (12 personnes), jeudi 14 h, salle B, pour présenter les résultats du trimestre et les objectifs du prochain. [L] Rédige un message d'invitation de 80 mots avec un objet. [O] Objectif : que chacun vienne en ayant préparé ses 2 principaux résultats. [T] Ton dynamique et cordial. [E] Termine par une demande de confirmation de présence avant mardi. »")))
+B.append(essentiel(['La qualité de la réponse dépend directement de la qualité de la demande.', '<strong>PILOTE</strong> : Persona, Informations, Livrable, Objectif, Ton, Exigences. Minimum vital : I + L + O.', 'La 1re réponse est un brouillon : relancez dans la même conversation pour préciser.'], 3))
 B.append(br + quiz_html(3, doc) + br + corr_html(3, doc))
 
 # ------------------------------------------------------------------ CHAPITRE 4
@@ -288,6 +291,7 @@ B.append(box("key", P("L'IA a réalisé l'essentiel du travail de mise en forme 
 B.append('<h3><span class="num">4.7</span>Si la technologie fait défaut</h3>')
 B.append(P("Cet atelier fonctionne aussi sans connexion : les prompts et les résultats sont reproduits dans le diaporama et dans ce syllabus. Les réponses d'une IA varient d'un essai à l'autre : si vous reproduisez l'atelier, vous n'obtiendrez pas exactement le même texte, mais la démarche et les enseignements restent identiques."))
 B.append(box("ask", P("Reprenez les notes de votre dernière réunion (en retirant toute donnée sensible). Appliquez le prompt PILOTE de l'étape 5, puis la check-list de l'étape 8. Combien d'éléments avez-vous dû corriger ?")))
+B.append(essentiel(["Sans matière première (notes, chiffres, enjeux), l'IA ne peut qu'inventer.", 'On ne « tape pas une question » : on mène une conversation de travail en plusieurs tours.', "Toujours comparer le résultat aux sources d'origine <strong>avant</strong> de diffuser."], 4))
 B.append(br + quiz_html(4, doc) + br + corr_html(4, doc))
 
 # ------------------------------------------------------------------ CHAPITRE 5
@@ -335,6 +339,7 @@ B.append(UL(["Utiliser en priorité les outils <strong>validés</strong> par l'e
              "Partager les <strong>bons prompts</strong> en équipe et capitaliser les retours d'expérience.",
              "Être <strong>transparent</strong> sur l'usage de l'IA lorsque la politique interne ou le contexte l'exigent.",
              "Former régulièrement les équipes : les outils évoluent vite, les réflexes doivent suivre."]))
+B.append(essentiel(['Une IA peut inventer avec aplomb : toute référence citée doit être ouverte et vérifiée.', 'Feu tricolore : rien de <strong>rouge</strong> (données personnelles, secrets) dans un outil non validé.', "Avant d'utiliser une réponse : est-elle <strong>Vraie</strong> ? <strong>Juste</strong> pour mon contexte ? Suis-je prêt à la <strong>Signer</strong> ?"], 5))
 B.append(br + quiz_html(5, doc) + br + corr_html(5, doc))
 
 # ------------------------------------------------------------------ ANNEXES

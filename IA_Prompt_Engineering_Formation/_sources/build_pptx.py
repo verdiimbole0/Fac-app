@@ -157,11 +157,11 @@ def quiz_slide(n):
         x = 0.6 + i * 4.1
         D.rrect(s, x, 1.95, 3.88, 4.85, fill=WHITE, line="E6DBCF", radius=0.04)
         D.circle(s, x + 0.25, 2.15, 0.62, fill=NAVY, text=f"Q{i+1}", size=15)
-        D.text(s, x + 1.0, 2.1, 2.75, 1.25, item["q"], size=13, color=NAVY, bold=True, font=TITLE_FONT, anchor="m", spacing=1.0)
+        D.text(s, x + 1.0, 2.1, 2.75, 1.25, item["q"], size=13.5, color=NAVY, bold=True, font=TITLE_FONT, anchor="m", spacing=1.0)
         for j, opt in enumerate(item["options"]):
             y = 3.5 + j * 0.8
             D.circle(s, x + 0.25, y + 0.08, 0.42, fill=WHITE, line=NAVY, text="ABCD"[j], color=NAVY, size=12)
-            D.text(s, x + 0.82, y, 2.95, 0.72, opt, size=11.5, color=INK, anchor="m", spacing=1.0)
+            D.text(s, x + 0.82, y, 2.95, 0.72, opt, size=12, color=INK, anchor="m", spacing=1.0)
     D.footer(s)
     N(s, f"Quiz chapitre {n}", 1,
       "Laissez environ 45 secondes de réflexion silencieuse. Lisez les questions à voix haute si le public est nombreux ou si la salle est grande.",
@@ -181,7 +181,7 @@ def answer_slide(n, transition):
         D.rrect(s, x + 0.2, 2.45, 3.48, 1.25, fill=TEAL, radius=0.1)
         D.circle(s, x + 0.35, 2.78, 0.6, fill=WHITE, text=L, color=TEAL, size=20)
         D.text(s, x + 1.08, 2.5, 2.5, 1.15, item["options"][item["answer"]], size=11.5, color=WHITE, bold=True, anchor="m", spacing=1.0)
-        D.text(s, x + 0.25, 3.85, 3.4, 1.95, item["why"], size=11.5, color=INK, spacing=1.08)
+        D.text(s, x + 0.25, 3.85, 3.4, 1.95, item["why"], size=12.5, color=INK, spacing=1.1)
         D.rect(s, x + 0.25, 5.85, 3.4, 0.85, fill="FBF0EB")
         D.rect(s, x + 0.25, 5.85, 0.06, 0.85, fill=GOLD)
         D.icon(s, "lightbulb", x + 0.42, 6.05, 0.4, GOLD)
@@ -365,9 +365,9 @@ s = D.new(WHITE); D.header(s, "Chapitre 2 · Pour chaque métier", "Un exemple c
 for i, (f, ic, gen, ex) in enumerate(FUNCTIONS):
     x = 0.6 + (i % 5) * 2.45; y = 1.85 + (i // 5) * 2.5
     D.rrect(s, x, y, 2.3, 2.35, fill=LIGHT)
-    D.icon(s, ic, x + 0.2, y + 0.2, 0.45, TEAL)
-    D.text(s, x + 0.2, y + 0.72, 1.95, 0.55, f, size=12, color=NAVY, bold=True, font=TITLE_FONT, spacing=0.95)
-    D.text(s, x + 0.2, y + 1.3, 1.95, 1.0, ex, size=10.5, color=INK, spacing=1.0)
+    D.icon(s, ic, x + 0.15, y + 0.2, 0.5, NAVY)
+    D.text(s, x + 0.75, y + 0.15, 1.5, 0.62, f, size=11.5, color=NAVY, bold=True, font=TITLE_FONT, spacing=0.92, anchor="m")
+    D.text(s, x + 0.15, y + 0.92, 2.05, 1.38, ex, size=11.5, color=INK, spacing=1.02)
 D.footer(s)
 N(s, "Exemples par fonction", 1.5,
   "« Cherchez votre métier dans ces dix cartes. »",
@@ -532,15 +532,19 @@ for k, dm in enumerate(DEMO3):
     s = D.new(WHITE); D.header(s, f"Chapitre 3 · Démonstration {k+1}/3", f"{dm['level']}")
     D.chat_window(s, 0.6, 1.8, 8.0, 5.05)
     nlines = dm["prompt"].count("\n") + 1
-    ph = 0.65 if nlines == 1 else 1.95
-    D.bubble_user(s, 2.2 if nlines == 1 else 1.0, 2.4, 6.2 if nlines == 1 else 7.4, ph, dm["prompt"], size=11.5 if nlines == 1 else 9.5)
-    ay = 2.4 + ph + 0.18
-    D.bubble_ai(s, 0.8, ay, 7.6, 6.7 - ay, dm["answer"].replace("\n\n", "\n"), size=10.5 if k < 2 else 9.5)
+    ph = 0.65 if nlines == 1 else 2.4
+    py = 2.4 if nlines == 1 else 2.3
+    D.bubble_user(s, 2.2 if nlines == 1 else 1.0, py, 6.2 if nlines == 1 else 7.4, ph, dm["prompt"], size=12 if nlines == 1 else 9.5)
+    ay = py + ph + 0.15
+    ans = dm["answer"].replace("\n\n", "\n")
+    if k == 2:
+        ans = ans.rsplit("\n", 1)[0] + "\n[…]"
+    D.bubble_ai(s, 0.8, ay, 7.6, 6.72 - ay, ans, size=12 if k < 2 else 9.5)
     D.rrect(s, 8.85, 1.8, 3.88, 5.05, fill=LIGHT)
     D.rect(s, 8.85, 1.8, 3.88, 0.09, fill=dm["color"])
     D.text(s, 9.1, 2.05, 3.4, 0.4, "NIVEAU DE QUALITÉ", size=11, color=MUTED, bold=True, font=TITLE_FONT)
     for j in range(3):
-        D.icon(s, "star", 9.1 + j * 0.55, 2.5, 0.45, GOLD if j <= k else "D8C8B8")
+        D.icon(s, "star", 9.1 + j * 0.55, 2.5, 0.45, GOLD if j <= k else "E3D6C8", accent=(GOLD if j <= k else "F3EBE3"))
     D.text(s, 9.1, 3.2, 3.4, 0.4, "CE QUI SE PASSE", size=11, color=MUTED, bold=True, font=TITLE_FONT)
     D.text(s, 9.1, 3.6, 3.45, 2.2, dm["why"], size=13, color=INK, spacing=1.1)
     tag = ["Inutilisable", "À retravailler", "Prêt après relecture"][k]
