@@ -25,21 +25,22 @@ def fmt_min(m):
 # =====================================================================================
 # INTRODUCTION
 # =====================================================================================
-s = D.new(NAVY)
-D.rect(s, 0, 0, 0.25, 7.5, fill=GOLD)
-for i, (d, c) in enumerate([(7.6, NAVY2), (5.6, "17366A"), (3.6, "1D4278")]):
-    D.circle(s, 9.6 - d / 2 + 1.5, 3.75 - d / 2, d, fill=c)
-D.icon_badge(s, "sparkles", 10.35, 3.0, 1.5, bg=TEAL, ratio=0.5)
-D.text(s, 0.95, 0.9, 6, 0.4, "FORMATION PROFESSIONNELLE  ·  60 MINUTES", size=12, color=GOLD, bold=True, font=TITLE_FONT)
-D.text(s, 0.95, 1.6, 8.3, 2.6, [[("IA & Prompt Engineering", {})], [("appliqués aux entreprises", {"color": GOLD})]],
-       size=44, color=WHITE, bold=True, font=TITLE_FONT, spacing=1.0, para_space=2)
-D.rect(s, 0.95, 3.85, 1.4, 0.06, fill=GOLD)
-D.text(s, 0.95, 4.15, 7.6, 1.0, SUBTITLE, size=17, color="C9D3E6", spacing=1.15)
+s = D.new(NAVY, trans="fade")
+D.text(s, 0.95, 0.75, 7.5, 0.4, "FORMATION PROFESSIONNELLE  ·  60 MINUTES", size=12, color=ROSE, bold=True, font=TITLE_FONT)
+D.text(s, 0.95, 1.75, 7.3, 2.4, [[("IA & Prompt", {})], [("Engineering", {})], [("appliqués aux entreprises.", {"color": ROSE, "size": 30})]],
+       size=54, color=CREAM, bold=True, font=TITLE_FONT, spacing=0.95, para_space=4)
+D.rect(s, 0.98, 4.38, 1.2, 0.07, fill=ROSE)
+D.text(s, 0.95, 4.65, 7.0, 1.0, SUBTITLE, size=16, color="EADDD0", spacing=1.2)
+D.rect(s, 8.55, 2.0, 0.03, 3.1, fill=CREAM)
+D.icon(s, "sparkles", 10.25, 2.35, 1.1, CREAM, stroke=1.5)
+D.text(s, 8.9, 3.7, 4.0, 0.5, "IA & PROMPT", size=20, color=CREAM, font=TITLE_FONT, align="c")
+D.text(s, 8.9, 4.15, 4.0, 0.5, "ENGINEERING", size=20, color=CREAM, font=TITLE_FONT, align="c")
 for i, (ic, t) in enumerate([("brain", "Comprendre"), ("compass", "Formuler"), ("users", "Pratiquer"), ("shield-check", "Sécuriser")]):
     x = 0.95 + i * 1.9
-    D.icon(s, ic, x, 5.55, 0.38, GOLD)
-    D.text(s, x + 0.48, 5.58, 1.4, 0.35, t, size=12, color=WHITE, bold=True, font=TITLE_FONT)
-D.text(s, 0.95, 6.75, 8, 0.35, "Support du formateur  ·  Syllabus et Kit IA remis aux participants", size=10.5, color="8EA0C2")
+    D.icon(s, ic, x, 5.85, 0.38, ROSE)
+    D.text(s, x + 0.48, 5.88, 1.4, 0.35, t, size=12, color=CREAM, bold=True, font=TITLE_FONT)
+D.rect(s, 0, 6.93, 3.2, 0.025, fill=CREAM)
+D.text(s, 3.4, 6.78, 8, 0.35, "Support du formateur  ·  Syllabus et Kit IA remis aux participants", size=10.5, color="EADDD0")
 N(s, "Couverture", 0.5,
   "Accueillez les participants pendant que cette diapositive est projetée. Souriez, présentez-vous en une phrase (nom, rôle, pourquoi l'IA vous passionne).",
   "Annoncez la promesse : « En une heure, vous allez passer de la curiosité à une vraie capacité d'utilisation. Pas de jargon, pas de code : des méthodes et des exemples tirés de votre quotidien. »",
@@ -57,7 +58,7 @@ for i, (ic, t) in enumerate(items):
 D.rrect(s, 0.6, 5.0, 12.13, 1.55, fill=NAVY)
 D.icon(s, "hourglass", 1.0, 5.4, 0.75, GOLD)
 D.text(s, 2.05, 5.2, 10.4, 1.2, [[("Et si une partie de ce temps vous était rendue ?", {"bold": True, "size": 22, "font": TITLE_FONT, "color": WHITE})],
-                                  [("Pas en travaillant plus vite… mais en travaillant autrement, avec un assistant que vous savez piloter.", {"color": "C9D3E6", "size": 15})]], anchor="m")
+                                  [("Pas en travaillant plus vite… mais en travaillant autrement, avec un assistant que vous savez piloter.", {"color": "EADDD0", "size": 15})]], anchor="m")
 D.footer(s)
 N(s, "Accroche", 1.5,
   "Posez la question à voix haute et demandez à main levée : « Qui a passé plus d'une heure cette semaine à écrire des emails ? Plus de deux heures ? »",
@@ -94,53 +95,53 @@ N(s, "Objectifs", 1,
   transition="« Et voici comment nous allons organiser ces 60 minutes. »")
 
 # ---------- programme
-s = D.new(WHITE); D.header(s, "Programme", "60 minutes, 5 chapitres, 5 quiz")
-x0, wtot = 0.6, 12.13
-cols = [GOLD, NAVY, NAVY2, TEAL, NAVY, NAVY2, GOLD]
-labels = ["Accueil", "1. Comprendre l'IA", "2. L'IA en entreprise", "3. La méthode PILOTE", "4. Atelier pratique", "5. Risques & réflexes", "Plan d'action"]
-x = x0
+s = D.new(CREAM)
+D.fix(s, s.shapes.add_picture(DECO["orbits_light"], Inches(7.2), Inches(0), Inches(7.0), Inches(7.5)))
+D.fix(s, D.rect(s, 0, 0, 1.45, 7.5, fill=NAVY))
+tb = D.text(s, -2.85, 3.1, 7.2, 1.3, "SOMMAIRE", size=64, color=CREAM, bold=True, font=TITLE_FONT, align="c", anchor="m")
+tb.rotation = 270; D.fix(s, tb)
+labels = ["Accueil et accroche", "Comprendre l'IA sans être technicien", "L'IA dans l'entreprise", "La méthode PILOTE",
+          "Atelier : l'IA comme collègue", "Risques, réflexes et responsabilité", "Conclusion et plan d'action"]
 for i, (t, m, d) in enumerate(TIMING):
-    w = wtot * m / 60
-    D.rect(s, x + 0.03, 2.3, w - 0.06, 0.75, fill=cols[i])
-    D.text(s, x, 2.3, w, 0.75, f"{m} min", size=13 if w > 0.9 else 11, color=WHITE, bold=True, font=TITLE_FONT, align="c", anchor="m")
-    D.text(s, x + 0.04, 3.2, w - 0.08, 0.8, labels[i], size=11.5 if w > 1.2 else 10, color=NAVY, bold=True, font=TITLE_FONT, align="c")
-    x += w
-for i, (ic, t, d) in enumerate([("brain", "Comprendre", "Démystifier sans jargon"), ("compass", "Méthode", "Formuler avec PILOTE"),
-                                ("users", "Pratique", "Un cas réel, de A à Z"), ("circle-check", "Vérification", "Un quiz après chaque chapitre")]):
-    x = 0.6 + i * 3.1
-    D.rrect(s, x, 4.45, 2.85, 2.05, fill=LIGHT)
-    D.icon(s, ic, x + 0.25, 4.7, 0.5, TEAL)
-    D.text(s, x + 0.25, 5.3, 2.4, 1.1, [[(t, {"bold": True, "size": 15, "color": NAVY, "font": TITLE_FONT})], [(d, {"size": 12.5, "color": MUTED})]])
-D.footer(s)
+    y = 0.62 + i * 0.86
+    num = f"{i}." if 0 < i < 6 else "·"
+    D.text(s, 2.15, y, 0.6, 0.55, num, size=20, color=ROSE, bold=True, font=TITLE_FONT, anchor="m")
+    D.text(s, 2.75, y, 6.3, 0.55, [[(labels[i], {"size": 19, "color": NAVY, "font": TITLE_FONT})],
+                                    [("Quiz de 3 questions + corrigé" if 0 < i < 6 else d, {"size": 10.5, "color": MUTED})]], anchor="m", para_space=1)
+    D.text(s, 9.1, y, 1.6, 0.55, f"{m} min", size=19, color=NAVY, font=TITLE_FONT, align="r", anchor="m")
+    if i < 6: D.line(s, 2.15, y + 0.74, 10.7, y + 0.74, color="8C93A6", w=1, dotted=True)
+D.text(s, 2.15, 6.85, 8.6, 0.35, "60 minutes  ·  5 chapitres  ·  5 quiz", size=11, color=ROSE, bold=True, font=TITLE_FONT)
+D.fix(s, D.text(s, 11.2, 7.04, 1.53, 0.32, str(D.count), size=10.5, color=NAVY, bold=True, font=TITLE_FONT, align="r"))
 N(s, "Programme", 1,
   "« Le programme est rythmé : chaque chapitre se termine par un mini-quiz de trois questions. »",
-  "Montrez la frise : le chapitre 3 (méthode) et le chapitre 4 (atelier) occupent près de la moitié du temps, car c'est là que se construit la compétence. Précisez que les quiz sont anonymes et ludiques : chacun répond mentalement ou sur papier.",
+  "Parcourez le sommaire : le chapitre 3 (méthode) et le chapitre 4 (atelier) occupent près de la moitié du temps, car c'est là que se construit la compétence. Précisez que les quiz sont anonymes et ludiques : chacun répond mentalement ou sur papier.",
   points=["Annoncez que les questions de fond pourront être posées à la fin (ou notées sur un « parking » pour tenir le temps)"],
   transition="« Commençons par le commencement : qu'est-ce que l'IA, vraiment ? »")
 
 # =====================================================================================
 def chapter_cover(ch, minutes):
     CUR_CH[0] = f"Chapitre {ch['n']}"
-    s = D.new(NAVY)
-    D.rect(s, 0, 0, 13.333, 0.12, fill=GOLD)
-    D.circle(s, 8.9, 1.25, 5.0, fill=NAVY2)
-    D.icon_badge(s, ch["icon"], 10.15, 2.5, 2.5, bg=TEAL, ratio=0.5)
-    D.text(s, 0.9, 0.8, 4, 1.9, f"0{ch['n']}", size=110, color=GOLD, bold=True, font=TITLE_FONT, spacing=0.9)
-    D.text(s, 0.95, 2.75, 7, 0.4, f"CHAPITRE {ch['n']}", size=13, color=GOLD, bold=True, font=TITLE_FONT)
-    D.text(s, 0.95, 3.15, 7.6, 1.6, ch["title"], size=32, color=WHITE, bold=True, font=TITLE_FONT, spacing=1.0)
-    D.rect(s, 0.95, 4.85, 1.2, 0.05, fill=GOLD)
-    D.text(s, 0.95, 5.05, 7.3, 1.1, ch["objective"], size=15, color="C9D3E6", spacing=1.15)
-    D.icon(s, "clock", 0.95, 6.45, 0.32, GOLD)
-    D.text(s, 1.38, 6.43, 4, 0.4, f"{minutes} minutes, quiz inclus", size=12.5, color=GOLD, bold=True, font=TITLE_FONT)
+    s = D.new(NAVY, trans="split")
+    D.text(s, 0.9, 0.55, 4, 1.9, f"0{ch['n']}.", size=110, color=ROSE, bold=True, font=TITLE_FONT, spacing=0.9)
+    D.text(s, 0.95, 2.6, 7, 0.4, f"CHAPITRE {ch['n']}  ·  {minutes} MINUTES", size=13, color=ROSE, bold=True, font=TITLE_FONT)
+    D.text(s, 0.95, 3.0, 7.3, 1.7, ch["title"] + ".", size=34, color=CREAM, bold=True, font=TITLE_FONT, spacing=0.98)
+    D.rect(s, 0.98, 4.85, 1.2, 0.07, fill=ROSE)
+    D.text(s, 0.95, 5.1, 7.1, 1.1, ch["objective"], size=15, color="EADDD0", spacing=1.18)
+    D.icon(s, "clock", 0.95, 6.45, 0.32, ROSE)
+    D.text(s, 1.38, 6.43, 4, 0.4, f"{minutes} minutes, quiz inclus", size=12.5, color=ROSE, bold=True, font=TITLE_FONT)
+    D.rect(s, 8.55, 2.1, 0.03, 3.1, fill=CREAM)
+    D.icon(s, ch["icon"], 10.15, 2.45, 1.3, CREAM, stroke=1.5)
+    D.text(s, 8.9, 4.1, 4.0, 0.5, f"CHAPITRE 0{ch['n']}", size=20, color=CREAM, font=TITLE_FONT, align="c")
+    D.text(s, 8.9, 4.55, 4.0, 0.4, ch["short"].upper(), size=11, color=ROSE, bold=True, font=TITLE_FONT, align="c")
     return s
 
 def thanks_slide(n, title_next):
     q = QUIZZES[n]
-    s = D.new(NAVY)
-    D.rect(s, 0, 7.38, 13.333, 0.12, fill=GOLD)
+    s = D.new(NAVY, trans="fade")
+    D.fix(s, D.rect(s, 0, 7.38, 13.333, 0.12, fill=GOLD))
     D.icon_badge(s, "heart", 5.97, 1.1, 1.4, bg=GOLD, color=NAVY, ratio=0.5)
-    D.text(s, 1.0, 2.75, 11.33, 1.0, q["thanks_title"], size=32, color=WHITE, bold=True, font=TITLE_FONT, align="c")
-    D.text(s, 2.2, 4.0, 8.93, 1.4, q["thanks"], size=18, color="C9D3E6", align="c", spacing=1.2)
+    D.text(s, 1.0, 2.75, 11.33, 1.0, q["thanks_title"], size=32, color=CREAM, bold=True, font=TITLE_FONT, align="c")
+    D.text(s, 2.2, 4.0, 8.93, 1.4, q["thanks"], size=18, color="EADDD0", align="c", spacing=1.2)
     D.rrect(s, 4.67, 5.65, 4.0, 0.7, fill=TEAL, radius=0.5)
     D.text(s, 4.67, 5.65, 4.0, 0.7, f"Quiz du chapitre {n} : 3 questions", size=14, color=WHITE, bold=True, font=TITLE_FONT, align="c", anchor="m")
     N(s, f"Remerciement chapitre {n}", 0.25,
@@ -150,11 +151,11 @@ def thanks_slide(n, title_next):
 
 def quiz_slide(n):
     q = QUIZZES[n]
-    s = D.new(LIGHT)
+    s = D.new(LIGHT, trans="cover")
     D.header(s, f"Quiz · Chapitre {n}", "À vous de jouer : une seule bonne réponse par question")
     for i, item in enumerate(q["questions"]):
         x = 0.6 + i * 4.1
-        D.rrect(s, x, 1.95, 3.88, 4.85, fill=WHITE, line="DCE2EB", radius=0.04)
+        D.rrect(s, x, 1.95, 3.88, 4.85, fill=WHITE, line="E6DBCF", radius=0.04)
         D.circle(s, x + 0.25, 2.15, 0.62, fill=NAVY, text=f"Q{i+1}", size=15)
         D.text(s, x + 1.0, 2.1, 2.75, 1.25, item["q"], size=13, color=NAVY, bold=True, font=TITLE_FONT, anchor="m", spacing=1.0)
         for j, opt in enumerate(item["options"]):
@@ -170,11 +171,8 @@ def quiz_slide(n):
 
 def answer_slide(n, transition):
     q = QUIZZES[n]
-    s = D.new(WHITE)
-    D.rect(s, 0, 0, 13.333, 1.55, fill=TEAL)
-    D.icon(s, "circle-check", 0.6, 0.5, 0.6, WHITE)
-    D.text(s, 1.4, 0.35, 11, 0.4, f"CORRIGÉ · CHAPITRE {n}", size=12, color="D7F2EE", bold=True, font=TITLE_FONT)
-    D.text(s, 1.4, 0.68, 11.5, 0.6, "Les bonnes réponses, et pourquoi", size=26, color=WHITE, bold=True, font=TITLE_FONT)
+    s = D.new(WHITE, trans="cover")
+    D.header(s, f"Corrigé · Chapitre {n}", "Les bonnes réponses, et pourquoi.")
     for i, item in enumerate(q["questions"]):
         x = 0.6 + i * 4.1
         D.rrect(s, x, 1.9, 3.88, 4.95, fill=LIGHT, radius=0.04)
@@ -184,14 +182,14 @@ def answer_slide(n, transition):
         D.circle(s, x + 0.35, 2.78, 0.6, fill=WHITE, text=L, color=TEAL, size=20)
         D.text(s, x + 1.08, 2.5, 2.5, 1.15, item["options"][item["answer"]], size=11.5, color=WHITE, bold=True, anchor="m", spacing=1.0)
         D.text(s, x + 0.25, 3.85, 3.4, 1.95, item["why"], size=11.5, color=INK, spacing=1.08)
-        D.rect(s, x + 0.25, 5.85, 3.4, 0.85, fill="FBF5E6")
+        D.rect(s, x + 0.25, 5.85, 3.4, 0.85, fill="FBF0EB")
         D.rect(s, x + 0.25, 5.85, 0.06, 0.85, fill=GOLD)
         D.icon(s, "lightbulb", x + 0.42, 6.05, 0.4, GOLD)
         D.text(s, x + 0.92, 5.88, 2.68, 0.8, item["tip"], size=11, color=NAVY, bold=True, anchor="m", spacing=1.0)
     D.footer(s)
     N(s, f"Corrigé chapitre {n}", 1,
       "Révélez les réponses une par une en commentant l'explication, pas seulement la lettre.",
-      "Pour chaque question : donnez la bonne réponse, expliquez en une phrase pourquoi, puis lisez l'astuce mémo en jaune. Si beaucoup se sont trompés sur une question, reprenez l'idée clé en 20 secondes.",
+      "Pour chaque question : donnez la bonne réponse, expliquez en une phrase pourquoi, puis lisez l'astuce mémo en bas de colonne. Si beaucoup se sont trompés sur une question, reprenez l'idée clé en 20 secondes.",
       points=["Valorisez les bonnes réponses et dédramatisez les erreurs : « c'est précisément pour cela que l'on fait le quiz »"],
       transition=transition)
 
@@ -207,7 +205,7 @@ N(s, "Chapitre 1 — couverture", 0.25, "« Premier chapitre : comprendre l'IA s
 s = D.new(WHITE); D.header(s, "Chapitre 1 · Les mots justes", "IA, IA générative, modèle de langage : de quoi parle-t-on ?")
 # cercles imbriqués
 cx, base = 3.55, 6.75
-for d, c, lab, tc in [(5.0, LIGHT, "Intelligence artificielle", NAVY), (3.85, "DCE4F0", "Apprentissage automatique", NAVY),
+for d, c, lab, tc in [(5.0, LIGHT, "Intelligence artificielle", NAVY), (3.85, "EAD7C4", "Apprentissage automatique", NAVY),
                       (2.7, NAVY, "IA générative", WHITE), (1.55, TEAL, "Modèles de\nlangage", WHITE)]:
     D.circle(s, cx - d / 2, base - d, d, fill=c)
     D.text(s, cx - d / 2 + 0.1, base - d + (0.32 if d > 2 else 0.33), d - 0.2, 0.75, lab, size=12 if d > 2 else 11, color=tc, bold=True, font=TITLE_FONT, align="c", spacing=0.95)
@@ -232,12 +230,12 @@ N(s, "Les mots justes", 1.25,
 s = D.new(WHITE); D.header(s, "Chapitre 1 · Comment ça marche ?", "Une autocomplétion… géante")
 D.rrect(s, 0.6, 1.9, 6.1, 4.85, fill=LIGHT)
 D.text(s, 0.9, 2.05, 5.6, 0.35, "LE MODÈLE CHOISIT LE MOT SUIVANT LE PLUS PROBABLE", size=11, color=GOLD, bold=True, font=TITLE_FONT)
-D.rrect(s, 0.9, 2.5, 5.5, 0.8, fill=WHITE, line="D5DBE5")
+D.rrect(s, 0.9, 2.5, 5.5, 0.8, fill=WHITE, line="E3D6C8")
 D.text(s, 1.1, 2.5, 5.2, 0.8, [[("« Je vous remercie pour votre … »", {"size": 17, "bold": True, "color": NAVY})]], anchor="m")
 for i, (w, p) in enumerate([("confiance", 42), ("message", 31), ("patience", 18), ("commande", 9)]):
     y = 3.6 + i * 0.62
     D.text(s, 0.95, y, 1.55, 0.45, w, size=14, color=INK, bold=(i == 0), anchor="m")
-    D.rect(s, 2.55, y + 0.08, 3.6 * p / 42, 0.32, fill=TEAL if i == 0 else "AFC2DD")
+    D.rect(s, 2.55, y + 0.08, 3.6 * p / 42, 0.32, fill=TEAL if i == 0 else "D9C2B5")
     D.text(s, 2.6 + 3.6 * p / 42, y, 0.8, 0.45, f"{p} %", size=12, color=MUTED, bold=True, anchor="m")
 D.text(s, 0.95, 6.15, 5.6, 0.5, "Probabilités illustratives. Le modèle répète l'opération mot après mot.", size=10.5, color=MUTED, italic=True)
 steps = [("library", "1. Il a été entraîné", "sur d'immenses volumes de textes, pour apprendre comment les mots s'enchaînent."),
@@ -262,7 +260,7 @@ s = D.new(WHITE); D.header(s, "Chapitre 1 · L'analogie à retenir", "L'IA, c'es
 D.rrect(s, 0.6, 1.9, 4.0, 4.85, fill=NAVY)
 D.icon_badge(s, "graduation-cap", 1.85, 2.3, 1.5, bg=TEAL, ratio=0.5)
 D.text(s, 0.85, 4.0, 3.5, 2.5, [[("Brillant, rapide, infatigable…", {"bold": True, "size": 17, "color": WHITE, "font": TITLE_FONT})],
-                                [("… mais il est arrivé ce matin et ne connaît rien de votre entreprise.", {"size": 14, "color": "C9D3E6"})]], align="c")
+                                [("… mais il est arrivé ce matin et ne connaît rien de votre entreprise.", {"size": 14, "color": "EADDD0"})]], align="c")
 traits = [("book-open", "Il a « tout lu »", "Une bibliothèque immense : il rédige, résume et explique sur presque tous les sujets.", TEAL),
           ("languages", "Il écrit vite, dans toutes les langues", "Un brouillon en quelques secondes, dans le ton demandé.", TEAL),
           ("building-2", "Il ne connaît pas votre contexte", "Vos clients, vos règles, vos chiffres : il faut les lui donner.", GOLD),
@@ -272,7 +270,7 @@ for i, (ic, t, d, c) in enumerate(traits):
     D.rrect(s, x, y, 3.8, 1.8, fill=LIGHT)
     D.icon(s, ic, x + 0.25, y + 0.25, 0.5, c)
     D.text(s, x + 0.25, y + 0.8, 3.4, 1.0, [[(t, {"bold": True, "size": 13.5, "color": NAVY, "font": TITLE_FONT})], [(d, {"size": 11.5, "color": INK})]], spacing=1.02)
-D.rrect(s, 4.9, 5.9, 7.83, 0.85, fill="FBF5E6")
+D.rrect(s, 4.9, 5.9, 7.83, 0.85, fill="FBF0EB")
 D.text(s, 5.15, 5.9, 7.4, 0.85, [[("Conséquence : ", {"bold": True, "color": GOLD}), ("briefez-le comme un nouveau collaborateur… et relisez toujours son travail.", {"bold": True, "color": NAVY})]], size=15, anchor="m")
 D.footer(s)
 N(s, "L'analogie du stagiaire", 1.25,
@@ -298,7 +296,7 @@ for i, (a, b, c) in enumerate(rows):
     D.text(s, 0.8, y, 2.4, 0.66, a, size=13, color=NAVY, bold=True, font=TITLE_FONT, anchor="m")
     D.text(s, 3.5, y, 4.3, 0.66, b, size=12.5, color=INK, anchor="m")
     D.text(s, 8.28, y, 4.35, 0.66, c, size=12.5, color=INK, anchor="m")
-D.rrect(s, 0.6, 6.35, 12.13, 0.5, fill="E6F4F2")
+D.rrect(s, 0.6, 6.35, 12.13, 0.5, fill="E9EFF8")
 D.text(s, 0.85, 6.35, 11.7, 0.5, [[("Bon à savoir : ", {"bold": True, "color": TEAL}), ("de nombreux assistants combinent désormais les deux (recherche web + sources citées). Ouvrez toujours les sources.", {"color": NAVY})]], size=12.5, anchor="m")
 D.footer(s)
 N(s, "Moteur de recherche vs assistant", 1,
@@ -353,7 +351,7 @@ for i, (ic, t, d) in enumerate(powers):
     D.rrect(s, x, y, 3.88, 1.85, fill=LIGHT)
     D.icon_badge(s, ic, x + 0.3, y + 0.42, 1.0, bg=TEAL if i % 2 == 0 else NAVY)
     D.text(s, x + 1.5, y + 0.25, 2.3, 1.4, [[(t, {"bold": True, "size": 16, "font": TITLE_FONT, "color": NAVY})], [(d, {"size": 12.5, "color": MUTED})]], anchor="m")
-D.rrect(s, 0.6, 6.0, 12.13, 0.85, fill="FBF5E6")
+D.rrect(s, 0.6, 6.0, 12.13, 0.85, fill="FBF0EB")
 D.icon(s, "hand", 0.9, 6.15, 0.5, GOLD) if os.path.exists(os.path.join(ICON_DIR, "hand.svg")) else None
 D.text(s, 1.6, 6.0, 11, 0.85, [[("Question : ", {"bold": True, "color": GOLD}), ("si vous pouviez déléguer UNE tâche répétitive dès demain, laquelle choisiriez-vous ?", {"bold": True, "color": NAVY})]], size=15, anchor="m")
 D.footer(s)
@@ -386,7 +384,7 @@ for k, ba in enumerate(BEFORE_AFTER):
         D.icon(s, "circle-x", 0.9, 2.55 + i * 0.78 + 0.05, 0.32, RED)
         D.text(s, 1.35, 2.55 + i * 0.78, 4.7, 0.7, b, size=14, color=INK, anchor="m")
     D.arrow(s, 6.35, 3.15, 0.6, 0.6, fill=GOLD)
-    D.rrect(s, 7.1, 1.85, 5.63, 3.25, fill="E6F4F2")
+    D.rrect(s, 7.1, 1.85, 5.63, 3.25, fill="E9EFF8")
     D.text(s, 7.4, 2.0, 3, 0.4, "APRÈS, AVEC L'IA", size=14, color=TEAL, bold=True, font=TITLE_FONT)
     for i, a in enumerate(ba["after"]):
         D.icon(s, "circle-check", 7.4, 2.55 + i * 0.78 + 0.05, 0.32, TEAL)
@@ -420,7 +418,7 @@ for i, (ic, t, d, c, who) in enumerate(steps):
     D.text(s, x + 0.15, 3.15, 2.45, 1.6, [[(t, {"bold": True, "size": 15, "font": TITLE_FONT, "color": WHITE})], [(d, {"size": 12, "color": WHITE})]], align="c")
     if i < 3: D.arrow(s, x + 2.8, 3.3, 0.27, 0.4, fill=GOLD)
     D.rrect(s, x + 0.65, 5.15, 1.45, 0.48, fill=LIGHT, radius=0.5)
-    D.text(s, x + 0.65, 5.15, 1.45, 0.48, who, size=12, color=c if c != GOLD else "9C7C2C", bold=True, font=TITLE_FONT, align="c", anchor="m")
+    D.text(s, x + 0.65, 5.15, 1.45, 0.48, who, size=12, color=c if c != GOLD else "A35F52", bold=True, font=TITLE_FONT, align="c", anchor="m")
 D.rrect(s, 0.6, 5.95, 12.13, 0.9, fill=LIGHT)
 D.text(s, 0.9, 5.95, 11.6, 0.9, [[("3 étapes sur 4 restent humaines. ", {"bold": True, "color": NAVY}), ("L'IA accélère la production ; votre valeur se déplace vers le cadrage, le contrôle et la décision.", {"color": INK})]], size=15, anchor="m")
 D.footer(s)
@@ -475,7 +473,7 @@ for i, (t, ex, pb, fix) in enumerate(errs):
 D.footer(s)
 N(s, "Les 4 erreurs", 1.25,
   "« Voici les quatre erreurs que je vois le plus souvent, chez les débutants comme chez les utilisateurs réguliers. »",
-  "Pour chaque erreur : lisez l'exemple, puis la question que l'IA « se pose » (la ligne du milieu), puis la correction en vert. Faites remarquer que face à une demande floue, l'IA ne vous demande généralement pas de précisions : elle devine. Et elle devine de façon moyenne, générique.",
+  "Pour chaque erreur : lisez l'exemple, puis la question que l'IA « se pose » (la ligne du milieu), puis la correction en bleu. Faites remarquer que face à une demande floue, l'IA ne vous demande généralement pas de précisions : elle devine. Et elle devine de façon moyenne, générique.",
   question="« Laquelle de ces erreurs faites-vous le plus souvent ? » (réponse honnête à main levée, avec humour)",
   transition="« Pour ne plus jamais oublier ces éléments, je vous propose une méthode en six lettres. »")
 
@@ -485,12 +483,12 @@ for i, (L, w, d, ex, ic) in enumerate(PILOTE):
     D.rrect(s, x, 1.85, 1.92, 3.85, fill=NAVY if i % 2 == 0 else NAVY2)
     D.text(s, x, 1.9, 1.92, 1.1, L, size=54, color=GOLD, bold=True, font=TITLE_FONT, align="c", anchor="m")
     D.text(s, x + 0.1, 3.0, 1.72, 0.4, w, size=14, color=WHITE, bold=True, font=TITLE_FONT, align="c")
-    D.text(s, x + 0.12, 3.45, 1.68, 1.0, d, size=11, color="C9D3E6", align="c", spacing=1.0)
+    D.text(s, x + 0.12, 3.45, 1.68, 1.0, d, size=11, color="EADDD0", align="c", spacing=1.0)
     D.icon(s, ic, x + 0.73, 4.85, 0.45, TEAL)
 D.rrect(s, 0.6, 5.9, 7.4, 0.95, fill=TEAL)
 D.text(s, 0.85, 5.9, 7.0, 0.95, "Vous êtes le PILOTE. L'IA est votre copilote.", size=18, color=WHITE, bold=True, font=TITLE_FONT, anchor="m")
-D.rrect(s, 8.2, 5.9, 4.53, 0.95, fill="FBF5E6")
-D.text(s, 8.4, 5.9, 4.2, 0.95, [[("Le minimum vital : ", {"bold": True, "color": "9C7C2C"}), ("I + L + O", {"bold": True, "color": NAVY}), (". Ajoutez P, T, E quand l'enjeu monte.", {"color": INK})]], size=12.5, anchor="m")
+D.rrect(s, 8.2, 5.9, 4.53, 0.95, fill="FBF0EB")
+D.text(s, 8.4, 5.9, 4.2, 0.95, [[("Le minimum vital : ", {"bold": True, "color": "A35F52"}), ("I + L + O", {"bold": True, "color": NAVY}), (". Ajoutez P, T, E quand l'enjeu monte.", {"color": INK})]], size=12.5, anchor="m")
 D.footer(s)
 N(s, "La méthode PILOTE", 1.5,
   "« Six lettres, un mot facile à retenir : PILOTE. Parce que c'est vous qui pilotez. »",
@@ -500,7 +498,7 @@ N(s, "La méthode PILOTE", 1.5,
   transition="« Concrètement, quand utiliser un prompt simple et quand sortir la méthode complète ? »")
 
 s = D.new(WHITE); D.header(s, "Chapitre 3 · Doser l'effort", "Prompt simple ou prompt structuré ?")
-levels = [("Demande simple", "Traduire une phrase, trouver un synonyme, une idée rapide", "Une phrase suffit", "« Traduis en anglais : … »", "AFC2DD"),
+levels = [("Demande simple", "Traduire une phrase, trouver un synonyme, une idée rapide", "Une phrase suffit", "« Traduis en anglais : … »", "D9C2B5"),
           ("Tâche courante", "Email interne, résumé, liste d'idées, plan", "I + L + O", "Contexte, livrable, objectif", TEAL),
           ("Enjeu important", "Client, direction, publication, document engageant", "PILOTE complet", "Les 6 éléments + relecture", NAVY)]
 for i, (t, d, how, ex, c) in enumerate(levels):
@@ -514,7 +512,7 @@ D.text(s, 0.6, 5.7, 5.9, 1.2, "Plus l'enjeu est élevé, plus vous détaillez. E
 for i, (t, d, how, ex, c) in enumerate(levels):
     y = 1.9 + i * 1.12
     D.rrect(s, 6.6, y + 0.2, 1.3, 0.6, fill=c, radius=0.5)
-    D.text(s, 6.6, y + 0.2, 1.3, 0.6, ["1 phrase", "I + L + O", "PILOTE"][i], size=11, color=WHITE if c != "AFC2DD" else NAVY, bold=True, font=TITLE_FONT, align="c", anchor="m")
+    D.text(s, 6.6, y + 0.2, 1.3, 0.6, ["1 phrase", "I + L + O", "PILOTE"][i], size=11, color=WHITE if c != "D9C2B5" else NAVY, bold=True, font=TITLE_FONT, align="c", anchor="m")
 D.rrect(s, 8.15, 1.9, 4.58, 4.95, fill=NAVY)
 D.text(s, 8.4, 2.05, 4.1, 0.4, "LE MODÈLE À RÉUTILISER", size=11, color=GOLD, bold=True, font=TITLE_FONT)
 tpl = [("P", "Agis comme [RÔLE]."), ("I", "Contexte : [SITUATION, DONNÉES]."), ("L", "Produis : [LIVRABLE + FORMAT]."),
@@ -542,7 +540,7 @@ for k, dm in enumerate(DEMO3):
     D.rect(s, 8.85, 1.8, 3.88, 0.09, fill=dm["color"])
     D.text(s, 9.1, 2.05, 3.4, 0.4, "NIVEAU DE QUALITÉ", size=11, color=MUTED, bold=True, font=TITLE_FONT)
     for j in range(3):
-        D.icon(s, "star", 9.1 + j * 0.55, 2.5, 0.45, GOLD if j <= k else "C9D1DE")
+        D.icon(s, "star", 9.1 + j * 0.55, 2.5, 0.45, GOLD if j <= k else "D8C8B8")
     D.text(s, 9.1, 3.2, 3.4, 0.4, "CE QUI SE PASSE", size=11, color=MUTED, bold=True, font=TITLE_FONT)
     D.text(s, 9.1, 3.6, 3.45, 2.2, dm["why"], size=13, color=INK, spacing=1.1)
     tag = ["Inutilisable", "À retravailler", "Prêt après relecture"][k]
@@ -593,7 +591,7 @@ for i, ((t, q), ic) in enumerate(zip(ITERATIONS, icons)):
 D.rrect(s, 8.95, 1.85, 3.78, 4.18, fill=NAVY)
 D.icon(s, "refresh-cw", 9.25, 2.15, 0.6, GOLD)
 D.text(s, 9.25, 2.95, 3.25, 3.0, [[("Restez dans la même conversation", {"bold": True, "size": 16, "font": TITLE_FONT, "color": WHITE})],
-                                  [("L'IA garde en mémoire ce qui précède : inutile de tout réexpliquer. Ouvrez une nouvelle conversation seulement pour changer de sujet.", {"size": 12.5, "color": "C9D3E6"})]], spacing=1.1)
+                                  [("L'IA garde en mémoire ce qui précède : inutile de tout réexpliquer. Ouvrez une nouvelle conversation seulement pour changer de sujet.", {"size": 12.5, "color": "EADDD0"})]], spacing=1.1)
 D.rrect(s, 8.95, 6.15, 3.78, 0.7, fill=GOLD)
 D.text(s, 8.95, 6.15, 3.78, 0.7, "Demander > Observer > Préciser", size=12.5, color=NAVY, bold=True, font=TITLE_FONT, align="c", anchor="m")
 D.footer(s)
@@ -620,13 +618,13 @@ s = D.new(WHITE); D.header(s, "Chapitre 4 · Le scénario", "Vous sortez d'une r
 D.rrect(s, 0.6, 1.85, 5.4, 5.0, fill=NAVY)
 D.icon(s, "building-2", 0.9, 2.1, 0.55, GOLD)
 D.text(s, 0.9, 2.75, 4.85, 1.8, [[("Nova Distribution", {"bold": True, "size": 18, "font": TITLE_FONT, "color": WHITE})],
-                                 [("PME de 60 salariés. Réunion de lancement d'un nouveau logiciel de facturation. Vous devez diffuser le compte rendu et le plan d'action aujourd'hui.", {"size": 13, "color": "C9D3E6"})]], spacing=1.1)
+                                 [("PME de 60 salariés. Réunion de lancement d'un nouveau logiciel de facturation. Vous devez diffuser le compte rendu et le plan d'action aujourd'hui.", {"size": 13, "color": "EADDD0"})]], spacing=1.1)
 D.text(s, 0.9, 4.65, 4.8, 0.4, "VOTRE MISSION AVEC L'IA", size=11, color=GOLD, bold=True, font=TITLE_FONT)
 for i, m in enumerate(["Un compte rendu clair", "Les décisions prises", "Un plan d'action (qui, quoi, quand)", "L'email de suivi aux participants"]):
     D.icon(s, "circle-check", 0.9, 5.08 + i * 0.42, 0.28, TEAL)
     D.text(s, 1.3, 5.03 + i * 0.42, 4.5, 0.38, m, size=12.5, color=WHITE, anchor="m")
-D.rect(s, 6.25, 1.85, 6.48, 5.0, fill="FFFDF6", line="E8DDBE")
-D.text(s, 6.5, 1.98, 6, 0.35, "VOS NOTES BRUTES (telles quelles)", size=10.5, color="9C7C2C", bold=True, font=TITLE_FONT)
+D.rect(s, 6.25, 1.85, 6.48, 5.0, fill="FFFAF5", line="EAD7C4")
+D.text(s, 6.5, 1.98, 6, 0.35, "VOS NOTES BRUTES (telles quelles)", size=10.5, color="A35F52", bold=True, font=TITLE_FONT)
 D.text(s, 6.5, 2.35, 6.1, 4.4, NOTES_BRUTES, size=11, color=INK, spacing=1.12, font="Inter")
 D.footer(s)
 N(s, "Le scénario", 1,
@@ -638,7 +636,7 @@ N(s, "Le scénario", 1,
 s = D.new(WHITE); D.header(s, "Chapitre 4 · La démarche", "Travailler avec l'IA en 8 étapes")
 for i, (t, d, ic) in enumerate(WORKFLOW4):
     x = 0.6 + (i % 4) * 3.1; y = 1.95 + (i // 4) * 2.45
-    D.rrect(s, x, y, 2.85, 2.15, fill=LIGHT if i not in (4, 7) else ("E6F4F2" if i == 4 else "FBF5E6"))
+    D.rrect(s, x, y, 2.85, 2.15, fill=LIGHT if i not in (4, 7) else ("E9EFF8" if i == 4 else "FBF0EB"))
     D.circle(s, x + 0.2, y + 0.2, 0.55, fill=NAVY if i not in (4, 7) else (TEAL if i == 4 else GOLD), text=str(i + 1), size=15)
     D.icon(s, ic, x + 2.1, y + 0.25, 0.48, TEAL)
     D.text(s, x + 0.2, y + 0.95, 2.5, 1.1, [[(t, {"bold": True, "size": 15, "font": TITLE_FONT, "color": NAVY})], [(d, {"size": 12, "color": INK})]])
@@ -685,7 +683,7 @@ N(s, "Étapes 4-5 : prompt PILOTE", 1.5,
   transition="« Voyons le résultat. »")
 
 s = D.new(WHITE); D.header(s, "Chapitre 4 · Étapes 6 et 7", "Le résultat : un compte rendu exploitable")
-D.rrect(s, 0.6, 1.8, 12.13, 5.05, fill=WHITE, line="D5DBE5")
+D.rrect(s, 0.6, 1.8, 12.13, 5.05, fill=WHITE, line="E3D6C8")
 D.icon_badge(s, "sparkles", 0.85, 2.0, 0.42, bg=TEAL)
 D.text(s, 1.4, 2.0, 8, 0.42, "Compte rendu — Lancement du logiciel de facturation (14/11)", size=14, color=NAVY, bold=True, font=TITLE_FONT, anchor="m")
 D.text(s, 0.85, 2.6, 5.6, 0.35, "DÉCISIONS PRISES", size=11, color=TEAL, bold=True, font=TITLE_FONT)
@@ -705,7 +703,7 @@ D.text(s, 0.85, 4.8, 5.6, 0.6, "•  " + ANSWER4_V2["open_points"][0], size=12, 
 D.text(s, 6.75, 4.85, 5.8, 0.35, "RISQUES ET CONTRADICTION SIGNALÉS", size=11, color=RED, bold=True, font=TITLE_FONT)
 for i, r in enumerate(ANSWER4_V2["risks"]):
     D.text(s, 6.75, 5.2 + i * 0.55, 5.8, 0.55, "•  " + r, size=11.5, color=INK, spacing=1.0)
-D.rrect(s, 0.85, 5.65, 5.6, 0.95, fill="E6F4F2")
+D.rrect(s, 0.85, 5.65, 5.6, 0.95, fill="E9EFF8")
 D.text(s, 1.05, 5.65, 5.3, 0.95, "Structuré, actionnable, avec la contradiction de dates mise en évidence. Mais… est-il juste ?", size=12.5, color=NAVY, bold=True, anchor="m")
 D.footer(s)
 N(s, "Étapes 6-7 : le résultat", 1.5,
@@ -722,7 +720,7 @@ EMAIL = ("Objet : Logiciel de facturation – décisions et actions (réunion du
          "Actions : Karim – planning de migration (vendredi) · Julie – organisation de la formation · Marc – information des 20 plus gros clients.\n"
          "Point de vigilance : la date du 6 janvier dépend de la fin de la migration. Merci de confirmer vos actions avant le 21/11. Prochaine réunion : 28/11.")
 D.bubble_ai(s, 0.8, 3.55, 11.75, 2.55, EMAIL, size=11.5)
-D.rrect(s, 0.85, 6.22, 11.6, 0.5, fill="FBF5E6")
+D.rrect(s, 0.85, 6.22, 11.6, 0.5, fill="FBF0EB")
 D.text(s, 1.05, 6.22, 11.3, 0.5, "L'IA a gardé tout le contexte : une seule phrase suffit pour obtenir l'email. Gain de temps maximal… si le contenu est exact.", size=12, color=NAVY, bold=True, anchor="m")
 D.footer(s)
 N(s, "Relance : email de suivi", 1.25,
@@ -740,8 +738,8 @@ for i, (t, d, c) in enumerate(CATCHES4):
     D.text(s, 1.6, y + 0.05, 6.45, 1.05, [[(t, {"bold": True, "font": TITLE_FONT, "size": 14, "color": c if c != ORANGE else "B5761A"})], [(d, {"size": 12.5, "color": INK})]], anchor="m", spacing=1.02)
 D.rrect(s, 0.6, 5.85, 7.6, 1.0, fill=NAVY)
 D.text(s, 0.85, 5.85, 7.2, 1.0, [[("Relance de correction : ", {"bold": True, "color": GOLD}), ("« Le point sur les 20 clients n'est pas tranché : retire l'action de Marc, place-le dans les points ouverts avec “Responsable : à définir”. »", {"color": WHITE})]], size=12, anchor="m")
-D.rrect(s, 8.45, 1.85, 4.28, 5.0, fill="FBF5E6")
-D.text(s, 8.7, 2.05, 3.8, 0.4, "CHECK-LIST AVANT ENVOI", size=12, color="9C7C2C", bold=True, font=TITLE_FONT)
+D.rrect(s, 8.45, 1.85, 4.28, 5.0, fill="FBF0EB")
+D.text(s, 8.7, 2.05, 3.8, 0.4, "CHECK-LIST AVANT ENVOI", size=12, color="A35F52", bold=True, font=TITLE_FONT)
 for i, c in enumerate(["Noms et rôles", "Dates et échéances", "Montants et chiffres", "Décisions = notes d'origine", "Points non tranchés bien signalés", "Ton adapté aux destinataires"]):
     D.icon(s, "square-check" if os.path.exists(os.path.join(ICON_DIR, "square-check.svg")) else "circle-check", 8.7, 2.62 + i * 0.66, 0.36, GOLD)
     D.text(s, 9.2, 2.56 + i * 0.66, 3.4, 0.5, c, size=13, color=NAVY, bold=True, anchor="m")
@@ -795,7 +793,7 @@ for i, (t, c, ex) in enumerate(TRAFFIC):
     D.text(s, 1.95, y + 0.1, 4.3, 1.15, t, size=14, color=NAVY, bold=True, font=TITLE_FONT, anchor="m", spacing=1.0)
     for j, e in enumerate(ex):
         D.text(s, 6.4 + (j % 2) * 3.2, y + 0.18 + (j // 2) * 0.5, 3.15, 0.5, "•  " + e, size=11.5, color=INK, anchor="m", spacing=1.0)
-D.rrect(s, 0.6, 6.4, 12.13, 0.48, fill="E6F4F2")
+D.rrect(s, 0.6, 6.4, 12.13, 0.48, fill="E9EFF8")
 D.text(s, 0.85, 6.4, 11.7, 0.48, [[("Réflexe : ", {"bold": True, "color": TEAL}), ("utilisez les outils validés par votre entreprise, anonymisez ([CLIENT A], [MONTANT]) et vérifiez les paramètres de confidentialité.", {"color": NAVY})]], size=12, anchor="m")
 D.footer(s)
 N(s, "Feu tricolore des données", 1.25,
@@ -892,12 +890,12 @@ for i in range(3):
     if i == 0:
         for j in range(4):
             D.text(s, xs[j] + (0.75 if j == 0 else 0.15), y, ws[j] - (0.9 if j == 0 else 0.3), 0.85, ex[j], size=11.5, color=MUTED, italic=True, anchor="m")
-D.rrect(s, 0.6, 5.55, 7.5, 1.3, fill="FBF5E6")
+D.rrect(s, 0.6, 5.55, 7.5, 1.3, fill="FBF0EB")
 D.icon(s, "notebook-pen", 0.85, 5.85, 0.6, GOLD)
-D.text(s, 1.65, 5.55, 6.3, 1.3, [[("1 minute, maintenant : ", {"bold": True, "color": "9C7C2C"}), ("notez une tâche dans votre syllabus (page « Plan d'action personnel »). Une seule suffit pour commencer.", {"color": NAVY})]], size=13.5, anchor="m")
+D.text(s, 1.65, 5.55, 6.3, 1.3, [[("1 minute, maintenant : ", {"bold": True, "color": "A35F52"}), ("notez une tâche dans votre syllabus (page « Plan d'action personnel »). Une seule suffit pour commencer.", {"color": NAVY})]], size=13.5, anchor="m")
 D.rrect(s, 8.3, 5.55, 4.43, 1.3, fill=TEAL)
 D.icon(s, "flag", 8.55, 5.85, 0.6, WHITE)
-D.text(s, 9.35, 5.55, 3.25, 1.3, [[("Le défi IA de 7 jours", {"bold": True, "color": WHITE, "font": TITLE_FONT})], [("Un exercice de 10 minutes par jour, dans votre kit.", {"color": "E6F4F2", "size": 12})]], size=14, anchor="m")
+D.text(s, 9.35, 5.55, 3.25, 1.3, [[("Le défi IA de 7 jours", {"bold": True, "color": WHITE, "font": TITLE_FONT})], [("Un exercice de 10 minutes par jour, dans votre kit.", {"color": "E9EFF8", "size": 12})]], size=14, anchor="m")
 D.footer(s)
 N(s, "Plan d'action", 1.5,
   "« La formation ne vaut que par ce que vous en ferez la semaine prochaine. »",
@@ -925,15 +923,16 @@ N(s, "Ouverture", 1,
   points=["Évitez les prédictions chiffrées ou alarmistes sur l'emploi : restez factuel et encourageant"],
   transition="« Merci à vous. »")
 
-s = D.new(NAVY)
-D.rect(s, 0, 0, 13.333, 0.12, fill=GOLD)
-D.circle(s, 9.3, 1.2, 5.1, fill=NAVY2)
-D.icon_badge(s, "compass", 10.6, 2.5, 2.5, bg=TEAL, ratio=0.5)
-D.text(s, 0.95, 1.3, 8, 1.4, "Merci !", size=66, color=WHITE, bold=True, font=TITLE_FONT)
-D.text(s, 0.95, 2.75, 7.8, 0.8, "Vous êtes désormais le PILOTE.", size=26, color=GOLD, bold=True, font=TITLE_FONT)
-D.text(s, 0.95, 3.55, 7.6, 0.9, "L'IA est un copilote formidable, à condition de savoir où vous allez.", size=17, color="C9D3E6")
+s = D.new(NAVY, trans="fade")
+D.rect(s, 8.55, 2.0, 0.03, 3.1, fill=CREAM)
+D.icon(s, "compass", 10.25, 2.35, 1.1, CREAM, stroke=1.5)
+D.text(s, 8.9, 3.7, 4.0, 0.5, "VOUS ÊTES", size=20, color=CREAM, font=TITLE_FONT, align="c")
+D.text(s, 8.9, 4.15, 4.0, 0.5, "LE PILOTE", size=20, color=ROSE, bold=True, font=TITLE_FONT, align="c")
+D.text(s, 0.95, 1.3, 7.4, 1.4, "Merci !", size=66, color=CREAM, bold=True, font=TITLE_FONT)
+D.text(s, 0.95, 2.75, 7.4, 0.8, "Vous êtes désormais le PILOTE.", size=26, color=GOLD, bold=True, font=TITLE_FONT)
+D.text(s, 0.95, 3.55, 7.6, 0.9, "L'IA est un copilote formidable, à condition de savoir où vous allez.", size=17, color="EADDD0")
 for i, (ic, t) in enumerate([("book-open", "Le syllabus : tout le cours, les quiz et le glossaire"), ("briefcase", "Le Kit IA : outils, prompts prêts à l'emploi"), ("flag", "Le défi de 7 jours : commencez demain")]):
-    D.icon(s, ic, 0.95, 4.75 + i * 0.6, 0.38, TEAL)
+    D.icon(s, ic, 0.95, 4.75 + i * 0.6, 0.38, ROSE)
     D.text(s, 1.5, 4.72 + i * 0.6, 7, 0.45, t, size=14.5, color=WHITE, anchor="m")
 D.rrect(s, 0.95, 6.55, 2.6, 0.55, fill=GOLD, radius=0.5)
 D.text(s, 0.95, 6.55, 2.6, 0.55, "Vos questions ?", size=14, color=NAVY, bold=True, font=TITLE_FONT, align="c", anchor="m")
@@ -943,6 +942,6 @@ N(s, "Merci et questions", 0.5,
   points=["Distribuez ou envoyez le syllabus et le Kit IA", "Invitez à commencer le défi de 7 jours dès le lendemain"])
 
 out = os.path.join(HERE, "..", "01_PowerPoint", "IA_Prompt_Engineering_Formation.pptx")
-D.prs.save(out)
+D.save(out)
 json.dump(NOTES, open(os.path.join(HERE, "build", "notes.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("slides:", D.count, "minutes:", sum(n["minutes"] for n in NOTES))

@@ -66,7 +66,7 @@ for n in NOTES:
 B.append(br + section_title(doc, "Kit de démonstration du chapitre 4", first=True, kicker="En direct"))
 B.append(P("La démonstration fonctionne dans n'importe quel assistant IA (ChatGPT, Claude, Gemini, Copilot, Le Chat). Les textes ci-dessous sont aussi dans le fichier <strong>Prompts_Demonstration.txt</strong> pour un copier-coller rapide. Restez <strong>dans la même conversation</strong> du début à la fin."))
 B.append(box("warn", P("Les réponses d'une IA varient d'un essai à l'autre. Ne promettez jamais un résultat identique à celui des diapositives. Si l'IA ne commet pas l'erreur sur Marc, montrez la diapositive 44 : « Voici ce qui s'est produit lors d'un autre essai, et c'est fréquent. »"), "Point d'attention"))
-B.append("<h4>Les notes brutes à coller</h4>" + f'<div class="answer" style="background:#FFFDF6;border-color:#E8DDBE;">{esc(NOTES_BRUTES)}</div>')
+B.append("<h4>Les notes brutes à coller</h4>" + f'<div class="answer" style="background:#FFFAF5;border-color:#EAD7C4;">{esc(NOTES_BRUTES)}</div>')
 for lab, p in [("Étape 2 — première demande", PROMPT4_V1.replace("[COLLER LES NOTES]", "(coller les notes)")), ("Étape 5 — prompt PILOTE", PROMPT4_V2), ("Relance — email de suivi", PROMPT4_V3),
                ("Étape 8 — relance de correction (si nécessaire)", "Vérifie ton compte rendu ligne à ligne par rapport à mes notes : signale toute action, décision ou responsable qui n'y figure pas explicitement, puis corrige.")]:
     B.append(prompt(p, lab))
@@ -127,13 +127,13 @@ B.append(UL(["Envoyez le jour même le syllabus et le kit en PDF, avec un messag
              "Proposez un court retour d'expérience une à deux semaines plus tard (30 minutes) : chacun partage une réussite et un prompt.",
              "Invitez l'équipe à constituer une bibliothèque de prompts partagée.",
              "Recueillez l'évaluation à chaud : utilité perçue, clarté, envie d'aller plus loin. Améliorez la session suivante en conséquence."]))
-B.append(box("tip", P("La meilleure preuve de réussite n'est pas la note de satisfaction, mais le nombre de participants qui utilisent la méthode PILOTE une semaine plus tard. Posez la question lors du retour d'expérience.")))
+B.append(P("<b>Conseil du formateur :</b> la meilleure preuve de réussite n'est pas la note de satisfaction, mais le nombre de participants qui utilisent la méthode PILOTE une semaine plus tard. Posez la question lors du retour d'expérience."))
 
-def body(toc): return '<h2 class="first">Sommaire</h2>' + toc + br + "".join(B)
+def body(toc): return toc + "".join(B) + back_cover()
 cov = cover("Guide du formateur", 'Guide du formateur <span style="color:#' + GOLD + '">IA &amp; Prompt Engineering</span>',
             "Préparer, animer et chronométrer la formation de 60 minutes, diapositive par diapositive.",
             [("clock", "Conducteur minuté sur 60 minutes"), ("presentation", "Notes détaillées pour les 60 diapositives"), ("sparkles", "Kit de démonstration et plan B"), ("message-circle", "FAQ et adaptations du public")], ic="presentation")
-build(doc, cov, body, os.path.join(HERE, "..", "04_Formateur", "Guide_Formateur.pdf"), "GUIDE DU FORMATEUR · IA &amp; PROMPT ENGINEERING")
+build(doc, cov, body, os.path.join(HERE, "..", "04_Formateur", "Guide_Formateur.pdf"), "GUIDE DU FORMATEUR · IA &amp; PROMPT ENGINEERING", strip=0)
 
 # fichier texte des prompts
 txt = ["PROMPTS DE DÉMONSTRATION — Formation IA & Prompt Engineering", "=" * 64, "", "Restez dans la même conversation du début à la fin de l'atelier.", "",

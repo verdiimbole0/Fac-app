@@ -8,26 +8,30 @@ CONTENU DU DOSSIER
     Support de présentation (60 diapositives, format 16:9, 60 minutes).
     - Introduction, 5 chapitres, conclusion et plan d'action.
     - Pour chaque chapitre : page de remerciement, quiz (3 QCM), corrigé expliqué.
+    - Animé : transition à chaque changement de diapositive (poussée vers le haut,
+      ouverture pour les chapitres, fondu pour les temps forts) et apparition
+      automatique des éléments, bloc par bloc (aucun clic supplémentaire requis).
+      Pour les désactiver : Diaporama > Configurer > « Diaporama sans animation ».
     - Notes du présentateur sur toutes les diapositives (mode Présentateur) :
       temps recommandé, introduction, explication, exemple, question au public,
       points à ne pas oublier, transition.
 
 02_Syllabus/Syllabus_IA_Prompt_Engineering.pdf
-    Guide pédagogique complet du participant (56 pages) : présentation, public,
+    Guide pédagogique complet du participant (57 pages) : présentation, public,
     prérequis, objectifs et compétences, programme minuté, cours détaillé des
     5 chapitres, quiz et corrigés, bibliothèque de prompts, bonnes pratiques,
     erreurs à éviter, check-list confidentialité, glossaire, fiche de révision
     express, plan d'action personnel, conclusion.
 
 03_Bonus/Kit_IA_Professionnel.pdf
-    « Le Kit IA du professionnel moderne » (32 pages) : 18 outils sélectionnés
+    « Le Kit IA du professionnel moderne » (33 pages) : 18 outils sélectionnés
     (fonction, usages, exemple, niveau, tarification vérifiée en novembre 2026,
     lien officiel, conseil de démarrage), 25 prompts prêts à l'emploi,
     le prompt universel PILOTE, les 10 réflexes, le défi IA de 7 jours,
     la fiche « Ma boîte à idées IA ».
 
 04_Formateur/Guide_Formateur.pdf
-    Guide d'animation (25 pages) : esprit de la formation, préparation (J-7 à H-5),
+    Guide d'animation (26 pages) : esprit de la formation, préparation (J-7 à H-5),
     conducteur minuté diapositive par diapositive, notes détaillées, kit de
     démonstration, plan B sans connexion, animation des quiz et grille des
     réponses, FAQ des questions difficiles, adaptations, suivi.

@@ -9,6 +9,9 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.oxml.ns import qn
 from content import *
+from deco import DECO
+from lxml import etree
+from pptx.enum.dml import MSO_LINE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ICON_DIR = os.path.join(HERE, "assets", "icons")
@@ -33,13 +36,24 @@ class Deck:
         self.blank = self.prs.slide_layouts[6]
         self.notes = []
         self.count = 0
+        self.static = {}; self.titles = {}; self.trans = {}
 
     # ------------------------------------------------------------ primitives
-    def new(self, bg=WHITE):
+    def new(self, bg=WHITE, trans="push"):
         s = self.prs.slides.add_slide(self.blank)
         self.count += 1
-        self.rect(s, 0, 0, 13.333, 7.5, fill=bg)
+        self.static[s.slide_id] = set(); self.titles[s.slide_id] = []; self.trans[s.slide_id] = trans
+        self.fix(s, self.rect(s, 0, 0, 13.333, 7.5, fill=bg))
+        if bg == NAVY:
+            self.fix(s, s.shapes.add_picture(DECO["orbits_dark"], Inches(6.2), Inches(0), Inches(7.0), Inches(7.5)))
         return s
+
+    def fix(self, s, sh):
+        """Marque une forme comme décor fixe (non animée)."""
+        self.static[s.slide_id].add(sh.shape_id); return sh
+
+    def as_title(self, s, *shapes):
+        for sh in shapes: self.titles[s.slide_id].append(sh.shape_id)
 
     def rect(self, s, x, y, w, h, fill=None, line=None, lw=1, shape=MSO_SHAPE.RECTANGLE, radius=None, shadow=False):
         sh = s.shapes.add_shape(shape, Inches(x), Inches(y), Inches(w), Inches(h))
@@ -107,9 +121,10 @@ class Deck:
         isz = d * ratio
         self.icon(s, name, x + (d - isz) / 2, y + (d - isz) / 2, isz, color)
 
-    def line(self, s, x1, y1, x2, y2, color=GOLD, w=1.5):
+    def line(self, s, x1, y1, x2, y2, color=GOLD, w=1.5, dotted=False):
         c = s.shapes.add_connector(1, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
         c.line.color.rgb = rgb(color); c.line.width = Pt(w)
+        if dotted: c.line.dash_style = MSO_LINE.ROUND_DOT
         return c
 
     def arrow(self, s, x, y, w, h, fill=GOLD):
@@ -120,19 +135,22 @@ class Deck:
 
     # ------------------------------------------------------------ gabarits
     def header(self, s, kicker, title, chapter=None, dark=False):
-        col = WHITE if dark else NAVY
-        self.rect(s, 0.6, 0.55, 0.08, 0.95, fill=GOLD)
-        self.text(s, 0.85, 0.5, 11.5, 0.35, kicker.upper(), size=11, color=GOLD if not dark else GOLD, bold=True, font=TITLE_FONT)
-        self.text(s, 0.85, 0.8, 11.8, 0.8, title, size=27, color=col, bold=True, font=TITLE_FONT, spacing=1.0)
+        """Bandeau du modèle : bloc plein (bleu nuit / rose en alternance) + bande graphique, titre fort, souligné rose."""
+        navy_block = self.count % 2 == 1
+        self.fix(s, self.rect(s, 0, 0, 4.9, 0.5, fill=NAVY if navy_block else ROSE))
+        self.fix(s, s.shapes.add_picture(DECO[f"strip{self.count % 5}"], Inches(4.9), Inches(0), Inches(8.433), Inches(0.5)))
+        self.fix(s, self.text(s, 0.6, 0.09, 4.2, 0.34, kicker.upper(), size=10, color=CREAM if navy_block else NAVY, bold=True, font=TITLE_FONT, anchor="m"))
+        t = self.text(s, 0.6, 0.62, 12.2, 0.72, title, size=26, color=WHITE if dark else NAVY, bold=True, font=TITLE_FONT, spacing=1.0)
+        b = self.rect(s, 0.64, 1.38, 0.95, 0.07, fill=ROSE)
+        self.as_title(s, t, b)
 
     def footer(self, s, dark=False):
-        col = "8A96AB" if not dark else "9FB0CC"
-        self.line(s, 0.6, 7.0, 12.73, 7.0, color="D9DEE7" if not dark else "2A4270", w=0.75)
-        self.text(s, 0.6, 7.07, 8, 0.3, "IA & PROMPT ENGINEERING APPLIQUÉS AUX ENTREPRISES", size=8.5, color=col, bold=True, font=TITLE_FONT)
-        self.text(s, 11.2, 7.07, 1.53, 0.3, str(self.count), size=9, color=col, bold=True, font=TITLE_FONT, align="r")
+        col = "9C8F8C" if not dark else "B9AFAE"
+        self.fix(s, self.text(s, 0.6, 7.07, 8, 0.3, "IA & PROMPT ENGINEERING APPLIQUÉS AUX ENTREPRISES", size=8, color=col, bold=True, font=TITLE_FONT))
+        self.fix(s, self.text(s, 11.2, 7.04, 1.53, 0.32, str(self.count), size=10.5, color=NAVY if not dark else CREAM, bold=True, font=TITLE_FONT, align="r"))
 
     def chat_window(self, s, x, y, w, h, title="Assistant IA"):
-        self.rrect(s, x, y, w, h, fill=WHITE, line="D5DBE5", lw=1, radius=0.03)
+        self.rrect(s, x, y, w, h, fill=WHITE, line="E3D6C8", lw=1, radius=0.03)
         self.rect(s, x + 0.02, y + 0.02, w - 0.04, 0.42, fill=LIGHT)
         for i, c in enumerate(["E46A5E", "E9B949", "5BB974"]):
             self.circle(s, x + 0.2 + i * 0.22, y + 0.15, 0.13, fill=c)
@@ -146,3 +164,113 @@ class Deck:
         self.icon_badge(s, "sparkles", x, y, 0.38, bg=TEAL)
         self.rrect(s, x + 0.5, y, w - 0.5, h, fill=LIGHT, radius=0.06)
         self.text(s, x + 0.68, y + 0.1, w - 0.86, h - 0.2, txt, size=size, color=INK, anchor="t", spacing=1.05)
+
+    # ------------------------------------------------------------ animations
+    def save(self, path):
+        for s in self.prs.slides:
+            apply_motion(s, self.trans.get(s.slide_id, "push"), self.static.get(s.slide_id, set()), self.titles.get(s.slide_id, []))
+        self.prs.save(path)
+
+
+# =====================================================================================
+# Transitions entre diapositives et animations d'entrée (XML PresentationML standard)
+# =====================================================================================
+PNS = "http://schemas.openxmlformats.org/presentationml/2006/main"
+TRANSITIONS = {   # type -> (vitesse, élément XML)
+    "fade":  ("slow", '<p:fade/>'),
+    "push":  ("med",  '<p:push dir="u"/>'),
+    "split": ("slow", '<p:split orient="vert" dir="out"/>'),
+    "wipe":  ("med",  '<p:wipe dir="r"/>'),
+    "cover": ("med",  '<p:cover dir="l"/>'),
+}
+
+def _bbox(sh):
+    return (sh.left or 0, sh.top or 0, (sh.left or 0) + (sh.width or 0), (sh.top or 0) + (sh.height or 0))
+
+def _overlap(a, b, tol=Inches(0.02)):
+    return min(a[2], b[2]) - max(a[0], b[0]) > tol and min(a[3], b[3]) - max(a[1], b[1]) > tol
+
+def motion_groups(slide, static, titles, max_groups=7):
+    shapes = [sh for sh in slide.shapes if sh.shape_id not in static and sh.shape_id not in titles]
+    # regroupe les formes qui se chevauchent (une carte + son texte + son icône = un bloc)
+    parent = list(range(len(shapes)))
+    def find(i):
+        while parent[i] != i: parent[i] = parent[parent[i]]; i = parent[i]
+        return i
+    boxes = [_bbox(sh) for sh in shapes]
+    for i in range(len(shapes)):
+        for j in range(i + 1, len(shapes)):
+            if _overlap(boxes[i], boxes[j]): parent[find(i)] = find(j)
+    groups = {}
+    for i, sh in enumerate(shapes): groups.setdefault(find(i), []).append(i)
+    ordered = sorted(groups.values(), key=lambda g: (round(min(boxes[i][1] for i in g) / Inches(0.35)), min(boxes[i][0] for i in g)))
+    ordered = [[shapes[i].shape_id for i in sorted(g)] for g in ordered]
+    if len(ordered) > max_groups:   # fusionne en blocs consécutifs pour garder une animation courte
+        k = len(ordered); merged = []
+        for n in range(max_groups):
+            a, b = n * k // max_groups, (n + 1) * k // max_groups
+            merged.append([x for g in ordered[a:b] for x in g])
+        ordered = merged
+    return ordered
+
+class _Ids:
+    def __init__(self): self.n = 2
+    def __call__(self): self.n += 1; return self.n
+
+def _vis(spid, ids):
+    return (f'<p:set><p:cBhvr><p:cTn id="{ids()}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>'
+            f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr>'
+            f'<p:to><p:strVal val="visible"/></p:to></p:set>')
+
+def _effect(spid, kind, node, ids, grp, dur):
+    cid = ids()
+    g = ' grpId="0"' if grp else ""
+    if kind == "wipe":   # Balayage depuis la gauche
+        head = f'<p:cTn id="{cid}" presetID="22" presetClass="entr" presetSubtype="8" fill="hold"{g} nodeType="{node}">'
+        body = _vis(spid, ids) + (f'<p:animEffect transition="in" filter="wipe(left)"><p:cBhvr><p:cTn id="{ids()}" dur="{dur}"/>'
+                                  f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cBhvr></p:animEffect>')
+    else:                # Flottant entrant (fondu + légère montée)
+        head = f'<p:cTn id="{cid}" presetID="42" presetClass="entr" presetSubtype="0" fill="hold"{g} nodeType="{node}">'
+        body = _vis(spid, ids) + (f'<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{ids()}" dur="{dur}"/>'
+                                  f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cBhvr></p:animEffect>')
+        for attr, a, b in (("ppt_x", "#ppt_x", "#ppt_x"), ("ppt_y", "#ppt_y+.06", "#ppt_y")):
+            body += (f'<p:anim calcmode="lin" valueType="num"><p:cBhvr><p:cTn id="{ids()}" dur="{dur}" fill="hold"/>'
+                     f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl><p:attrNameLst><p:attrName>{attr}</p:attrName></p:attrNameLst></p:cBhvr>'
+                     f'<p:tavLst><p:tav tm="0"><p:val><p:strVal val="{a}"/></p:val></p:tav>'
+                     f'<p:tav tm="100000"><p:val><p:strVal val="{b}"/></p:val></p:tav></p:tavLst></p:anim>')
+    return f'<p:par>{head}<p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>{body}</p:childTnLst></p:cTn></p:par>'
+
+def apply_motion(slide, trans, static, titles):
+    sld = slide._element
+    for tag in ("transition", "timing"):
+        for el in sld.findall(f"{{{PNS}}}{tag}"): sld.remove(el)
+    spd, el = TRANSITIONS[trans]
+    sld.append(etree.fromstring(f'<p:transition xmlns:p="{PNS}" spd="{spd}">{el}</p:transition>'))
+
+    kinds = {sh.shape_id: sh._element.tag.split("}")[1] for sh in slide.shapes}
+    steps = []
+    if titles: steps.append(("wipe", titles, 500))
+    steps += [("float", g, 450) for g in motion_groups(slide, static, titles)]
+    if not steps: return
+    ids = _Ids(); delay = 0; pars = []; animated = []
+    for kind, group, dur in steps:
+        effs = "".join(_effect(spid, kind, "afterEffect" if k == 0 else "withEffect", ids, kinds[spid] == "sp", dur)
+                       for k, spid in enumerate(group))
+        pars.append(f'<p:par><p:cTn id="{ids()}" fill="hold"><p:stCondLst><p:cond delay="{delay}"/></p:stCondLst>'
+                    f'<p:childTnLst>{effs}</p:childTnLst></p:cTn></p:par>')
+        animated += group; delay += dur
+    bp = "".join(f'<p:bldP spid="{i}" grpId="0" animBg="1"/>' for i in dict.fromkeys(animated) if kinds[i] == "sp")
+    bld = f"<p:bldLst>{bp}</p:bldLst>" if bp else ""
+    # les identifiants doivent être croissants dans l'ordre du document : on renumérote
+    xml = (f'<p:timing xmlns:p="{PNS}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>'
+           f'<p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>'
+           f'<p:par><p:cTn id="0" fill="hold"><p:stCondLst><p:cond delay="indefinite"/><p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond></p:stCondLst>'
+           f'<p:childTnLst>{"".join(pars)}</p:childTnLst></p:cTn></p:par>'
+           f'</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst>'
+           f'<p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>'
+           f'</p:childTnLst></p:cTn></p:par></p:tnLst>'
+           + bld
+           + '</p:timing>')
+    tm = etree.fromstring(xml)
+    for n, ctn in enumerate(tm.iter(f"{{{PNS}}}cTn"), start=1): ctn.set("id", str(n))
+    sld.append(tm)

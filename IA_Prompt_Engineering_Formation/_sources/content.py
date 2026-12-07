@@ -6,8 +6,8 @@ TITLE = "IA & Prompt Engineering appliqués aux entreprises"
 SUBTITLE = "De la curiosité à la maîtrise : utiliser l'IA générative avec méthode, efficacité et discernement"
 VERIF_DATE = "novembre 2026"
 
-NAVY = "0A1E3F"; GOLD = "C7A34F"; WHITE = "FFFFFF"; LIGHT = "F3F5F8"; TEAL = "1B9E8F"
-NAVY2 = "132C56"; INK = "1F2A3D"; MUTED = "5B6678"; RED = "C0504D"; ORANGE = "E39B2D"; GREEN = "1B9E8F"
+NAVY = "00234F"; GOLD = "C98A7E"; WHITE = "FFFFFF"; LIGHT = "F8F1EA"; TEAL = "4E6CA8"; ROSE = "C98A7E"; BEIGE = "EAD7C4"; CREAM = "F8F1EA"
+NAVY2 = "0E3263"; INK = "1F2A3D"; MUTED = "5B6678"; RED = "C0504D"; ORANGE = "E39B2D"; GREEN = "2E8B6E"
 
 # ------------------------------------------------------------------ PROGRAMME
 TIMING = [

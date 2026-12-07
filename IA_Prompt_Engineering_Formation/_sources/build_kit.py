@@ -7,14 +7,16 @@ doc = Doc("Le Kit IA du professionnel moderne")
 B = []; br = '<div class="page-break"></div>'
 
 def part_header(n, title, sub, ic):
-    return (f'{doc.mark(f"Partie {n} — {title}", 1)}<div style="background:#{NAVY};border-radius:9pt;padding:16pt 18pt;color:#fff;display:flex;gap:14pt;align-items:center;margin-bottom:12pt;">'
-            f'{badge(ic, TEAL, "FFFFFF", 52)}<div><div class="kicker">Partie {n}</div>'
-            f'<div style="font-family:Montserrat;font-weight:800;font-size:19pt;line-height:1.15;margin-top:2pt;">{esc(title)}</div>'
-            f'<div style="color:#C9D3E6;font-size:9.8pt;margin-top:4pt;">{esc(sub)}</div></div></div>')
+    return (f'{doc.mark(f"Partie {n} — {title}", 1)}'
+            f'<div style="display:flex;gap:14pt;align-items:flex-start;margin-bottom:12pt;">'
+            f'<div style="font-family:Montserrat;font-weight:800;font-size:30pt;line-height:1;color:#{ROSE};">{n}.</div>'
+            f'<div style="flex:1"><div style="font-family:Montserrat;font-weight:800;font-size:22pt;line-height:1.1;color:#{NAVY};">{esc(title)}.</div>'
+            f'<div style="width:15mm;height:1.5mm;background:#{ROSE};margin:7pt 0 7pt 0;"></div>'
+            f'<div style="color:#{MUTED};font-size:10pt;">{esc(sub)}</div></div>{icon(ic, NAVY, 40, 1.5)}</div>')
 
 def level(n):
     lab = {1: "Débutant", 2: "Intermédiaire", 3: "Avancé"}[n]
-    dots = "".join(f'<span style="display:inline-block;width:7pt;height:7pt;border-radius:50%;margin-right:2pt;background:#{TEAL if i < n else "D5DBE5"}"></span>' for i in range(3))
+    dots = "".join(f'<span style="display:inline-block;width:7pt;height:7pt;border-radius:50%;margin-right:2pt;background:#{TEAL if i < n else "E3D6C8"}"></span>' for i in range(3))
     return f'{dots}<span class="small" style="margin-left:3pt;">{lab}</span>'
 
 # ---------------------------------------------------------------- intro
@@ -39,8 +41,8 @@ B.append("<h3>Quel outil pour quel besoin ?</h3>" + table(["Mon besoin", "Outils
 B.append(box("ex", P(esc(PRICING_NOTE)), f"Tarifs vérifiés en {VERIF_DATE}"))
 for i, t in enumerate(TOOLS):
     if i % 2 == 0: B.append(br)
-    B.append(f'''<div class="avoid" style="border:1pt solid #DCE2EB;border-radius:9pt;overflow:hidden;margin-bottom:12pt;">
-  <div style="background:#{LIGHT};padding:10pt 13pt;display:flex;gap:11pt;align-items:center;border-bottom:1pt solid #DCE2EB;">
+    B.append(f'''<div class="avoid" style="border:1pt solid #E6DBCF;border-radius:9pt;overflow:hidden;margin-bottom:12pt;">
+  <div style="background:#{LIGHT};padding:10pt 13pt;display:flex;gap:11pt;align-items:center;border-bottom:1pt solid #E6DBCF;">
     {badge(t["icon"], TEAL if i % 2 == 0 else NAVY, "FFFFFF", 38)}
     <div style="flex:1"><div style="font-family:Montserrat;font-weight:800;font-size:14pt;color:#{NAVY};line-height:1.1;">{esc(t["name"])}</div>
       <div class="small">{esc(t["editor"])} · <span style="color:#{TEAL};font-weight:600;">{esc(t["cat"])}</span></div></div>
@@ -53,7 +55,7 @@ for i, t in enumerate(TOOLS):
       <div><div class="kicker" style="color:#{TEAL}">Pourquoi vous en avez besoin</div><p>{esc(t["why"])}</p>
         <div class="kicker" style="color:#{TEAL}">Tarification ({VERIF_DATE})</div><p>{esc(t["price"])}</p>
         <div class="kicker" style="color:#{TEAL}">Lien officiel</div><p><a href="{t["url"]}" style="color:#{NAVY};font-weight:600;">{esc(t["url"])}</a></p></div></div>
-    <div style="background:#FBF5E6;border-left:3pt solid #{GOLD};border-radius:4pt;padding:6pt 9pt;margin-top:3pt;">{icon("lightbulb", GOLD, 12)} <b style="color:#9C7C2C">Pour bien commencer :</b> {esc(t["tip"])}</div>
+    <div style="background:#FBF0EB;border-left:3pt solid #{GOLD};border-radius:4pt;padding:6pt 9pt;margin-top:3pt;">{icon("lightbulb", GOLD, 12)} <b style="color:#A35F52">Pour bien commencer :</b> {esc(t["tip"])}</div>
   </div></div>''')
 
 # ---------------------------------------------------------------- Partie 2
@@ -95,16 +97,16 @@ B.append(P("Chaque jour, consacrez <strong>10 à 15 minutes</strong> à une tâc
 B.append(table(["Jour", "Thème", "Fait", "Mon ressenti (1 à 5)"], [[f"<b>J{c['day']}</b>", esc(c["title"]), "☐", ""] for c in CHALLENGE], ["10%", "50%", "10%", "30%"]))
 for c in CHALLENGE:
     if c["day"] in (2, 5): B.append(br)
-    B.append(f'''<div class="avoid" style="border:1pt solid #DCE2EB;border-radius:9pt;overflow:hidden;margin:10pt 0;">
+    B.append(f'''<div class="avoid" style="border:1pt solid #E6DBCF;border-radius:9pt;overflow:hidden;margin:10pt 0;">
   <div style="background:#{NAVY};color:#fff;padding:8pt 13pt;display:flex;align-items:center;gap:11pt;">
    <div style="font-family:Montserrat;font-weight:800;font-size:20pt;color:#{GOLD};line-height:1;">J{c["day"]}</div>
-   <div><div style="font-family:Montserrat;font-weight:700;font-size:12pt;">{esc(c["title"])}</div><div style="color:#C9D3E6;font-size:8.6pt;">Objectif : {esc(c["obj"])}</div></div></div>
+   <div><div style="font-family:Montserrat;font-weight:700;font-size:12pt;">{esc(c["title"])}</div><div style="color:#EADDD0;font-size:8.6pt;">Objectif : {esc(c["obj"])}</div></div></div>
   <div style="padding:8pt 13pt;font-size:8.8pt;">
    <p><b>Votre tâche :</b> {esc(c["task"])}</p>
    <p><b>Outil suggéré :</b> {esc(c["tool"])}</p>
    {prompt(c["prompt"], "Le prompt du jour")}
    <div class="grid g2" style="margin:0;gap:10pt;"><div><b style="color:#{TEAL}">Résultat à obtenir :</b> {esc(c["result"])}</div>
-   <div><b style="color:#9C7C2C">Ma réflexion :</b> {esc(c["reflect"])}<div class="write"></div></div></div></div></div>''')
+   <div><b style="color:#A35F52">Ma réflexion :</b> {esc(c["reflect"])}<div class="write"></div></div></div></div></div>''')
 # ---------------------------------------------------------------- Partie 6
 B.append(br + part_header(6, "Ma boîte à idées IA", "Identifiez les tâches de votre quotidien que l'IA peut transformer.", "lightbulb"))
 B.append(P("Prenez 10 minutes au calme. Pour chaque catégorie, notez deux ou trois tâches concrètes de votre travail."))
@@ -128,8 +130,8 @@ B.append(P(f"Les informations sur les outils (fonctionnalités, offres, tarifs) 
 B.append(table(["Outil", "Site officiel"], [[esc(t["name"]), f'<a href="{t["url"]}" style="color:#{NAVY}">{esc(t["url"])}</a>'] for t in TOOLS], ["35%", "65%"]))
 B.append(P('<span class="small">Les noms de produits cités appartiennent à leurs propriétaires respectifs. Ce kit est un document pédagogique indépendant, sans lien commercial avec les éditeurs mentionnés.</span>'))
 
-def body(toc): return '<h2 class="first">Sommaire</h2>' + toc + br + "".join(B)
+def body(toc): return toc + "".join(B) + back_cover()
 cov = cover("Bonus · Kit pratique", 'Le Kit IA <span style="color:#' + GOLD + '">du professionnel moderne</span>',
             "Outils, prompts, méthodes et défis pratiques pour transformer votre quotidien professionnel.",
             [("briefcase", "18 outils sélectionnés et vérifiés"), ("message-square", "25 prompts prêts à l'emploi"), ("compass", "Le prompt universel PILOTE"), ("flag", "Le défi IA de 7 jours")], ic="briefcase")
-build(doc, cov, body, os.path.join(HERE, "..", "03_Bonus", "Kit_IA_Professionnel.pdf"), "KIT IA DU PROFESSIONNEL MODERNE")
+build(doc, cov, body, os.path.join(HERE, "..", "03_Bonus", "Kit_IA_Professionnel.pdf"), "KIT IA DU PROFESSIONNEL MODERNE", strip=1)

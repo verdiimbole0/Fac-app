@@ -24,7 +24,7 @@ B.append(table(["Repère", "Signification"], [
     [f'{icon("triangle-alert", RED, 13)} Erreur à éviter', "Le piège le plus fréquent sur ce point."],
     [f'{icon("lightbulb", GOLD, 13)} Conseil du formateur', "Une astuce issue de l'expérience terrain."],
     [f'{icon("notebook-pen", TEAL, 13)} À vous de jouer', "Un exercice court à faire seul ou en équipe."],
-    ['<span style="background:#0E2449;color:#fff;padding:1pt 5pt;border-radius:3pt;font-size:8pt;">PROMPT</span>', "Un prompt à copier-coller ; les éléments entre [CROCHETS] sont à remplacer."]], ["32%", "68%"]))
+    ['<span style="background:#0A2C5C;color:#fff;padding:1pt 5pt;border-radius:3pt;font-size:8pt;">PROMPT</span>', "Un prompt à copier-coller ; les éléments entre [CROCHETS] sont à remplacer."]], ["32%", "68%"]))
 B.append(br)
 
 B.append(section_title(doc, "Présentation de la formation", kicker="Le cadre"))
@@ -169,7 +169,7 @@ B.append('<h3><span class="num">2.3</span>Trois situations Avant / Après</h3>')
 for ba in BEFORE_AFTER:
     B.append(f'<div class="avoid"><h4>{esc(ba["title"])}</h4><div class="grid g2" style="margin:4pt 0;">'
              f'<div class="card" style="border-top:3pt solid #{RED}"><div class="kicker" style="color:#{RED}">Avant</div>{UL([esc(x) for x in ba["before"]])}</div>'
-             f'<div class="card" style="border-top:3pt solid #{TEAL};background:#E6F4F2"><div class="kicker" style="color:#{TEAL}">Après, avec l\'IA</div>{UL([esc(x) for x in ba["after"]])}</div></div>'
+             f'<div class="card" style="border-top:3pt solid #{TEAL};background:#E9EFF8"><div class="kicker" style="color:#{TEAL}">Après, avec l\'IA</div>{UL([esc(x) for x in ba["after"]])}</div></div>'
              f'{prompt(ba["prompt"], "Le prompt utilisé")}</div>')
 B.append(P('<span class="small">* Durées purement illustratives : le gain réel varie selon la personne, la tâche et la qualité des données fournies. Il n\'existe pas de gain de temps « universel ».</span>'))
 B.append('<h3><span class="num">2.4</span>La règle d\'or : l\'IA prépare, l\'humain décide</h3>')
@@ -189,7 +189,7 @@ B.append('<h3 style="margin-top:0"><span class="num">3.1</span>Qu\'est-ce qu\'un
 B.append(P("Un <strong>prompt</strong> est l'instruction, la question ou la demande que vous adressez à une IA. Le <strong>Prompt Engineering</strong> est simplement l'art de formuler ces demandes de manière claire et structurée pour obtenir des réponses utiles. Le mot impressionne ; la pratique est accessible à tous.",
  "Rappelez-vous le chapitre 1 : votre prompt est le début du texte que l'IA va prolonger. Une demande vague laisse à l'IA un immense champ de suites « plausibles » : elle choisit alors une réponse moyenne, générique. Une demande précise réduit ce champ et oriente la réponse vers ce dont <strong>vous</strong> avez besoin."))
 B.append('<div class="grid g2"><div class="card"><div class="kicker" style="color:#' + NAVY + '">Prompt A</div><p style="font-weight:600;color:#' + NAVY + ';">« Fais-moi un résumé de ce rapport. »</p></div>'
-         '<div class="card" style="background:#E6F4F2"><div class="kicker" style="color:#' + TEAL + '">Prompt B</div><p style="font-weight:600;color:#' + NAVY + ';">« Résume ce rapport de 12 pages en 5 puces pour mon directeur, qui doit décider vendredi s\'il valide le budget. Mets en avant les coûts et les risques. »</p></div></div>')
+         '<div class="card" style="background:#E9EFF8"><div class="kicker" style="color:#' + TEAL + '">Prompt B</div><p style="font-weight:600;color:#' + NAVY + ';">« Résume ce rapport de 12 pages en 5 puces pour mon directeur, qui doit décider vendredi s\'il valide le budget. Mets en avant les coûts et les risques. »</p></div></div>')
 B.append(P("Le prompt B précise <strong>pour qui</strong> (le directeur), <strong>pour quoi</strong> (décider du budget), <strong>sous quelle forme</strong> (5 puces) et <strong>avec quelles priorités</strong> (coûts, risques). Il donnera systématiquement un meilleur résultat."))
 B.append('<h3><span class="num">3.2</span>Les 4 erreurs les plus fréquentes</h3>')
 B.append(table(["Erreur", "Exemple", "Ce que l'IA ne sait pas", "Correction"], [
@@ -257,7 +257,7 @@ B.append(chapter_opener(doc, ch, 12, ["Le scénario : Nova Distribution", "La d�
 B.append('<h3 style="margin-top:0"><span class="num">4.1</span>Le scénario</h3>')
 B.append(P("<strong>Nova Distribution</strong> est une PME (fictive) de 60 salariés. Vous sortez d'une réunion de lancement d'un nouveau logiciel de facturation, avec quatre participants : Sarah (directrice administrative et financière), Karim (informatique), Julie (responsable du service client) et Marc (commercial). "
            "Vous devez diffuser aujourd'hui un compte rendu, les décisions prises, un plan d'action et un email de suivi. Voici vos notes, telles que vous les avez prises :"))
-B.append(f'<div class="answer" style="background:#FFFDF6;border-color:#E8DDBE;"><span class="pl" style="color:#9C7C2C">Vos notes brutes</span>{esc(NOTES_BRUTES)}</div>')
+B.append(f'<div class="answer" style="background:#FFFAF5;border-color:#EAD7C4;"><span class="pl" style="color:#A35F52">Vos notes brutes</span>{esc(NOTES_BRUTES)}</div>')
 B.append(box("key", P("Ces notes ne contiennent aucune donnée sensible (pas de données personnelles de clients, pas de chiffres confidentiels) : elles peuvent être utilisées dans un assistant IA. Dans votre entreprise, appliquez toujours le feu tricolore du chapitre 5 avant de coller un contenu.")))
 B.append('<h3><span class="num">4.2</span>La démarche en 8 étapes</h3>')
 B.append(table(["", "Étape", "Ce que vous faites"], [[str(i + 1), f"<b>{esc(t)}</b>", esc(d)] for i, (t, d, ic) in enumerate(WORKFLOW4)], ["6%", "24%", "70%"]))
@@ -325,7 +325,7 @@ B.append(box("ex", P("Le RGPD encadre l'utilisation des données personnelles, y
 B.append(doc.mark("La règle Vrai ? Juste ? Signable ?", 2) + '<h3><span class="num">5.4</span>La règle à retenir : Vrai ? Juste ? Signable ?</h3>')
 B.append(P("Avant d'utiliser une réponse de l'IA, posez-vous trois questions :"))
 B.append('<div class="grid g3">' + "".join(
-    f'<div class="card" style="border-top:4pt solid #{c}"><div style="font-family:Montserrat;font-weight:800;font-size:15pt;color:#{c if c != GOLD else "9C7C2C"}">{esc(t)}</div><p style="font-weight:600;margin:3pt 0 5pt 0;">{esc(sub)}</p>{UL([esc(x) for x in lst])}</div>'
+    f'<div class="card" style="border-top:4pt solid #{c}"><div style="font-family:Montserrat;font-weight:800;font-size:15pt;color:#{c if c != GOLD else "A35F52"}">{esc(t)}</div><p style="font-weight:600;margin:3pt 0 5pt 0;">{esc(sub)}</p>{UL([esc(x) for x in lst])}</div>'
     for (t, sub, lst, ic), c in zip(VJS, [NAVY, TEAL, GOLD])) + '</div>')
 B.append(box("key", P("<strong>Vrai</strong> = les faits. <strong>Juste</strong> = le contexte. <strong>Signable</strong> = l'engagement. Dans l'atelier du chapitre 4, l'erreur sur Marc était un problème de « Juste » : l'information était plausible, mais ne correspondait pas à la réalité de la réunion.")))
 B.append('<h3><span class="num">5.5</span>Bonnes pratiques en entreprise</h3>')
@@ -344,7 +344,7 @@ picks = []
 for g, ic, items in PROMPT_GROUPS:
     for it in items[:2]: picks.append((g, it))
 for g, it in picks[:12]:
-    B.append(f'<div class="avoid"><h4>{esc(it["name"])} <span class="chip" style="background:#E6F4F2;color:#{TEAL}">{esc(g)}</span></h4>'
+    B.append(f'<div class="avoid"><h4>{esc(it["name"])} <span class="chip" style="background:#E9EFF8;color:#{TEAL}">{esc(g)}</span></h4>'
              f'<p class="small" style="margin:0 0 2pt 0;"><b>Quand l\'utiliser :</b> {esc(it["when"])}</p>{prompt(it["prompt"], "Prompt")}</div>')
 
 B.append(br + section_title(doc, "Les bonnes pratiques", first=True, kicker="Synthèse"))
@@ -394,11 +394,11 @@ B.append(P("Il y a une heure, l'intelligence artificielle était peut-être pour
  "La compétence en IA ne s'acquiert pas en lisant, mais en pratiquant. Choisissez une tâche, ouvrez un assistant, écrivez votre premier prompt PILOTE. Demain."))
 B.append(f'<div style="margin-top:14pt;background:#{NAVY};border-radius:8pt;padding:16pt 18pt;color:#fff;text-align:center;">'
          f'<div style="font-family:Montserrat;font-weight:800;font-size:17pt;">Vous êtes désormais le PILOTE.</div>'
-         f'<div style="color:#C9D3E6;margin-top:4pt;">L\'IA est un copilote formidable, à condition de savoir où vous allez.</div></div>')
+         f'<div style="color:#EADDD0;margin-top:4pt;">L\'IA est un copilote formidable, à condition de savoir où vous allez.</div></div>')
 
 def body(toc):
     return (section_title(doc, "Sommaire", first=True).replace(doc.toc[-1][0], "") if False else
-            '<h2 class="first">Sommaire</h2>' + toc + br + "".join(B))
+            toc + "".join(B) + back_cover())
 
 cov = cover("Syllabus · Guide pédagogique complet", 'IA &amp; Prompt Engineering <span style="color:#' + GOLD + '">appliqués aux entreprises</span>',
             SUBTITLE, [("book-open", "Le cours détaillé des 5 chapitres"), ("circle-check", "5 quiz et leurs corrigés expliqués"), ("compass", "La méthode PILOTE et l'atelier complet"),
