@@ -151,25 +151,35 @@ def tome_ligne():
     return f"TOME {TOME['n']} · {TOME['theme'].upper()}"
 
 
-FLECHE = ('<svg class="fleche" viewBox="0 0 120 50" xmlns="http://www.w3.org/2000/svg">'
-          '<path d="M4 46 C 34 42, 66 32, 104 10" stroke="#C4161C" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
-          '<path d="M95 9.5 L 106 8.6 L 101.5 18.6" stroke="#C4161C" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+NAVY, TEAL = '#14325E', '#17988A'
+TITRE_MODELE = 'Ne sois plus<br/>jamais<br/>le candidat<br/>qui échoue'
+
+
+def histogramme():
+    """Histogramme ascendant et flèche, repris du modèle de couverture fourni par l'auteur."""
+    hs = [10, 14, 20, 26, 34, 44, 56]
+    cols = ['#D3ECF3', '#C2E4EE', '#ABDAE7', '#93CFDF', '#78C2D5', '#5EB4CB', '#48A7C2']
+    bars = ''.join(f'<rect x="{6 + i * 15}" y="{70 - h}" width="10" height="{h}" rx="1" fill="{cols[i]}"/>' for i, h in enumerate(hs))
+    return ('<svg class="histo" viewBox="0 0 120 72" xmlns="http://www.w3.org/2000/svg">'
+            + bars +
+            '<path d="M2 50 C 30 44, 62 30, 104 6" stroke="#5FA8D3" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
+            '<path d="M96 5.4 L 106 5 L 101.6 13.8" stroke="#5FA8D3" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
 def couverture():
     if TOME['n'] == 1:
-        badge = '<div class="badge"><div class="g">+9</div><div class="m">BONUS</div><div class="p">KIT DU CANDIDAT<br/>CV · EXCEL · IA</div></div>'
+        badge = '<div class="badge"><div class="g">+9</div><div class="m">BONUS</div><div class="p">KIT DU CANDIDAT</div></div>'
     else:
-        badge = '<div class="badge"><div class="g">+130</div><div class="m">QUESTIONS</div><div class="p">DE TESTS<br/>2 EXAMENS BLANCS</div></div>'
-    return (f'<div class="couverture"><div class="cercle c1"></div>'
-            '<img class="bureau" src="textures/couverture_bureau.png" alt=""/>'
-            f'{FORME}{FLECHE}'
+        badge = '<div class="badge"><div class="g">+130</div><div class="m">QUESTIONS</div><div class="p">DE TESTS CORRIGÉES</div></div>'
+    return ('<div class="couverture modele"><div class="rond r1"></div><div class="rond r2"></div><div class="rond r3"></div>'
+            f'<div class="tome"><span>TOME</span>{TOME["n"]}</div>'
             '<div class="bandeau">LE GUIDE DU CANDIDAT EN FINANCE</div>'
-            f'<div class="tomenum"><span>TOME</span>{TOME["n"]}</div>'
-            f'<div class="titre">{TITRE}</div>{TRAIT}<div class="sous">{SOUS[:-1]}</div>'
-            f'<div class="tomeligne">{tome_ligne()}</div>{badge}'
-            '<div class="domaines">FINANCE · BANQUE · AUDIT · ASSURANCE · CONSEIL</div>'
-            '<div class="auteur">COLLECTION DUNAMIS</div></div>')
+            f'<div class="titre">{TITRE_MODELE}</div><div class="filet"></div>'
+            f'<div class="sous">{SOUS[:-1]}</div>'
+            f'<div class="tomeligne">{tome_ligne()}</div>'
+            '<img class="bureau" src="textures/couverture_bureau_couleur.png" alt=""/>'
+            f'{histogramme()}{badge}'
+            '<div class="pied"><div class="a">COLLECTION DUNAMIS</div><div class="d">FINANCE · BANQUE · AUDIT · ASSURANCE · CONSEIL</div></div></div>')
 
 
 FIN_Q = ('<div class="encart"><strong>Rejoins la démarche DUNAMIS :</strong> prépare-toi comme un professionnel avant même de le devenir. '
@@ -181,7 +191,7 @@ def quatrieme():
     if TOME['n'] == 2:
         return ('<div class="couverture quatrieme"><div class="panneau">'
                 "<h2>Les calculs ne s'improvisent pas.<br/><span>Ils s'entraînent.</span></h2>"
-                + TRAIT.replace('class="trait" ', '') +
+                + '<div class="filet"></div>' +
                 "<p>Le jour du test, le recruteur ne te demande pas de réciter une définition. Il te demande :</p><ul>"
                 "<li>de calculer une TVA, une marge ou un taux de change en quelques secondes ;</li>"
                 "<li>de construire un tableau d'amortissement d'emprunt ;</li>"
@@ -197,7 +207,7 @@ def quatrieme():
                 + FIN_Q.format('TOME 2'))
     return ('<div class="couverture quatrieme"><div class="panneau">'
             '<h2>Tu as le diplôme.<br/><span>Il te manque la méthode.</span></h2>'
-            + TRAIT.replace('class="trait" ', '') +
+            + '<div class="filet"></div>' +
             "<p>Tu te reconnais peut-être dans l'une de ces situations :</p><ul>"
             "<li>tu possèdes un diplôme, mais tu ne sais pas comment convaincre un recruteur ;</li>"
             "<li>tu envoies des CV, mais tu obtiens peu de retours ;</li>"
