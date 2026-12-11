@@ -100,41 +100,41 @@ figcaption { font-family: Oswald, sans-serif; font-size: 8.4pt; color: #3A3A3A; 
 /* Couverture et quatrième */
 .couverture { page: couverture; width: 210mm; height: 297mm; position: relative; overflow: hidden; break-after: page; background: url(textures/papier_couverture.jpg); background-size: 210mm 297mm; }
 
-.quatrieme { background: linear-gradient(160deg, #1C4478 0%, #14325E 55%, #0F2748 100%); }
-.quatrieme .panneau { position: absolute; top: 16mm; left: 16mm; right: 16mm; height: 232mm; background: linear-gradient(180deg, #FFFFFF 0%, #EEF5FA 100%); padding: 11mm 12mm; box-sizing: border-box; border-radius: 6mm; }
-.quatrieme .panneau h2 { font-family: Montserrat; font-weight: 800; font-size: 19pt; line-height: 1.12; text-transform: uppercase; margin: 0 0 3mm 0; color: #14325E; }
+.quatrieme { background: linear-gradient(160deg, #D42A2F 0%, #C4161C 55%, #8E1014 100%); }
+.quatrieme .panneau { position: absolute; top: 16mm; left: 16mm; right: 16mm; height: 232mm; background: linear-gradient(180deg, #FFFFFF 0%, #FBF1F0 100%); padding: 11mm 12mm; box-sizing: border-box; border-radius: 6mm; }
+.quatrieme .panneau h2 { font-family: Montserrat; font-weight: 800; font-size: 19pt; line-height: 1.12; text-transform: uppercase; margin: 0 0 3mm 0; color: #C4161C; }
 .quatrieme .panneau h2 span { color: #17988A; }
 .quatrieme .filet { width: 30mm; height: 1.4mm; background: #17988A; border-radius: 1mm; margin: 0 0 5mm 0; }
-.quatrieme .panneau p, .quatrieme .panneau li { font-family: 'Source Serif 4'; font-size: 10.6pt; line-height: 1.42; text-align: justify; color: #1B2A3A; }
+.quatrieme .panneau p, .quatrieme .panneau li { font-family: 'Source Serif 4'; font-size: 10.6pt; line-height: 1.42; text-align: justify; color: #1B1B1B; }
 .quatrieme .panneau ul { padding-left: 5mm; margin-bottom: 3mm; }
 .quatrieme .panneau li { margin-bottom: .8mm; }
 .quatrieme .panneau li::marker { color: #17988A; }
-.quatrieme .panneau strong { color: #14325E; }
-.quatrieme .encart { border-left: 4pt solid #17988A; background: #fff; padding: 3mm 5mm; margin-top: 3mm; border-radius: 0 8px 8px 0; font-family: 'Source Serif 4'; font-size: 10.4pt; box-shadow: 0 .6mm 2mm rgba(20, 50, 94, .12); }
+.quatrieme .panneau strong { color: #8E1014; }
+.quatrieme .encart { border-left: 4pt solid #17988A; background: #fff; padding: 3mm 5mm; margin-top: 3mm; border-radius: 0 8px 8px 0; font-family: 'Source Serif 4'; font-size: 10.4pt; box-shadow: 0 .6mm 2mm rgba(142, 16, 20, .14); }
 .quatrieme .bas { position: absolute; bottom: 17mm; left: 16mm; right: 16mm; text-align: center; color: #fff; }
 .quatrieme .bas .a { font-family: Montserrat; font-weight: 800; font-size: 15pt; letter-spacing: 3pt; }
 .quatrieme .bas .d { font-family: Montserrat; font-weight: 600; font-size: 8.4pt; letter-spacing: 2.2pt; margin-top: 2mm; color: #9FD8CF; }
 
 /* Couverture au design du modèle fourni par l'auteur */
-.couverture.modele { background: linear-gradient(180deg, #FFFFFF 0%, #F3F8FB 60%, #EAF2F7 100%); }
+.couverture.modele { background: linear-gradient(180deg, #FFFFFF 0%, #FCF6F5 60%, #F8ECEA 100%); }
 .modele .rond { position: absolute; border-radius: 50%; }
 .modele .r1 { width: 74mm; height: 74mm; right: -20mm; top: -18mm; background: #D7EFE8; }
-.modele .r2 { width: 92mm; height: 92mm; left: -48mm; top: 150mm; background: #E2EEF5; }
-.modele .r3 { width: 40mm; height: 40mm; right: 30mm; top: 4mm; background: #EAF3F7; }
-.modele .tome { position: absolute; right: 9mm; top: 9mm; width: 36mm; text-align: center; font-family: Montserrat; font-weight: 800; font-size: 50pt; line-height: .95; color: #14325E; }
+.modele .r2 { width: 92mm; height: 92mm; left: -48mm; top: 150mm; background: #F6E3E1; }
+.modele .r3 { width: 40mm; height: 40mm; right: 30mm; top: 4mm; background: #FAEDEB; }
+.modele .tome { position: absolute; right: 9mm; top: 9mm; width: 36mm; text-align: center; font-family: Montserrat; font-weight: 800; font-size: 50pt; line-height: .95; color: #C4161C; }
 .modele .tome span { display: block; font-size: 10pt; letter-spacing: 3.5pt; font-weight: 700; color: #17988A; margin-bottom: 1mm; }
 .modele .bandeau { position: absolute; left: 18mm; top: 20mm; font-family: Montserrat; font-weight: 700; font-size: 9pt; letter-spacing: 2.6pt; color: #17988A; }
-.modele .titre { position: absolute; text-align: left; left: 17mm; top: 50mm; width: 180mm; font-family: Montserrat; font-weight: 800; font-size: 56pt; line-height: 1.02; color: #14325E; text-transform: uppercase; hyphens: none; letter-spacing: -.3pt; }
+.modele .titre { position: absolute; text-align: left; left: 17mm; top: 50mm; width: 180mm; font-family: Montserrat; font-weight: 800; font-size: 56pt; line-height: 1.02; color: #C4161C; text-transform: uppercase; hyphens: none; letter-spacing: -.3pt; }
 .modele .filet { position: absolute; left: 18mm; top: 137mm; width: 40mm; height: 1.4mm; background: #17988A; border-radius: 1mm; }
-.modele .sous { position: absolute; text-align: left; left: 18mm; top: 143mm; width: 150mm; font-family: Montserrat; font-weight: 500; font-size: 14pt; line-height: 1.38; color: #14325E; hyphens: none; }
+.modele .sous { position: absolute; text-align: left; left: 18mm; top: 143mm; width: 150mm; font-family: Montserrat; font-weight: 500; font-size: 14pt; line-height: 1.38; color: #C4161C; hyphens: none; }
 .modele .tomeligne { position: absolute; text-align: left; left: 18mm; top: 170mm; font-family: Montserrat; font-weight: 700; font-size: 10pt; letter-spacing: 1.4pt; color: #17988A; }
 .modele .bureau { position: absolute; left: 0; top: 196mm; width: 210mm; }
 .modele svg.histo { position: absolute; left: 22mm; top: 178mm; width: 92mm; }
 .modele .badge { position: absolute; right: 16mm; top: 178mm; width: 38mm; height: 38mm; border-radius: 50%; background: rgba(255, 255, 255, .92); border: 2.2pt solid #17988A; text-align: center; box-sizing: border-box; padding-top: 7mm; }
-.modele .badge .g { font-family: Montserrat; font-weight: 800; font-size: 21pt; line-height: 1; color: #14325E; }
+.modele .badge .g { font-family: Montserrat; font-weight: 800; font-size: 21pt; line-height: 1; color: #C4161C; }
 .modele .badge .m { font-family: Montserrat; font-weight: 800; font-size: 9pt; letter-spacing: .6pt; color: #17988A; margin-top: 1.2mm; }
 .modele .badge .p { font-family: Montserrat; font-weight: 700; font-size: 6.6pt; letter-spacing: .3pt; color: #17988A; margin-top: .4mm; }
-.modele .pied { position: absolute; left: 0; right: 0; bottom: 0; height: 18mm; background: #14325E; text-align: center; color: #fff; padding-top: 3.6mm; box-sizing: border-box; }
+.modele .pied { position: absolute; left: 0; right: 0; bottom: 0; height: 18mm; background: #A31218; text-align: center; color: #fff; padding-top: 3.6mm; box-sizing: border-box; }
 .modele .pied .a { font-family: Montserrat; font-weight: 800; font-size: 12pt; letter-spacing: 3.4pt; }
 .modele .pied .d { font-family: Montserrat; font-weight: 600; font-size: 7.4pt; letter-spacing: 2pt; margin-top: 1mm; color: #9FD8CF; }
 

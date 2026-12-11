@@ -151,19 +151,19 @@ def tome_ligne():
     return f"TOME {TOME['n']} · {TOME['theme'].upper()}"
 
 
-NAVY, TEAL = '#14325E', '#17988A'
+ROUGE, TEAL = '#C4161C', '#17988A'
 TITRE_MODELE = 'Ne sois plus<br/>jamais<br/>le candidat<br/>qui échoue'
 
 
 def histogramme():
     """Histogramme ascendant et flèche, repris du modèle de couverture fourni par l'auteur."""
     hs = [10, 14, 20, 26, 34, 44, 56]
-    cols = ['#D3ECF3', '#C2E4EE', '#ABDAE7', '#93CFDF', '#78C2D5', '#5EB4CB', '#48A7C2']
+    cols = ['#F6D5D3', '#F0BCB9', '#E9A09C', '#E0827D', '#D5625C', '#CC3E38', '#C4161C']
     bars = ''.join(f'<rect x="{6 + i * 15}" y="{70 - h}" width="10" height="{h}" rx="1" fill="{cols[i]}"/>' for i, h in enumerate(hs))
     return ('<svg class="histo" viewBox="0 0 120 72" xmlns="http://www.w3.org/2000/svg">'
             + bars +
-            '<path d="M2 50 C 30 44, 62 30, 104 6" stroke="#5FA8D3" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
-            '<path d="M96 5.4 L 106 5 L 101.6 13.8" stroke="#5FA8D3" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+            '<path d="M2 50 C 30 44, 62 30, 104 6" stroke="#C4161C" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
+            '<path d="M96 5.4 L 106 5 L 101.6 13.8" stroke="#C4161C" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
 def couverture():
