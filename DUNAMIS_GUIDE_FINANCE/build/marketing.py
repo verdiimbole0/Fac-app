@@ -143,19 +143,21 @@ def decor(w, h, horizon=0.62, plantes=True, intensite=0.85):
     return '\n'.join(out)
 
 
-def livre(img, x, y, w, ry=24, rx=3, rz=0, dos='gauche', epaisseur=None, tome=1, ombre=True, z=1, sol=True):
+def livre(img, x, y, w, ry=24, rx=3, rz=0, dos='gauche', epaisseur=None, tome=1, ombre=True, z=1, sol=True, clair=False):
     """Livre debout en 3D. dos='gauche' montre le dos (couverture), 'droite' (quatrième)."""
     h = w * RATIO
     d = epaisseur or max(10, w * 0.075)
     fs = d * 0.40
     lib = f'{TITRE_COURT} · TOME {tome}'
+    st = (f'background:linear-gradient(180deg,#FFFFFF 0,#F6EEED 86%,#A31218 86%,#8E1014 100%);' if clair else '')
+    sc = f'color:{ROUGE};' if clair else ''
     if dos == 'gauche':
-        cote = (f'<div class="face dos" style="width:{d}px;height:{h}px;left:{(w-d)/2}px;transform:rotateY(-90deg) translateZ({w/2}px)">'
-                f'<span style="font-size:{fs}px">{lib}</span></div>')
+        cote = (f'<div class="face dos" style="{st}width:{d}px;height:{h}px;left:{(w-d)/2}px;transform:rotateY(-90deg) translateZ({w/2}px)">'
+                f'<span style="{sc}font-size:{fs}px">{lib}</span></div>')
         autre = (f'<div class="face tranche" style="width:{d}px;height:{h}px;left:{(w-d)/2}px;transform:rotateY(90deg) translateZ({w/2}px)"></div>')
     else:
-        cote = (f'<div class="face dos droite" style="width:{d}px;height:{h}px;left:{(w-d)/2}px;transform:rotateY(90deg) translateZ({w/2}px)">'
-                f'<span style="font-size:{fs}px">{lib}</span></div>')
+        cote = (f'<div class="face dos droite" style="{st}width:{d}px;height:{h}px;left:{(w-d)/2}px;transform:rotateY(90deg) translateZ({w/2}px)">'
+                f'<span style="{sc}font-size:{fs}px">{lib}</span></div>')
         autre = (f'<div class="face tranche" style="width:{d}px;height:{h}px;left:{(w-d)/2}px;transform:rotateY(-90deg) translateZ({w/2}px)"></div>')
     haut = f'<div class="face haut" style="width:{w}px;height:{d}px;top:{(h-d)/2}px;transform:rotateX(90deg) translateZ({h/2}px)"></div>'
     face = f'<div class="face avant" style="transform:translateZ({d/2}px)"><img src="{img}"/></div>'
@@ -492,6 +494,48 @@ def tt_carrousel():
     return sorties
 
 
+# ---------------------------------------------------------------- affiches du modèle
+def decor_modele(W, H):
+    """Décor du modèle fourni : pièce blanche lumineuse, plantes floues, plateau blanc."""
+    hz = int(H * 0.745)
+    c = [f'<div class="scene" style="background:linear-gradient(180deg,#FBFBFA 0,#F3F4F2 55%,#ECEDEA 74%)"></div>']
+    c.append(f'<div class="abs" style="left:{W*0.62}px;top:{-H*0.04}px;width:{W*0.40}px;height:{H*0.62}px;background:rgba(255,255,255,.95);filter:blur({W*0.05}px)"></div>')
+    c.append(f'<div class="abs" style="left:{W*0.06}px;top:{H*0.06}px;width:{W*0.22}px;height:{H*0.34}px;background:rgba(255,255,255,.8);filter:blur({W*0.04}px)"></div>')
+    # étagère floue à gauche, avec sa plante
+    c.append(f'<div class="abs" style="left:{-W*0.05}px;top:{H*0.505}px;width:{W*0.30}px;height:{H*0.045}px;background:#E4E0DA;border-radius:4px;filter:blur({W*0.008}px)"></div>')
+    sc = H * 0.25 / 300
+    c.append(feuillage(-W * 0.035, H * 0.51 - 340 * sc, sc, W * 0.011))
+    # meuble flou à droite, livres et petite plante
+    c.append(f'<div class="abs" style="left:{W*0.80}px;top:{H*0.62}px;width:{W*0.30}px;height:{H*0.14}px;background:#E9E4DC;border-radius:6px;filter:blur({W*0.010}px)"></div>')
+    c.append(f'<div class="abs" style="left:{W*0.86}px;top:{H*0.585}px;width:{W*0.16}px;height:{H*0.04}px;background:#D9D2C8;border-radius:3px;filter:blur({W*0.008}px)"></div>')
+    sc2 = H * 0.17 / 300
+    c.append(feuillage(W * 0.80, H * 0.625 - 340 * sc2, sc2, W * 0.012, teinte=2))
+    # plateau de bureau blanc
+    c.append(f'<div class="abs" style="left:0;right:0;top:{hz}px;bottom:0;background:linear-gradient(180deg,#E3E3E0 0,#F7F7F6 4%,#FFFFFF 45%,#F1F1EF 100%)"></div>')
+    c.append(f'<div class="abs" style="left:0;right:0;top:{hz-5}px;height:10px;background:rgba(255,255,255,.75);filter:blur(4px)"></div>')
+    return '\n'.join(c)
+
+
+def _affiche(nom, livres):
+    W, H = 540, 675  # 1080 x 1350 à l'échelle 2, comme le modèle
+    return (nom, W, H, page(W, H, decor_modele(W, H) + '\n'.join(livres)), 2)
+
+
+def affiches_modele():
+    w = 380
+    x, y = 96, 58
+    out = []
+    for n in (1, 2):
+        out.append(_affiche(f'Affiche_Tome{n}_Couverture_1080x1350',
+                            [livre(f'recto{n}.png', x, y, w, ry=20, rx=2, epaisseur=w*0.06, tome=n, clair=True, z=3)]))
+        out.append(_affiche(f'Affiche_Tome{n}_Quatrieme_1080x1350',
+                            [livre(f'verso{n}.png', 540 - x - w, y, w, ry=-20, rx=2, dos='droite', epaisseur=w*0.06, tome=n, clair=True, z=3)]))
+    out.append(_affiche('Affiche_Tomes_1_et_2_1080x1350',
+                        [livre('recto2.png', 170, 30, 330, ry=17, rx=2, epaisseur=330*0.05, tome=2, clair=True, z=2),
+                         livre('recto1.png', 52, 88, 350, ry=17, rx=2, epaisseur=350*0.05, tome=1, clair=True, z=4)]))
+    return out
+
+
 # ---------------------------------------------------------------- programme
 def tous():
     vb = os.path.join(SORTIE, '01_VIGNETTE_ET_BANNIERE')
@@ -502,6 +546,8 @@ def tous():
         t.append(v + (fb, 'jpg'))
     for v in [tt_pov(), tt_calcul(), tt_kit()] + tt_carrousel():
         t.append(v + (tt, 'jpg'))
+    for v in affiches_modele():
+        t.append(v + (os.path.join(SORTIE, '03_AFFICHES_MODELE'), 'jpg'))
     return t
 
 

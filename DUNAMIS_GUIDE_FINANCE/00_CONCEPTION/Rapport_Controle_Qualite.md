@@ -131,3 +131,5 @@ Contrôles effectués :
 | Longueur des textes Meta (titre 40, description 30, cartes de carrousel 20 et 18) et TikTok (100) | Conformes |
 
 Anomalies trouvées et corrigées pendant l'audit : titre de FB_01 qui chevauchait le sous-titre, liste de FB_03, TT_02 et de la carte 4 du carrousel qui passait sous les livres, sur-titre de la bannière qui dépassait de son cadre, kit coupé en bas de la bannière et de FB_02, titres des documents du kit masqués par l'empilement, descriptions de cartes de carrousel trop longues, cases à cocher et bouton d'achat mal rendus dans la page HTML.
+
+Ajout : `03_MARKETING/03_AFFICHES_MODELE/`, cinq affiches 1080 x 1350 reprenant à l'identique la mise en scène du modèle fourni (livre seul debout sur un bureau blanc, pièce lumineuse et plantes floues, aucun texte ajouté) : couverture et quatrième de chaque tome, puis les deux tomes ensemble. Poids : de 0,15 à 0,18 Mo.
