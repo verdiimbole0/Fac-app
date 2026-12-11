@@ -1,0 +1,63 @@
+TEXTES PUBLICITAIRES TIKTOK
+« NE SOIS PLUS JAMAIS LE CANDIDAT QUI ÉCHOUE » · Collection DUNAMIS
+Spécifications vérifiées en décembre 2026 : images 1080 x 1920 (9:16). Les textes de chaque image restent dans la zone sûre : 240 px libres en haut, 660 px en bas (pseudo, légende, son) et 120 px sur les côtés (boutons). Texte d'annonce TikTok Ads : 100 caractères maximum, sans emoji dans les annonces payantes si la plateforme les refuse.
+Les éléments entre crochets [ ] sont à compléter. Pas de faux compte à rebours, de faux avis ni de promesse d'emploi.
+
+
+==================================================
+TT_01_POV_Diplome
+Levier nudge : identification (format « POV ») et recadrage de la cause (« ce n'est pas toi, c'est la méthode »), qui lève la culpabilité et ouvre à la solution.
+==================================================
+TEXTE D'ANNONCE (100 caractères max) :
+Diplômé mais recalé aux tests ? Ce n'est pas toi le problème. C'est la méthode.
+LÉGENDE ORGANIQUE :
+POV : tu as le diplôme, tu as la théorie… et tu rates encore les tests. 😮‍💨 Ce n'est pas un problème d'intelligence, c'est un problème de préparation. 2 tomes + 9 bonus pour réussir tests et entretiens en finance. Lien dans la bio. 🔗
+HASHTAGS : #finance #entretiendembauche #recrutement #jeunediplome #comptabilite #audit #banque #emploi #rdc #afrique
+APPEL À L'ACTION : En savoir plus
+
+==================================================
+TT_02_Chronometre
+Levier nudge : projection dans le moment critique (simulation mentale) et question d'engagement.
+==================================================
+TEXTE D'ANNONCE :
+Le recruteur te tend une feuille et un chronomètre. Tu es prêt ?
+LÉGENDE ORGANIQUE :
+Calcule ce BFR. Construis ce tableau d'amortissement. Passe cette écriture. ⏱️ Le tome 2 t'entraîne sur 95 exercices corrigés et plus de 130 questions de tests chronométrées. Réponds en commentaire : tu serais prêt, oui ou non ? 👇
+HASHTAGS : #testderecrutement #finance #syscohada #comptabilite #excel #entretien #etudiant
+APPEL À L'ACTION : Acheter
+
+==================================================
+TT_03_Kit_du_Candidat
+Levier nudge : effet de dotation (le lecteur se voit déjà en possession des outils) et inventaire concret.
+==================================================
+TEXTE D'ANNONCE :
+8 CV ATS, 250 questions d'entretien, 11 fichiers Excel : ton kit est prêt.
+LÉGENDE ORGANIQUE :
+Ce qu'il y a dans le Kit du candidat 📂 8 modèles de CV compatibles ATS, 250 questions d'entretien corrigées, 11 classeurs Excel avec formules, 12 fiches de révision, 32 prompts IA, un lexique français et anglais et un programme de 90 jours. Inclus avec le pack. Lien dans la bio.
+HASHTAGS : #cv #ats #excel #entretiendembauche #finance #emploi #jeunediplome
+APPEL À L'ACTION : En savoir plus
+
+==================================================
+TT_04_Carrousel (mode photo : 6 images, dans l'ordre 1 à 6)
+Levier nudge : effet de curiosité (« la n°4 »), auto-évaluation (compter ses erreurs) et engagement en commentaire. Contenu tiré du chapitre 16 du tome 1.
+==================================================
+TEXTE D'ANNONCE :
+12 erreurs qui font échouer un bon candidat. Combien en commets-tu ?
+LÉGENDE ORGANIQUE :
+12 erreurs qui font échouer un bon candidat en entretien 👀 La n°4 est souvent définitive. Compte combien tu en commets et écris ton score en commentaire. Chacune se corrige : la méthode complète est dans le tome 1. Lien dans la bio. 🔗
+HASHTAGS : #entretiendembauche #conseilcarriere #recrutement #finance #jeunediplome #emploi #softskills
+APPEL À L'ACTION : En savoir plus
+
+
+==================================================
+SCRIPT VOIX OFF FACULTATIF (15 secondes, à poser sur TT_01 ou TT_02)
+==================================================
+0 à 3 s : « Tu as le diplôme. Tu as la théorie. Et pourtant, tu rates encore les tests ? »
+3 à 8 s : « Le jour J, le recruteur ne te demande pas de réciter. Il te demande de calculer, et de convaincre. »
+8 à 12 s : « Ce pack te prépare aux deux : 2 tomes, 95 exercices corrigés, plus de 130 questions de tests et 9 bonus. »
+12 à 15 s : « Ne sois plus jamais le candidat qui échoue. Le lien est dans la bio. »
+
+CONSEILS DE DIFFUSION
+Publie d'abord le carrousel en organique : s'il suscite des commentaires, transforme-le en annonce (Spark Ads). Réponds à chaque commentaire « score » par une correction tirée du livre : c'est la preuve la plus crédible de la valeur du contenu.
+
+Contact : dunamis578@gmail.com

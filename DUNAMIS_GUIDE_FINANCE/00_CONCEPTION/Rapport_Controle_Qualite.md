@@ -111,3 +111,23 @@ python3 build/bonus_build.py
 | Kit du candidat | Renvois vers les anciens numéros de chapitres | Classeurs Excel, fiches, programme de 90 jours, pack entretien, lexique, guide de marque personnelle et LISEZ-MOI renvoient désormais à « tome 1 » ou « tome 2 » |
 | Tirets et adresse privée | Contrôle de toutes les sources, des PDF, du ZIP et de ses DOCX et XLSX | 0 occurrence (hors notes de conception qui citent la règle elle-même) |
 | ISBN, éditeur, prix | Aucun ajout | Toujours à compléter par l'auteur |
+
+## Audit v4 · Supports marketing (décembre 2026)
+
+Livrables : `03_MARKETING/` (vignette 1600 x 1600, bannière 2106 x 780, page produit en MD, HTML et DOCX, FAQ, stratégie nudge, `Publicites_Facebook.zip` avec 9 visuels et leurs textes, `Publicites_TikTok.zip` avec 9 visuels et leurs textes). Régénération : `python3 build/marketing.py` (nécessite les PDF de `01_LIVRE_PRINCIPAL` et du kit).
+
+Contrôles effectués :
+
+| Contrôle | Résultat |
+|---|---|
+| Dimensions minimales (vignette 600 x 600, bannière 702 x 260) | Conformes : 1600 x 1600 et 2106 x 780, même rapport 2,7:1 pour la bannière |
+| Poids de chaque image inférieur à 2 Mo | Conforme : de 0,14 à 0,48 Mo |
+| Nom de l'auteur absent des visuels | Conforme |
+| Tirets cadratin et demi-cadratin | Aucun dans les textes, les DOCX, le HTML et les ZIP |
+| Adresse électronique privée, identifiant de modèle | Absents ; seul contact : dunamis578@gmail.com |
+| Chiffres cités (22 et 15 chapitres, 125 et 116 pages, 95 exercices, +130 questions, 250 questions d'entretien, 8 CV, 11 classeurs, 12 fiches, 32 prompts, 257 termes) | Tous vérifiés dans les sources et le kit |
+| Prix, avis, ventes, urgence | Aucun inventé ; prix et lien laissés entre crochets |
+| Zones sûres 9:16 (Meta 14 / 35 / 6 %, TikTok 240 / 660 / 120 px) | Textes à l'intérieur sur tous les visuels verticaux |
+| Longueur des textes Meta (titre 40, description 30, cartes de carrousel 20 et 18) et TikTok (100) | Conformes |
+
+Anomalies trouvées et corrigées pendant l'audit : titre de FB_01 qui chevauchait le sous-titre, liste de FB_03, TT_02 et de la carte 4 du carrousel qui passait sous les livres, sur-titre de la bannière qui dépassait de son cadre, kit coupé en bas de la bannière et de FB_02, titres des documents du kit masqués par l'empilement, descriptions de cartes de carrousel trop longues, cases à cocher et bouton d'achat mal rendus dans la page HTML.
