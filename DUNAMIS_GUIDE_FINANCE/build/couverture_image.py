@@ -10,7 +10,7 @@ src = src.resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2.
 src = ImageEnhance.Contrast(src).enhance(1.06)
 hsv = np.asarray(src.convert('HSV')).astype(float)
 h, s = hsv[..., 0] * 360 / 255, hsv[..., 1] / 255
-bleu = np.clip((s - 0.06) / 0.12, 0, 1) * ((h > 140) & (h < 265))   # zones bleues et turquoise
+bleu = np.clip((s - 0.06) / 0.12, 0, 1) * ((h > 75) & (h < 265))    # zones bleues, turquoise et vert d'eau
 hsv[..., 0] = np.where(bleu > 0, 254, hsv[..., 0])                      # teinte rouge
 hsv[..., 1] = np.where(bleu > 0, np.clip(hsv[..., 1] * 1.25, 0, 255), hsv[..., 1])
 rouge = np.asarray(Image.fromarray(hsv.astype(np.uint8), 'HSV').convert('RGB')).astype(float)

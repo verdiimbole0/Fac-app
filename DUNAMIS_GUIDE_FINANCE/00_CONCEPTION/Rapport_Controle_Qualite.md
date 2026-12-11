@@ -21,7 +21,7 @@ L'ouvrage est désormais publié en deux tomes complémentaires. Le tome 1 expli
 | Format | A4 |
 | Texte | Justifié, avec césure française |
 | Tableaux et figures | Bordures arrondies dans les PDF |
-| Charte graphique | Intérieur : rouge, noir et papier texturé. Couverture et quatrième : design du modèle fourni par l'auteur recoloré en rouge à la demande de l'auteur (fond blanc et rose très clair, cercles pastel, grand titre rouge en Montserrat, filet turquoise, histogramme rouge ascendant avec flèche, pastille ronde « +9 bonus » ou « +130 questions », scène de bureau tirée de l'image fournie avec ses graphiques passés en rouge, bandeau rouge « Collection DUNAMIS » ; quatrième sur fond rouge), avec le numéro de tome en haut à droite |
+| Charte graphique | Intérieur : rouge, noir et papier texturé. Couverture et quatrième : design du modèle fourni par l'auteur, recoloré en rouge à sa demande (fond blanc et rose très clair, cercles pastel, filet rouge, histogramme rouge ascendant avec flèche, pastille ronde « +9 bonus » ou « +130 questions », scène de bureau de l'image fournie avec ses bleus passés en rouge, bandeau rouge « Collection DUNAMIS ») ; titre et sous-titre dans leurs couleurs d'origine : texte noir, « JAMAIS » et « ÉCHOUE » en rouge ; sous-titre agrandi (16,5 pt) |
 | Polices | Toutes incorporées : Oswald, Source Serif 4, Source Sans 3, Cinzel et DejaVu pour certains symboles |
 
 **Limite connue.** Word ne permet pas d'arrondir les coins des tableaux. Dans la version DOCX, les tableaux ont donc des angles droits. Les figures gardent leur cadre arrondi, car ce sont des images.

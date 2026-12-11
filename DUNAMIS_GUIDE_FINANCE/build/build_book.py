@@ -151,8 +151,7 @@ def tome_ligne():
     return f"TOME {TOME['n']} · {TOME['theme'].upper()}"
 
 
-ROUGE, TEAL = '#C4161C', '#17988A'
-TITRE_MODELE = 'Ne sois plus<br/>jamais<br/>le candidat<br/>qui échoue'
+TITRE_MODELE = 'Ne sois plus<br/><span class="r">jamais</span><br/>le candidat<br/>qui <span class="r">échoue</span>'
 
 
 def histogramme():
