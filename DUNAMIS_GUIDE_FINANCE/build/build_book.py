@@ -151,14 +151,23 @@ def tome_ligne():
     return f"TOME {TOME['n']} · {TOME['theme'].upper()}"
 
 
+FLECHE = ('<svg class="fleche" viewBox="0 0 120 50" xmlns="http://www.w3.org/2000/svg">'
+          '<path d="M4 46 C 34 42, 66 32, 104 10" stroke="#C4161C" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+          '<path d="M95 9.5 L 106 8.6 L 101.5 18.6" stroke="#C4161C" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
 def couverture():
-    kit = ('+ LE KIT DU CANDIDAT : CV, EXCEL, ENTRETIENS, IA, 90 JOURS' if TOME['n'] == 1
-           else '+ PLUS DE 130 QUESTIONS DE TESTS, 2 EXAMENS BLANCS, CLASSEURS EXCEL')
-    return (f'<div class="couverture">{FORME}<div class="bandeau">LE GUIDE DU CANDIDAT EN FINANCE</div>'
+    if TOME['n'] == 1:
+        badge = '<div class="badge"><div class="g">+9</div><div class="m">BONUS</div><div class="p">KIT DU CANDIDAT<br/>CV · EXCEL · IA</div></div>'
+    else:
+        badge = '<div class="badge"><div class="g">+130</div><div class="m">QUESTIONS</div><div class="p">DE TESTS<br/>2 EXAMENS BLANCS</div></div>'
+    return (f'<div class="couverture"><div class="cercle c1"></div>'
+            '<img class="bureau" src="textures/couverture_bureau.png" alt=""/>'
+            f'{FORME}{FLECHE}'
+            '<div class="bandeau">LE GUIDE DU CANDIDAT EN FINANCE</div>'
             f'<div class="tomenum"><span>TOME</span>{TOME["n"]}</div>'
             f'<div class="titre">{TITRE}</div>{TRAIT}<div class="sous">{SOUS[:-1]}</div>'
-            f'<div class="tomeligne">{tome_ligne()}</div>'
-            f'<div class="kit">{kit}</div>'
+            f'<div class="tomeligne">{tome_ligne()}</div>{badge}'
             '<div class="domaines">FINANCE · BANQUE · AUDIT · ASSURANCE · CONSEIL</div>'
             '<div class="auteur">COLLECTION DUNAMIS</div></div>')
 

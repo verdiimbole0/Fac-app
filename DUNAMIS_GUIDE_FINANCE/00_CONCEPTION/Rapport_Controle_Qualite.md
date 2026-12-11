@@ -21,7 +21,7 @@ L'ouvrage est désormais publié en deux tomes complémentaires. Le tome 1 expli
 | Format | A4 |
 | Texte | Justifié, avec césure française |
 | Tableaux et figures | Bordures arrondies dans les PDF |
-| Charte graphique | Rouge, noir et papier texturé ; numéro de tome en blanc dans le bandeau rouge de la couverture ; ligne de tome sur la couverture et la page de titre |
+| Charte graphique | Rouge, noir et papier texturé ; numéro de tome en blanc dans le bandeau rouge de la couverture ; ligne de tome sur la couverture et la page de titre ; illustration de bureau tirée de l'image fournie par l'auteur, recolorée en rouge et noir, avec flèche ascendante et pastille ronde (« +9 bonus » pour le tome 1, « +130 questions » pour le tome 2) |
 | Polices | Toutes incorporées : Oswald, Source Serif 4, Source Sans 3, Cinzel et DejaVu pour certains symboles |
 
 **Limite connue.** Word ne permet pas d'arrondir les coins des tableaux. Dans la version DOCX, les tableaux ont donc des angles droits. Les figures gardent leur cadre arrondi, car ce sont des images.
@@ -77,6 +77,7 @@ Tous les classeurs ont été recalculés avec LibreOffice. Aucune cellule n'affi
 
 ```
 python3 build/figures.py build/figures
+python3 build/couverture_image.py   # illustration de la couverture
 python3 build/build_book.py          # les deux tomes (ou : build_book.py 1, build_book.py 2)
 python3 build/build_docx.py build/ref_base.docx
 python3 build/bonus_build.py
