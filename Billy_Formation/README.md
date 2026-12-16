@@ -10,6 +10,7 @@ RDC, ventes en USD et en CDF, espèces et mobile money).
 |---|---|
 | `output/Billy_Gestion_Financiere_Business.pptx` | Présentation 16:9 entièrement modifiable : 46 diapositives, 10 modules, notes de l'intervenant sur chaque diapositive, menu cliquable, quiz et animations au clic |
 | `output/Billy_Gestion_Financiere_Business.pdf` | Version PDF (46 pages) pour lecture ou impression. Le PDF montre l'état final de chaque diapositive : sur les quiz, c'est la bonne réponse qui est visible |
+| `output/Billy_Outils_Gestion.xlsx` | Classeur Excel de 21 onglets : les 12 outils numérotés du PPT, les autres outils pratiques des modules (clôture du soir, seuil de rentabilité, comparaison fournisseurs, petites fuites, matrice des risques, fonds d'urgence) et deux ajouts nécessaires (Paramètres, Créances clientes). Tous les résultats sont des formules ; cellules à saisir en bleu sur fond jaune |
 | `src/` | Code source du générateur (voir « Régénérer la présentation ») |
 | `assets/icons/` | Les 83 icônes Lucide utilisées, au format SVG |
 | `assets/illustrations/` | Les 6 illustrations isométriques créées pour la formation (SVG + PNG) |
@@ -101,3 +102,13 @@ npm install
 `postprocess.py` (liens internes, animations, transitions, langue fr-FR) et `apply_theme.js`
 (couleurs du thème). Pour le PDF : ouvrir le `.pptx` dans PowerPoint et *Enregistrer sous › PDF*, ou
 `soffice --headless --convert-to pdf`.
+
+## Régénérer le classeur Excel
+
+```bash
+cd src
+python3 build_excel.py
+```
+
+Le script (openpyxl) écrit `output/Billy_Outils_Gestion.xlsx`. Excel recalcule les formules à l'ouverture ;
+pour un autre lecteur, ouvrir puis enregistrer le fichier une fois dans Excel ou LibreOffice.
