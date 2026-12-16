@@ -11,6 +11,7 @@ RDC, ventes en USD et en CDF, espèces et mobile money).
 | `output/Billy_Gestion_Financiere_Business.pptx` | Présentation 16:9 entièrement modifiable : 46 diapositives, 10 modules, notes de l'intervenant sur chaque diapositive, menu cliquable, quiz et animations au clic |
 | `output/Billy_Gestion_Financiere_Business.pdf` | Version PDF (46 pages) pour lecture ou impression. Le PDF montre l'état final de chaque diapositive : sur les quiz, c'est la bonne réponse qui est visible |
 | `output/Billy_Outils_Gestion.xlsx` | Classeur Excel de 21 onglets : les 12 outils numérotés du PPT, les autres outils pratiques des modules (clôture du soir, seuil de rentabilité, comparaison fournisseurs, petites fuites, matrice des risques, fonds d'urgence) et deux ajouts nécessaires (Paramètres, Créances clientes). Tous les résultats sont des formules ; cellules à saisir en bleu sur fond jaune |
+| `output/Billy_Outils_Gestion_Vierge.xlsx` | Le même classeur en modèle vierge : aucune donnée chiffrée, formules, listes déroulantes et alertes en place. Seuls les libellés de structure sont conservés (postes du budget, critères fournisseurs, risques, destinations de l'excédent) |
 | `src/` | Code source du générateur (voir « Régénérer la présentation ») |
 | `assets/icons/` | Les 83 icônes Lucide utilisées, au format SVG |
 | `assets/illustrations/` | Les 6 illustrations isométriques créées pour la formation (SVG + PNG) |
@@ -107,8 +108,9 @@ npm install
 
 ```bash
 cd src
-python3 build_excel.py
+python3 build_excel.py            # classeur avec les exemples de la formation
+python3 build_excel.py --vierge   # modèle vierge
 ```
 
-Le script (openpyxl) écrit `output/Billy_Outils_Gestion.xlsx`. Excel recalcule les formules à l'ouverture ;
+Le script (openpyxl) écrit `output/Billy_Outils_Gestion.xlsx` ou `output/Billy_Outils_Gestion_Vierge.xlsx`. Les deux reprennent le style de la présentation (polices Segoe UI, bleu nuit #10243A, bordeaux #801F2B, bandeau de module et bouton « Menu »). Excel recalcule les formules à l'ouverture ;
 pour un autre lecteur, ouvrir puis enregistrer le fichier une fois dans Excel ou LibreOffice.

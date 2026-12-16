@@ -4,6 +4,9 @@ Usage : python3 build_excel.py   (depuis le dossier src)
 Les valeurs d'exemple sont celles de la présentation (hypothèses pédagogiques).
 """
 import datetime as dt
+import sys
+from openpyxl.cell.rich_text import CellRichText, TextBlock
+from openpyxl.cell.text import InlineFont
 from openpyxl import Workbook
 from openpyxl.chart import BarChart, LineChart, Reference
 from openpyxl.formatting.rule import FormulaRule
@@ -11,10 +14,11 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as L
 from openpyxl.worksheet.datavalidation import DataValidation
 
-OUT = "../output/Billy_Outils_Gestion.xlsx"
+BLANK = "--vierge" in sys.argv
+OUT = "../output/Billy_Outils_Gestion_Vierge.xlsx" if BLANK else "../output/Billy_Outils_Gestion.xlsx"
 NAVY, RED, BLACK, WHITE = "10243A", "801F2B", "151515", "FFFFFF"
 G1, G2, G5, NAVYT, REDT, INPUT = "F1F3F6", "E4E7EB", "5A6470", "E8EDF3", "F6E8EA", "FFF2CC"
-F = "Arial"
+F, FH = "Segoe UI", "Segoe UI Semibold"  # polices du thème de la présentation
 USD = '#,##0.00;-#,##0.00;"-"'
 INT = '#,##0;-#,##0;"-"'
 PCT = '0.0%;-0.0%;"-"'
@@ -35,21 +39,52 @@ def D(y, m, d):
     return dt.date(y, m, d)
 
 
+M = {i: t for i, t in enumerate([None,
+     "MODULE 1 · COMPRENDRE LA GESTION FINANCIÈRE", "MODULE 2 · COMPRENDRE TON ARGENT",
+     "MODULE 3 · MAÎTRISER TES COÛTS ET FIXER LES BONS PRIX", "MODULE 4 · RÉPARTIR TON ARGENT ET TES BÉNÉFICES",
+     "MODULE 5 · MAÎTRISER LES CHARGES ET LA TRÉSORERIE", "MODULE 6 · GÉRER LES STOCKS ET LES FOURNISSEURS",
+     "MODULE 7 · GÉRER LES COMMANDES ET LES LIVRAISONS", "MODULE 8 · IDENTIFIER ET LIMITER LES PERTES ET LES RISQUES",
+     "MODULE 9 · MESURER ET FAIRE GRANDIR TON BUSINESS", "MODULE 10 · TRANSFORMER LES INTENTIONS EN HABITUDES"])}
+# Bandeau « kicker » de chaque onglet, comme en haut des diapositives
+KICK = {"Paramètres": "RÉGLAGES · VALEURS COMMUNES À TOUS LES OUTILS", "01 Journal de caisse": M[2], "Clôture du soir": M[5],
+        "Créances clientes": M[2] + " · AJOUT AU CLASSEUR", "02 Suivi des ventes": M[10], "03 Coût de revient": M[3], "04 Fixation des prix": M[3],
+        "Seuil de rentabilité": M[3], "05 Suivi des charges": M[5], "06 Budget mensuel": M[5], "07 Trésorerie 4 semaines": M[5],
+        "08 Fiche de stock": M[6], "Fournisseurs": M[6], "09 Commandes et livraisons": M[7], "10 Retours et pertes": M[7],
+        "Petites fuites": M[8], "Matrice des risques": M[8], "11 Répartition bénéfices": M[4], "Fonds d'urgence": M[8], "12 Tableau de bord": M[9]}
+HOME = "Mode d'emploi"
+
+
 def sheet(name, title, desc, widths, tab=NAVY):
     ws = wb.create_sheet(name)
-    ws.sheet_properties.tabColor = tab
+    ws.sheet_properties.tabColor = RED if name in ("12 Tableau de bord", HOME) else tab
     ws.sheet_view.showGridLines = False
     for i, w in enumerate(widths, 1):
         ws.column_dimensions[L(i)].width = w
-    ws["A1"] = title
-    ws["A1"].font = Font(name=F, size=16, bold=True, color=NAVY)
+    kick = KICK.get(name, "")
+    ws["A1"] = CellRichText(TextBlock(InlineFont(rFont=F, sz=9, b=True, color=RED), kick + "\n"),
+                            TextBlock(InlineFont(rFont=FH, sz=18, color=NAVY), title)) if kick else title
+    ws["A1"].font = Font(name=FH, size=18, color=NAVY)
+    ws["A1"].alignment = Alignment(vertical="bottom", wrap_text=bool(kick))
+    ws.row_dimensions[1].height = 50 if kick else 30
+    if kick:
+        ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=len(widths))
     ws["A2"] = desc
-    ws["A2"].font = Font(name=F, size=10, italic=True, color=G5)
-    ws.row_dimensions[1].height = 24
+    ws["A2"].font = Font(name=F, size=10, color=G5)
+    if name != HOME:  # bouton « Menu », comme sur chaque diapositive
+        mc = ws.cell(row=1, column=len(widths) + 1, value="⌂  Menu")
+        ws.column_dimensions[mc.column_letter].width = 12
+        mc.hyperlink = f"#{q(HOME)}!A1"
+        mc.font = Font(name=F, size=10, bold=True, color=WHITE)
+        mc.fill = PatternFill("solid", fgColor=RED)
+        mc.alignment = Alignment(horizontal="center", vertical="center")
     ws.page_setup.orientation = "landscape"
     ws.page_setup.fitToWidth = 1
     ws.page_setup.fitToHeight = 0
     ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.oddFooter.left.text = "Billy · Prends le contrôle de ton argent"
+    ws.oddFooter.left.size, ws.oddFooter.left.color = 8, G5
+    ws.oddFooter.right.text = "&A · page &P / &N"
+    ws.oddFooter.right.size, ws.oddFooter.right.color = 8, G5
     return ws
 
 
@@ -66,8 +101,11 @@ def st(c, bold=False, color=BLACK, fill=None, fmt=None, align=None, italic=False
     return c
 
 
-def inp(ws, ref, v=None, fmt=None, align=None, wrap=False):
+def inp(ws, ref, v=None, fmt=None, align=None, wrap=False, keep=False):
+    """Cellule de saisie. Version vierge : la valeur d'exemple n'est pas écrite, sauf libellé de structure (keep)."""
     c = ws[ref]
+    if BLANK and not keep:
+        v = None
     if v is not None:
         c.value = v
     return st(c, color="0000FF", fill=INPUT, fmt=fmt, align=align, wrap=wrap)
@@ -93,6 +131,7 @@ def header(ws, row, headers, col=1, fill=NAVY, height=30):
     for i, h in enumerate(headers):
         c = ws.cell(row=row, column=col + i, value=h)
         st(c, bold=True, color=WHITE, fill=fill, align="center", wrap=True)
+        c.font = Font(name=FH, size=10, color=WHITE)
     if height:
         ws.row_dimensions[row].height = height
 
@@ -100,10 +139,12 @@ def header(ws, row, headers, col=1, fill=NAVY, height=30):
 def section(ws, ref, text, color=NAVY):
     c = ws[ref]
     c.value = text
-    c.font = Font(name=F, size=12, bold=True, color=color)
+    c.font = Font(name=FH, size=12, color=color)
 
 
-def note(ws, ref, text, color=G5):
+def note(ws, ref, text, color=G5, ex=False):
+    if BLANK and ex:  # calcul d'exemple de la formation : absent de la version vierge
+        return
     c = ws[ref]
     c.value = text
     c.font = Font(name=F, size=9, italic=True, color=color)
@@ -133,6 +174,18 @@ def input_rows(ws, r1, r2, cols, fmts):
 ws = sheet("Mode d'emploi", "Les outils de gestion de Billy",
            "Classeur d'accompagnement de la formation « Prends le contrôle de ton argent ! » — un onglet par outil.",
            [5, 34, 62, 18, 16])
+ws["A1"] = CellRichText(TextBlock(InlineFont(rFont=F, sz=9, b=True, color="C9CFD6"), "FORMATION PERSONNALISÉE · GESTION FINANCIÈRE & DÉVELOPPEMENT COMMERCIAL\n"),
+                        TextBlock(InlineFont(rFont=FH, sz=22, b=True, color=WHITE), "PRENDS LE CONTRÔLE DE TON ARGENT !"))
+ws["A1"].alignment = Alignment(vertical="center", wrap_text=True)
+ws.merge_cells("A1:E1")
+ws.row_dimensions[1].height = 70
+ws["A2"] = "Les outils de gestion de Billy" + (" — modèle vierge à remplir" if BLANK else "") + " : un onglet par outil, dans l'ordre de ta routine."
+ws["A2"].font = Font(name=F, size=11, color=WHITE)
+ws.row_dimensions[2].height = 26
+for r in (1, 2):
+    for c in "ABCDE":
+        ws[f"{c}{r}"].fill = PatternFill("solid", fgColor=NAVY)
+ws["A3"].value = None
 section(ws, "A4", "Comment lire ce classeur")
 leg = [("Saisie", "Cellule à remplir avec tes chiffres (texte bleu sur fond jaune pâle).", "0000FF", INPUT),
        ("Calcul", "Formule : ne pas écraser, elle se met à jour toute seule (texte noir).", BLACK, None),
@@ -145,8 +198,12 @@ for i, (a, b, col, fill) in enumerate(leg):
     if fill:
         c.fill = PatternFill("solid", fgColor=fill)
     label(ws, f"C{r}", b)
-note(ws, "B10", "Tous les montants sont en USD. Les chiffres déjà saisis sont les exemples de la formation (hypothèses pédagogiques) : remplace-les par les tiens.")
-note(ws, "B11", "Les lignes vides sous chaque exemple sont prêtes à être remplies ; les formules des colonnes de calcul s'appliquent dès que tu saisis une ligne.")
+if BLANK:
+    note(ws, "B10", "Tous les montants sont en USD. Commence par l'onglet Paramètres (taux de change, charges fixes, rémunération, seuils d'alerte) : les autres onglets s'en servent.")
+    note(ws, "B11", "Les cellules jaunes sont vides : remplis-les avec tes chiffres. Les colonnes de calcul restent vides tant qu'une ligne n'est pas saisie.")
+else:
+    note(ws, "B10", "Tous les montants sont en USD. Les chiffres déjà saisis sont les exemples de la formation (hypothèses pédagogiques) : remplace-les par les tiens.")
+    note(ws, "B11", "Les lignes vides sous chaque exemple sont prêtes à être remplies ; les formules des colonnes de calcul s'appliquent dès que tu saisis une ligne.")
 
 section(ws, "A13", "Les onglets, dans l'ordre de ta routine")
 header(ws, 14, ["N°", "Onglet", "À quoi il sert", "Quand", "Diapositive"])
@@ -200,7 +257,16 @@ PARAMS = [
     ("Taux d'écoulement minimum d'un article", 0.25, PCT, "Hypothèse : sous 25 % du stock disponible vendu sur la période, l'article est signalé « peu de ventes »."),
 ]
 PR = {}
+REM_VIERGE = ["Taux réellement obtenu (par exemple le taux du jour de la Banque Centrale du Congo). Sert aux conversions CDF ↔ USD.",
+              "Total des charges fixes d'un mois. Utilisé par « Seuil de rentabilité » et « Fonds d'urgence ».",
+              "Montant fixe que tu te verses chaque mois. Sert aussi à l'alerte « retraits personnels » du tableau de bord.",
+              "Part du prix de vente à garder comme marge (onglet 04 Fixation des prix).",
+              "Environ une semaine de dépenses courantes et un petit réassort d'urgence (onglet 07).",
+              "Trésorerie minimale souhaitée en fin de mois (alerte du tableau de bord).",
+              "Au-delà de cet écart, un poste du budget est signalé « à expliquer » (onglet 06).",
+              "Sous cette part du stock vendue sur la période, l'article est signalé « peu de ventes » (onglet 08)."]
 for i, (a, v, fm, rem) in enumerate(PARAMS):
+    rem = REM_VIERGE[i] if BLANK else rem
     r = 5 + i
     label(ws, f"A{r}", a)
     inp(ws, f"B{r}", v, fm)
@@ -238,7 +304,7 @@ for r in range(R0, R1 + 1):
     calc(ws, f"F{r}", f'=IF(AND(D{r}="",E{r}=""),"",$D$4+SUM($D${R0}:D{r})-SUM($E${R0}:E{r}))', USD)
 dv_list(ws, ["Espèces", "Mobile money", "Banque"], f"G{R0}:G{R1}")
 ws.freeze_panes = f"A{R0}"
-note(ws, "F4", "Exemple : journée du 03/03 (diapositive 9) : 120 + 94 − 25 = 189.")
+note(ws, "F4", "Exemple : journée du 03/03 (diapositive 9) : 120 + 94 − 25 = 189.", ex=True)
 note(ws, "F5", "Références : V = vente, A = achat, L = livraison, C = charge, P = retrait personnel.")
 
 # ------------------------------------------------------------------ Clôture du soir
@@ -265,7 +331,7 @@ for r in range(R0, R1 + 1):
 red_if(ws, f"F{R0}:F{R1}", f'AND($F{R0}<>"",ROUND($F{R0},2)<>0)')
 dv_list(ws, ["Oui", "Non"], f"L{R0}:L{R1}")
 note(ws, "A3", "Écart inexpliqué = ventes enregistrées − espèces − mobile money − montant à reverser par le livreur (0 attendu). Solde de fin = début + espèces + mobile money − dépenses. Le solde de début reprend celui de la veille.")
-note(ws, "A4", "Exemple : 05/03 (diapositive 25) : 245 − 142 − 96 − 7 = 0 ; 180 + 142 + 96 − 18 = 400.")
+note(ws, "A4", "Exemple : 05/03 (diapositive 25) : 245 − 142 − 96 − 7 = 0 ; 180 + 142 + 96 − 18 = 400.", ex=True)
 ws.freeze_panes = f"B{R0}"
 
 # ------------------------------------------------------------------ Créances clientes (ajout)
@@ -316,7 +382,7 @@ for r in range(R0, R1 + 1):
     calc(ws, f"F{r}", f'=IF(B{r}="","",B{r}*E{r})', USD)
     calc(ws, f"G{r}", f'=IF(B{r}="","",D{r}-F{r})', USD)
     calc(ws, f"H{r}", f'=IF(OR(B{r}="",N(D{r})=0),"",G{r}/D{r})', PCT)
-note(ws, "A9", "Exemple : avril de l'étude de cas (diapositives 43-44), ventes nettes des 2 robes retournées : 1 730 USD de ventes, 945 USD de coût d'achat.")
+note(ws, "A9", "Exemple : avril de l'étude de cas (diapositives 43-44), ventes nettes des 2 robes retournées : 1 730 USD de ventes, 945 USD de coût d'achat.", ex=True)
 note(ws, "A10", "La « marge » ici ne retire que le coût d'achat : livraisons, frais mobile money et charges fixes se retirent ensuite (voir le tableau de bord).")
 ws.freeze_panes = f"A{R0}"
 
@@ -333,7 +399,7 @@ def cost_block(r0, article, lines):
     header(ws, r0 + 1, ["Élément", "Montant payé (USD)", "Nombre d'articles concernés", "Par article (USD)"], height=42)
     for i, (el, m, n) in enumerate(lines):
         r = r0 + 2 + i
-        inp(ws, f"A{r}", el); inp(ws, f"B{r}", m, USD); inp(ws, f"C{r}", n, INT)
+        inp(ws, f"A{r}", el, keep=True); inp(ws, f"B{r}", m, USD); inp(ws, f"C{r}", n, INT)
         calc(ws, f"D{r}", f'=IF(OR(B{r}="",N(C{r})=0),"",B{r}/C{r})', USD)
     rt = r0 + 2 + len(lines)
     label(ws, f"A{rt}", "Coût de revient unitaire", bold=True, fill=NAVYT)
@@ -345,17 +411,17 @@ def cost_block(r0, article, lines):
 
 SAC_ROW = cost_block(4, "Sac cabas (lot de 20)", [("Achat fournisseur", 240, 20), ("Transport et acheminement", 40, 20), ("Emballages", 10, 20),
                                                   ("Frais de paiement mobile money", 10, 20), ("Livraison cliente (à chaque vente)", 1, 1), ("Autre frais", None, None)])
-note(ws, f"A{SAC_ROW + 1}", "Diapositive 11 : 12 + 2 + 0,50 + 0,50 + 1 = 16 USD. Si tu oublies ces frais, un sac vendu 15 USD te fait perdre 1 USD.")
+note(ws, f"A{SAC_ROW + 1}", "Diapositive 11 : 12 + 2 + 0,50 + 0,50 + 1 = 16 USD. Si tu oublies ces frais, un sac vendu 15 USD te fait perdre 1 USD.", ex=True)
 ROBE_ROW = cost_block(SAC_ROW + 3, "Robe wax", [("Achat fournisseur", 18, 1), ("Transport et acheminement", 2.5, 1), ("Emballages", 0.5, 1),
                                                 ("Frais de paiement mobile money", 0.6, 1), ("Livraison cliente (à chaque vente)", 1.4, 1), ("Autre frais", None, None)])
-note(ws, f"A{ROBE_ROW + 1}", "Exercice de la diapositive 11 : 18 + 2,50 + 0,50 + 0,60 + 1,40 = 23 USD.")
+note(ws, f"A{ROBE_ROW + 1}", "Exercice de la diapositive 11 : 18 + 2,50 + 0,50 + 0,60 + 1,40 = 23 USD.", ex=True)
 B3 = ROBE_ROW + 3
 cost_block(B3, "", [("Achat fournisseur", None, None), ("Transport et acheminement", None, None), ("Emballages", None, None),
                     ("Frais de paiement mobile money", None, None), ("Livraison cliente (à chaque vente)", None, None), ("Autre frais", None, None)])
 note(ws, f"A{B3 + 9}", "Lot mélangé (sacs + robes) : répartis le transport au prorata du nombre d'articles ou de leur valeur d'achat, et garde la même règle. Un frais compté ici ne se recompte pas dans les charges du mois.")
 section(ws, "F4", "Convertir un montant payé en CDF")
 label(ws, "F5", "Montant payé (CDF)"); inp(ws, "G5", 112000, "#,##0")
-label(ws, "F6", "Taux du jour (CDF pour 1 USD)"); link(ws, "G6", f"={TAUX}", "#,##0")
+label(ws, "F6", "Taux du jour (CDF pour 1 USD)"); link(ws, "G6", f"={TAUX}", '#,##0;-#,##0;"-"')
 label(ws, "F7", "Montant en USD", bold=True); calc(ws, "G7", '=IF(N(G6)=0,"",G5/G6)', USD, bold=True)
 note(ws, "F8", "Utilise le taux réellement obtenu le jour du paiement.")
 
@@ -369,8 +435,8 @@ note(ws, "C4", "À modifier dans l'onglet Paramètres.")
 R0, R1 = 7, 30
 header(ws, R0 - 1, ["Article", "Coût de revient", "Prix de vente", "Marge", "Taux de marque", "Taux de marge", "Prix plancher", "Prix pour le taux visé",
                     "Prix visé arrondi", "Prix de vente en CDF", "Contrôle"], height=42)
-inp(ws, f"A{R0}", "Sac cabas"); link(ws, f"B{R0}", f"={q(CR)}!D{SAC_ROW}", USD); inp(ws, f"C{R0}", 25, USD)
-inp(ws, f"A{R0 + 1}", "Robe wax"); link(ws, f"B{R0 + 1}", f"={q(CR)}!D{ROBE_ROW}", USD); inp(ws, f"C{R0 + 1}", 35, USD)
+(link(ws, f"A{R0}", f'=IF({q(CR)}!B4="","",{q(CR)}!B4)') if BLANK else inp(ws, f"A{R0}", "Sac cabas")); link(ws, f"B{R0}", f'=IF(COUNT({q(CR)}!B6:B{SAC_ROW - 1})=0,"",{q(CR)}!D{SAC_ROW})', USD); inp(ws, f"C{R0}", 25, USD)
+(link(ws, f"A{R0 + 1}", f'=IF({q(CR)}!B{SAC_ROW + 3}="","",{q(CR)}!B{SAC_ROW + 3})') if BLANK else inp(ws, f"A{R0 + 1}", "Robe wax")); link(ws, f"B{R0 + 1}", f'=IF(COUNT({q(CR)}!B{SAC_ROW + 5}:B{ROBE_ROW - 1})=0,"",{q(CR)}!D{ROBE_ROW})', USD); inp(ws, f"C{R0 + 1}", 35, USD)
 inp(ws, f"A{R0 + 2}", "Sandales tressées"); inp(ws, f"B{R0 + 2}", 11, USD); inp(ws, f"C{R0 + 2}", 18, USD)
 input_rows(ws, R0, R1, "ABC", [None, USD, USD])
 for r in range(R0, R1 + 1):
@@ -383,7 +449,7 @@ for r in range(R0, R1 + 1):
     calc(ws, f"J{r}", f'=IF(C{r}="","",C{r}*{TAUX})', "#,##0")
     calc(ws, f"K{r}", f'=IF(OR(B{r}="",C{r}=""),"",IF(C{r}<B{r},"Sous le coût !",IF(E{r}<$B$4,"Sous le taux visé","OK")))', align="center")
 red_if(ws, f"K{R0}:K{R1}", f'$K{R0}="Sous le coût !"')
-note(ws, "A3", "Exemple (diapositive 12) : sac 16 → 25 USD : marge 9, taux de marque 36 %, taux de marge 56,25 %. Pour garder 40 % : 16 ÷ 0,60 = 26,67 → 27 USD.")
+note(ws, "A3", "Exemple (diapositive 12) : sac 16 → 25 USD : marge 9, taux de marque 36 %, taux de marge 56,25 %. Pour garder 40 % : 16 ÷ 0,60 = 26,67 → 27 USD.", ex=True)
 note(ws, f"A{R1 + 2}", "Avant de fixer un prix : compare 3 vendeuses comparables (prix du marché), tiens compte de ton positionnement (qualité, service, livraison) et préfère un prix rond (27 plutôt que 26,67).")
 ws.freeze_panes = f"A{R0}"
 
@@ -397,12 +463,12 @@ rows = [("Prix de vente (USD)", 25, USD, True), ("Coût de revient unitaire (USD
 label(ws, "A5", rows[0][0]); inp(ws, "B5", 25, USD)
 label(ws, "A6", rows[1][0]); inp(ws, "B6", 16, USD)
 label(ws, "A7", "Charges fixes du mois (USD)"); link(ws, "B7", f"={CFIX}", USD)
-label(ws, "A8", "Marge par article"); calc(ws, "B8", "=B5-B6", USD)
-label(ws, "A9", "Taux de marque"); calc(ws, "B9", '=IF(N(B5)=0,"",B8/B5)', PCT)
-label(ws, "A10", "Seuil exact (articles)"); calc(ws, "B10", '=IF(B8<=0,"Prix trop bas",B7/B8)', NUM2)
-label(ws, "A11", "Seuil à atteindre (articles, arrondi au-dessus)", bold=True); calc(ws, "B11", '=IF(B8<=0,"",ROUNDUP(B10,0))', INT, bold=True, fill=REDT, color=RED)
-label(ws, "A12", "Seuil en chiffre d'affaires (USD)"); calc(ws, "B12", '=IF(B8<=0,"",B7/B9)', USD)
-note(ws, "A13", "Diapositive 14 : 120 ÷ 9 = 13,33 → 14 sacs ; 13 sacs = −3 USD, 14 sacs = +6 USD ; en CA : 120 ÷ 36 % = 333,33 USD.")
+label(ws, "A8", "Marge par article"); calc(ws, "B8", '=IF(OR(B5="",B6=""),"",B5-B6)', USD)
+label(ws, "A9", "Taux de marque"); calc(ws, "B9", '=IF(OR(B8="",N(B5)=0),"",B8/B5)', PCT)
+label(ws, "A10", "Seuil exact (articles)"); calc(ws, "B10", '=IF(B8="","",IF(B8<=0,"Prix trop bas",B7/B8))', NUM2)
+label(ws, "A11", "Seuil à atteindre (articles, arrondi au-dessus)", bold=True); calc(ws, "B11", '=IF(N(B8)<=0,"",ROUNDUP(B10,0))', INT, bold=True, fill=REDT, color=RED)
+label(ws, "A12", "Seuil en chiffre d'affaires (USD)"); calc(ws, "B12", '=IF(N(B8)<=0,"",B7/B9)', USD)
+note(ws, "A13", "Diapositive 14 : 120 ÷ 9 = 13,33 → 14 sacs ; 13 sacs = −3 USD, 14 sacs = +6 USD ; en CA : 120 ÷ 36 % = 333,33 USD.", ex=True)
 section(ws, "A15", "Plusieurs produits (marge moyenne pondérée)")
 header(ws, 16, ["Produit", "Part des ventes (en articles)", "", "Marge unitaire", "Marge pondérée"])
 mix = [("Sacs", 0.5, 9), ("Robes", 0.3, 12), ("Sandales", 0.2, 7), (None, None, None)]
@@ -412,18 +478,18 @@ for i, (a, p, m) in enumerate(mix):
     st(ws[f"C{r}"])
     calc(ws, f"E{r}", f'=IF(OR(B{r}="",D{r}=""),"",B{r}*D{r})', USD)
 label(ws, "A21", "Total des parts (doit faire 100 %)"); calc(ws, "B21", "=SUM(B17:B20)", PCT)
-red_if(ws, "B21", "ROUND($B$21,4)<>1")
+red_if(ws, "B21", "AND(COUNT($B$17:$B$20)>0,ROUND($B$21,4)<>1)")
 label(ws, "A22", "Marge moyenne par article"); calc(ws, "E22", "=SUM(E17:E20)", USD)
 label(ws, "A23", "Seuil (articles, arrondi au-dessus)", bold=True); calc(ws, "E23", '=IF(N(E22)<=0,"",ROUNDUP(B7/E22,0))', INT, bold=True, fill=REDT, color=RED)
-note(ws, "A24", "Diapositive 14 : 50 % × 9 + 30 % × 12 + 20 % × 7 = 9,50 USD ; seuil 120 ÷ 9,50 = 12,6 → 13 articles.")
+note(ws, "A24", "Diapositive 14 : 50 % × 9 + 30 % × 12 + 20 % × 7 = 9,50 USD ; seuil 120 ÷ 9,50 = 12,6 → 13 articles.", ex=True)
 header(ws, 4, ["Articles vendus", "Chiffre d'affaires", "Coûts totaux", "Résultat"], col=9)
 for i in range(31):
     r = 5 + i
     calc(ws, f"I{r}", i, INT)
-    calc(ws, f"J{r}", f"=I{r}*$B$5", USD)
-    calc(ws, f"K{r}", f"=$B$7+I{r}*$B$6", USD)
-    calc(ws, f"L{r}", f"=J{r}-K{r}", USD)
-red_if(ws, "L5:L35", "$L5<0")
+    calc(ws, f"J{r}", f'=IF($B$8="","",I{r}*$B$5)', USD)
+    calc(ws, f"K{r}", f'=IF($B$8="","",$B$7+I{r}*$B$6)', USD)
+    calc(ws, f"L{r}", f'=IF($B$8="","",J{r}-K{r})', USD)
+red_if(ws, "L5:L35", 'AND($L5<>"",$L5<0)')
 ch = LineChart()
 ch.title = "Chiffre d'affaires et coûts totaux selon les articles vendus"
 ch.y_axis.title, ch.x_axis.title = "USD", "Articles vendus dans le mois"
@@ -470,7 +536,7 @@ for i, row in enumerate(CH):
 input_rows(ws, R0, R1, "ABCDE", [None, None, USD, None, None])
 dv_list(ws, ["Indispensable", "Optimisable", "Non prioritaire"], f"B{R0}:B{R1}")
 red_if(ws, f"D{R0}:D{R1}", f'AND($C{R0}<>"",OR($D{R0}="",$D{R0}="—"))')
-note(ws, "D6", "Exemple : mars (diapositive 22), 205 USD.")
+note(ws, "D6", "Exemple : mars (diapositive 22), 205 USD.", ex=True)
 note(ws, "D7", "Un justificatif manquant s'affiche en rouge.")
 note(ws, "D8", "Pièges : achats impulsifs « pour la boutique », abonnements oubliés,")
 note(ws, "D9", "livraisons non regroupées, petites dépenses répétées, paiements sans justificatif.")
@@ -493,7 +559,7 @@ for i, (a, p, re_, com) in enumerate(BUD):
     if i == 0:
         label(ws, f"A{r}", a, bold=True)
     else:
-        inp(ws, f"A{r}", a)
+        inp(ws, f"A{r}", a, keep=True)
     inp(ws, f"B{r}", p, USD); inp(ws, f"C{r}", re_, USD); inp(ws, f"G{r}", com)
     calc(ws, f"D{r}", f'=IF(AND(B{r}="",C{r}=""),"",N(C{r})-N(B{r}))', USD)
     calc(ws, f"E{r}", f'=IF(N(B{r})=0,"",D{r}/B{r})', PCT)
@@ -510,7 +576,7 @@ st(ws["E20"], fill=NAVYT); st(ws["F20"], fill=NAVYT); st(ws["G20"], fill=NAVYT)
 red_if(ws, "F7:F18", '$F7="Oui"')
 red_if(ws, "B20:D20", "B$20<0")
 note(ws, "A22", "Lecture : sur une sortie, un écart positif est un dépassement ; sur les ventes, un écart négatif est un manque à gagner.")
-note(ws, "A23", "Exemple (diapositive 23) : sorties prévues 1 480, réelles 1 410 ; solde prévu +20, réel −30 (comblé par la trésorerie de départ).")
+note(ws, "A23", "Exemple (diapositive 23) : sorties prévues 1 480, réelles 1 410 ; solde prévu +20, réel −30 (comblé par la trésorerie de départ).", ex=True)
 note(ws, "A24", "Les « achats de marchandises » sont des sorties d'argent : ils ne sont pas égaux au coût des articles vendus du mois.")
 
 # ------------------------------------------------------------------ 07 Trésorerie 4 semaines
@@ -545,10 +611,10 @@ for c in "BCDE":
     link(ws, f"{c}19", f"={SEUIL_H}", USD)
 label(ws, "A20", "Alerte", bold=True)
 for c in "BCDE":
-    calc(ws, f"{c}20", f'=IF({c}18<0,"Caisse négative !",IF({c}18<{c}19,"Sous le seuil","OK"))', align="center")
-red_if(ws, "B18:E18", "B$18<B$19")
-red_if(ws, "B20:E20", 'B$20<>"OK"')
-note(ws, "A22", "Exemple (diapositive 24) : 560, 195, 410, 475 USD ; la semaine 2 est la plus risquée car le réassort de 620 USD tombe en même temps.")
+    calc(ws, f"{c}20", f'=IF($B$5="","",IF({c}18<0,"Caisse négative !",IF({c}18<{c}19,"Sous le seuil","OK")))', align="center")
+red_if(ws, "B18:E18", 'AND($B$5<>"",B$18<B$19)')
+red_if(ws, "B20:E20", 'AND(B$20<>"",B$20<>"OK")')
+note(ws, "A22", "Exemple (diapositive 24) : 560, 195, 410, 475 USD ; la semaine 2 est la plus risquée car le réassort de 620 USD tombe en même temps.", ex=True)
 note(ws, "A23", "Si le solde passe sous le seuil : déplace ce qui peut l'être (rémunération en fin de mois, réassort fractionné, acompte demandé).")
 lc = LineChart()
 lc.title = "Solde de fin de semaine et seuil d'alerte"
@@ -600,9 +666,9 @@ for r in range(R0, R1 + 1):
 red_if(ws, f"Q{R0}:Q{R1}", f'$Q{R0}="Commander"')
 ws.conditional_formatting.add(f"Q{R0}:Q{R1}", FormulaRule(formula=[f'$Q{R0}="Peu de ventes"'], font=Font(color=NAVY, bold=True), fill=PatternFill("solid", fgColor=NAVYT)))
 note(ws, "J4", "Point de commande = ventes par jour × délai fournisseur + stock de sécurité, arrondi au-dessus.")
-note(ws, "J5", "Ex. sac noir : 12 ventes en 30 jours = 0,4/jour × 10 jours = 4, + 2 de sécurité → recommander quand il en reste 6 (diapositive 29).")
-note(ws, "J6", "Délais de 10 jours et stocks de sécurité de 1 : hypothèses à remplacer (seul le sac noir est donné dans la formation).")
-note(ws, "J7", "« Peu de ventes » : à écouler au-dessus du coût de revient, ou à commander à l'unité. Exemple : fiche au 31/03 (diapositive 28), 35 articles, 436 USD.")
+note(ws, "J5", "Ex. sac noir : 12 ventes en 30 jours = 0,4/jour × 10 jours = 4, + 2 de sécurité → recommander quand il en reste 6 (diapositive 29).", ex=True)
+note(ws, "J6", "Délais de 10 jours et stocks de sécurité de 1 : hypothèses à remplacer (seul le sac noir est donné dans la formation).", ex=True)
+note(ws, "J7", "« Peu de ventes » : à écouler au-dessus du coût de revient, ou à commander à l'unité. Exemple : fiche au 31/03 (diapositive 28), 35 articles, 436 USD." if not BLANK else "« Peu de ventes » : à écouler au-dessus du coût de revient, ou à commander à l'unité.")
 ws.freeze_panes = f"C{R0}"
 
 # ------------------------------------------------------------------ Fournisseurs
@@ -613,7 +679,11 @@ ws = sheet(N, "Grille de comparaison des fournisseurs",
 header(ws, 4, ["Critère", "Poids"])
 for c in "CDEF":
     st(ws[f"{c}4"], fill=NAVY)
-inp(ws, "C4", "A · Grossiste local"); inp(ws, "D4", "B · Importateur via intermédiaire"); inp(ws, "E4", "C · Atelier local"); inp(ws, "F4", None)
+if BLANK:
+    for c, n_ in zip("CDEF", ["Fournisseur 1", "Fournisseur 2", "Fournisseur 3", "Fournisseur 4"]):
+        inp(ws, f"{c}4", n_, keep=True)
+else:
+    inp(ws, "C4", "A · Grossiste local"); inp(ws, "D4", "B · Importateur via intermédiaire"); inp(ws, "E4", "C · Atelier local"); inp(ws, "F4", None)
 for c in "CDEF":
     ws[f"{c}4"].alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
 ws.row_dimensions[4].height = 30
@@ -621,7 +691,7 @@ CRIT = [("Prix", 0.25, [3, 5, 3]), ("Qualité", 0.25, [4, 3, 5]), ("Délai de li
         ("Conditions de paiement", 0.10, [3, 2, 4]), ("Retours et SAV", 0.10, [4, 2, 5])]
 for i, (a, w, notes) in enumerate(CRIT):
     r = 5 + i
-    inp(ws, f"A{r}", a); inp(ws, f"B{r}", w, PCT)
+    inp(ws, f"A{r}", a, keep=True); inp(ws, f"B{r}", w, PCT)
     for c, v in zip("CDEF", notes + [None]):
         inp(ws, f"{c}{r}", v, INT, align="center")
 dv = DataValidation(type="whole", operator="between", formula1="1", formula2="5", allow_blank=True)
@@ -629,14 +699,14 @@ dv.error = "Note de 1 à 5."
 ws.add_data_validation(dv)
 dv.add("C5:F10")
 label(ws, "A11", "Total des poids (doit faire 100 %)", bold=True); calc(ws, "B11", "=SUM(B5:B10)", PCT, bold=True)
-red_if(ws, "B11", "ROUND($B$11,4)<>1")
+red_if(ws, "B11", "AND(COUNT($B$5:$B$10)>0,ROUND($B$11,4)<>1)")
 label(ws, "A12", "Note pondérée (sur 5)", bold=True, fill=NAVYT); st(ws["B12"], fill=NAVYT)
 for c in "CDEF":
     calc(ws, f"{c}12", f'=IF(COUNT({c}5:{c}10)=0,"",SUMPRODUCT($B$5:$B$10,{c}5:{c}10))', NUM2, bold=True, fill=NAVYT, align="center")
 label(ws, "A13", "Meilleur fournisseur selon la grille", bold=True)
 calc(ws, "C13", '=IF(COUNT(C12:F12)=0,"",INDEX(C4:F4,MATCH(MAX(C12:F12),C12:F12,0)))', bold=True, color=RED)
 ws.merge_cells("C13:F13")
-note(ws, "A15", "Exemple (diapositive 30) : A = 3,80 ; B = 3,15 ; C = 4,25. Le moins cher (B) n'est pas le meilleur : délais, qualité et retours coûtent aussi de l'argent.")
+note(ws, "A15", "Exemple (diapositive 30) : A = 3,80 ; B = 3,15 ; C = 4,25. Le moins cher (B) n'est pas le meilleur : délais, qualité et retours coûtent aussi de l'argent.", ex=True)
 note(ws, "A16", "Bonnes pratiques : comparer au moins 3 fournisseurs, négocier (volume, paiement, retours), tester un échantillon, compter à la réception, garder les factures, 2 fournisseurs par catégorie clé.")
 
 # ------------------------------------------------------------------ 09 Commandes et livraisons
@@ -679,7 +749,7 @@ dv_list(ws, ["Reçue", "Confirmée", "Payée / acompte", "Préparée", "En livra
 dv_list(ws, ["Payé mobile money", "Payé espèces", "Acompte", "À la livraison", "Crédit"], f"F{R0}:F{R1}")
 note(ws, "J4", "6 règles : confirmer chaque commande ; acompte pour les nouvelles clientes et les grosses commandes ;")
 note(ws, "J5", "tarif de livraison clair par zone ; preuve de livraison ; reversement du livreur le jour même ;")
-note(ws, "J6", "procédure de retour écrite. Exemple : diapositive 32 (date du 10/03 ajoutée pour l'exemple).")
+note(ws, "J6", "procédure de retour écrite." + ("" if BLANK else " Exemple : diapositive 32 (date du 10/03 ajoutée pour l'exemple)."))
 note(ws, "J7", "Un reste à encaisser durable va aussi dans l'onglet « Créances clientes ».")
 ws.freeze_panes = f"B{R0}"
 
@@ -700,7 +770,7 @@ for i, (a, v) in enumerate(calc_rows):
 label(ws, "F10", "Perte si l'article est revendable", bold=True); calc(ws, "G10", "=G5+G6+G7", USD, bold=True)
 label(ws, "F11", "Perte si l'article est perdu ou abîmé", bold=True); calc(ws, "G11", "=G10+G8", USD, bold=True, color=RED)
 label(ws, "F12", "Ventes nécessaires pour compenser cette perte"); calc(ws, "G12", '=IF(N(G9)=0,"",G11/G9)', NUM2)
-note(ws, "F13", "Diapositive 33 (sac) : 1 + 1 + 0,50 = 2,50 USD ; perdu : 2,50 + 14,50 = 17 USD, soit près de 2 ventes de sac.")
+note(ws, "F13", "Diapositive 33 (sac) : 1 + 1 + 0,50 = 2,50 USD ; perdu : 2,50 + 14,50 = 17 USD, soit près de 2 ventes de sac.", ex=True)
 note(ws, "A15", "Traitement : défaut de qualité → réclamer au fournisseur (facture + photos) ; erreur de taille → échange ; erreur de Billy → échange à ses frais ;")
 note(ws, "A16", "changement d'avis → politique annoncée avant l'achat (ex. avoir sous 48 h, article non porté) ; échange → contrôler l'état de l'article.")
 header(ws, R0 - 1, ["Date", "Commande", "Article", "Motif", "État", "Décision", "Remboursé ou avoir", "Frais perdus", "Valeur du stock perdu", "Coût pour Billy"], height=36)
@@ -729,17 +799,19 @@ FU = [("Retraits personnels non notés (2 USD × 26 jours)", 26, 2), ("Conversio
       ("Frais oubliés dans les prix (20 articles × 1 USD)", 20, 1), ("Faux paiement mobile money non vérifié", 1, 18),
       ("Réductions accordées sans calcul (3 × 5 USD)", 3, 5), ("Article endommagé ou manquant", 1, 15), ("Écarts non reversés par le livreur (4 × 3 USD)", 4, 3),
       (None, None, None), (None, None, None)]
+FU_VIERGE = ["Retraits personnels non notés", "Conversion USD/CDF au mauvais taux", "Frais oubliés dans les prix", "Faux paiement mobile money non vérifié",
+             "Réductions accordées sans calcul", "Article endommagé ou manquant", "Écarts non reversés par le livreur", None, None]
 for i, (a, n_, u) in enumerate(FU):
     r = 5 + i
-    inp(ws, f"A{r}", a); inp(ws, f"B{r}", n_, INT); inp(ws, f"C{r}", u, USD)
+    inp(ws, f"A{r}", FU_VIERGE[i] if BLANK else a, keep=True); inp(ws, f"B{r}", n_, INT); inp(ws, f"C{r}", u, USD)
     calc(ws, f"D{r}", f'=IF(OR(B{r}="",C{r}=""),"",ROUND(B{r}*C{r},0))', USD)
 label(ws, "A14", "Total des fuites du mois", bold=True, fill=NAVYT); st(ws["B14"], fill=NAVYT); st(ws["C14"], fill=NAVYT)
 calc(ws, "D14", "=SUM(D5:D13)", USD, bold=True, fill=NAVYT, color=RED)
 label(ws, "A15", "Excédent du mois (pour comparer)"); inp(ws, "D15", 420, USD)
 label(ws, "A16", "Part de l'excédent perdue"); calc(ws, "D16", '=IF(N(D15)=0,"",D14/D15)', PCT, bold=True)
 label(ws, "A17", "Sur un an (× 12)", bold=True); calc(ws, "D17", "=D14*12", USD, bold=True, color=RED)
-note(ws, "A18", "Diapositive 34 : 153 USD par mois, soit 36 % de l'excédent de 420 USD, ≈ 1 836 USD par an. Montants arrondis au dollar.")
-note(ws, "A19", "Conversion : article de 20 USD encaissé 50 000 CDF (calculé à 2 500 CDF/USD) alors que le taux est de 2 800 → 17,86 USD reçus, 2,14 perdus.")
+note(ws, "A18", "Diapositive 34 : 153 USD par mois, soit 36 % de l'excédent de 420 USD, ≈ 1 836 USD par an. Montants arrondis au dollar.", ex=True)
+note(ws, "A19", "Conversion : article de 20 USD encaissé 50 000 CDF (calculé à 2 500 CDF/USD) alors que le taux est de 2 800 → 17,86 USD reçus, 2,14 perdus.", ex=True)
 header(ws, 4, ["Date", "Petite sortie ou écart (description)", "Montant"], col=6)
 for r in range(5, 40):
     inp(ws, f"F{r}", fmt=DATE); inp(ws, f"G{r}"); inp(ws, f"H{r}", fmt=USD)
@@ -768,7 +840,7 @@ SC = '(IF(OR({0}="Faible"),1,IF(OR({0}="Moyen",{0}="Moyenne"),2,IF(OR({0}="Élev
 for i, (a, cause, cons, p, im, prev, act) in enumerate(RK):
     r = 5 + i
     for c, v in zip("ABCDEHI", [a, cause, cons, p, im, prev, act]):
-        inp(ws, f"{c}{r}", v, wrap=True, align="center" if c in "DE" else None)
+        inp(ws, f"{c}{r}", v, wrap=True, align="center" if c in "DE" else None, keep=c not in "DE")
     calc(ws, f"F{r}", f'=IF(OR(D{r}="",E{r}=""),"",{SC.format(f"D{r}")}*{SC.format(f"E{r}")})', INT, align="center")
     calc(ws, f"G{r}", f'=IF(F{r}="","",IF(F{r}>=6,"Haute",IF(F{r}>=4,"Moyenne","Basse")))', align="center")
     ws.row_dimensions[r].height = 28
@@ -789,15 +861,15 @@ label(ws, "A5", "Chiffre d'affaires"); inp(ws, "B5", 1500, USD)
 label(ws, "A6", "− Coûts variables (coût de revient des articles vendus)"); inp(ws, "B6", 960, USD)
 label(ws, "A7", "− Charges fixes"); inp(ws, "B7", 120, USD)
 label(ws, "A8", "Excédent à répartir", bold=True, fill=REDT); calc(ws, "B8", "=B5-B6-B7", USD, bold=True, fill=REDT, color=RED)
-note(ws, "C5", "Exemple (diapositive 19) : 60 sacs × 25 USD ;")
-note(ws, "C6", "60 × 16 USD de coûts variables.")
+note(ws, "C5", "Exemple (diapositive 19) : 60 sacs × 25 USD ;", ex=True)
+note(ws, "C6", "60 × 16 USD de coûts variables.", ex=True)
 note(ws, "C8", "Avant rémunération, provisions et réserves.")
 header(ws, 10, ["Destination", "Montant", "% de l'excédent", "Où va l'argent ?"])
 RP = [("Rémunération de Billy", 150, "Portefeuille personnel"), ("Provision pour obligations", 50, "Enveloppe obligations"), ("Réserve de sécurité", 60, "Enveloppe sécurité"),
       ("Fonds de croissance", 100, "Enveloppe croissance"), ("Conservé dans l'activité", 60, "Fonds de roulement"), (None, None, None)]
 for i, (a, m, ou) in enumerate(RP):
     r = 11 + i
-    inp(ws, f"A{r}", a); inp(ws, f"B{r}", m, USD); inp(ws, f"D{r}", ou)
+    inp(ws, f"A{r}", a, keep=True); inp(ws, f"B{r}", m, USD); inp(ws, f"D{r}", ou, keep=True)
     calc(ws, f"C{r}", f'=IF(OR(B{r}="",N($B$8)=0),"",B{r}/$B$8)', PCT)
 label(ws, "A17", "Total réparti", bold=True, fill=NAVYT); calc(ws, "B17", "=SUM(B11:B16)", USD, bold=True, fill=NAVYT)
 calc(ws, "C17", '=IF(N(B8)=0,"",B17/B8)', PCT, bold=True, fill=NAVYT); st(ws["D17"], fill=NAVYT)
@@ -823,7 +895,7 @@ for i, (a, f) in enumerate(PAL):
     label(ws, f"A{r}", a, bold=True)
     calc(ws, f"B{r}", f, USD, bold=True)
     calc(ws, f"C{r}", f'=IF(N($B$4)=0,"",ROUNDUP(B{r}/$B$4,0))', INT, bold=True)
-note(ws, "A13", "Diapositive 36 : 60 USD par mois → 120 USD au mois 2, 270 USD au mois 5, 810 USD au mois 14.")
+note(ws, "A13", "Diapositive 36 : 60 USD par mois → 120 USD au mois 2, 270 USD au mois 5, 810 USD au mois 14.", ex=True)
 note(ws, "A14", "Plus l'activité est irrégulière (saisonnalité, fêtes, rentrée), plus la réserve doit être élevée. Après une utilisation, la reconstitution passe avant la croissance.")
 header(ws, 4, ["Mois", "Versement", "Utilisation", "Solde de la réserve", "Motif de l'utilisation"], col=5)
 for i in range(24):
@@ -857,7 +929,7 @@ ws = sheet(N, "Outil 12 — Tableau de bord mensuel et 12 indicateurs",
            [44] + [12] * 12 + [40])
 MONTHS = ["Janv.", "Févr.", "Mars", "Avril", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."]
 MC = [L(2 + i) for i in range(12)]  # B..M
-label(ws, "A4", "Mois analysé", bold=True); inp(ws, "B4", "Avril", align="center")
+label(ws, "A4", "Mois analysé", bold=True); inp(ws, "B4", "Janv." if BLANK else "Avril", align="center", keep=True)
 dv_list(ws, MONTHS + ["Avril"][:0], "B4")
 label(ws, "C4", "Année", bold=True, border=False); inp(ws, "D4", 2026, "0", align="center")
 IN0 = 30  # première ligne des données saisies
@@ -894,7 +966,7 @@ for i, (a, vals, fm) in enumerate(INPUTS):
     for j, c in enumerate(MC):
         inp(ws, f"{c}{r}", vals[j] if j < len(vals) else None, fm)
     label(ws, f"N{r}", SRC[i], italic=True, color=G5)
-note(ws, f"A{IN0 + len(INPUTS)}", "Exemple : avril = étude de cas (diapositives 43-44) ; pour janvier à mars, seules les ventes sont connues (diapositive 38).")
+note(ws, f"A{IN0 + len(INPUTS)}", "Exemple : avril = étude de cas (diapositives 43-44) ; pour janvier à mars, seules les ventes sont connues (diapositive 38).", ex=True)
 
 K0 = 52
 section(ws, f"A{K0 - 2}", "Les 12 indicateurs, mois par mois")
@@ -994,7 +1066,7 @@ for i in range(8):
     link(ws, f"B{r}", f'=IF({q(V2)}!D{sr}="","",{q(V2)}!D{sr})', USD)
     link(ws, f"C{r}", f'=IF({q(V2)}!G{sr}="","",{q(V2)}!G{sr})', USD)
     link(ws, f"D{r}", f'=IF({q(V2)}!H{sr}="","",{q(V2)}!H{sr})', PCT)
-note(ws, "A25", "Avril : bijoux 68,8 %, sandales 45,6 %, sacs 42 %, robes 40 % : mets en avant ce qui rapporte le plus.")
+note(ws, "A25", "Avril : bijoux 68,8 %, sandales 45,6 %, sacs 42 %, robes 40 % : mets en avant ce qui rapporte le plus.", ex=True)
 bc = BarChart()
 bc.type = "col"
 bc.title = "Chiffre d'affaires mensuel (USD)"
