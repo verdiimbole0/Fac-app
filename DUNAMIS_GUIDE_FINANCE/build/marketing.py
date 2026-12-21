@@ -536,6 +536,76 @@ def affiches_modele():
     return out
 
 
+# ---------------------------------------------------------------- affiches sans plante
+def decor_sans_plante(W, H, style):
+    """Quatre décors sans aucune plante : studio blanc, bureau, prestige noir, rouge DUNAMIS."""
+    c = []
+    if style == 'studio':
+        hz = H * 0.80
+        c.append(f'<div class="scene" style="background:radial-gradient(85% 70% at 50% 38%,#FFFFFF 0,#F2F2F0 60%,#E2E2DF 100%)"></div>')
+        c.append(f'<div class="abs" style="left:0;right:0;top:{hz}px;bottom:0;background:linear-gradient(180deg,#E6E6E3 0,#F4F4F2 30%,#ECECEA 100%)"></div>')
+        c.append(f'<div class="abs" style="left:0;right:0;top:{hz-8}px;height:16px;background:rgba(255,255,255,.8);filter:blur(6px)"></div>')
+    elif style == 'bureau':
+        hz = H * 0.745
+        c.append(f'<div class="scene" style="background:linear-gradient(180deg,#FBFAF8 0,#F2F1EE 60%,#E9E7E3 74%)"></div>')
+        c.append(f'<div class="abs" style="left:{W*0.60}px;top:{-H*0.05}px;width:{W*0.45}px;height:{H*0.66}px;background:rgba(255,255,255,.95);filter:blur({W*0.05}px)"></div>')
+        # étagère floue avec classeurs et livres
+        c.append(f'<div class="abs" style="left:{-W*0.04}px;top:{H*0.44}px;width:{W*0.30}px;height:{H*0.03}px;background:#DDD6CC;filter:blur({W*0.008}px)"></div>')
+        for i, (col, hh) in enumerate([('#B8322F', .15), ('#3A3A3A', .13), ('#D9D4CC', .16), ('#8E1014', .12), ('#EDEAE4', .14)]):
+            c.append(f'<div class="abs" style="left:{W*(0.005+i*0.045)}px;top:{H*(0.44-hh)}px;width:{W*0.04}px;height:{H*hh}px;background:{col};border-radius:2px;filter:blur({W*0.009}px);opacity:.75"></div>')
+        # plateau, ordinateur, carnets et tasse flous
+        c.append(f'<div class="abs" style="left:0;right:0;top:{hz}px;bottom:0;background:linear-gradient(180deg,#E1DFDB 0,#F7F6F4 4%,#FFFFFF 45%,#F0EFEC 100%)"></div>')
+        c.append(f'<div class="abs" style="left:{-W*0.06}px;top:{H*0.60}px;width:{W*0.28}px;height:{H*0.16}px;background:linear-gradient(180deg,#5A5D62,#2E3034);border-radius:8px;filter:blur({W*0.007}px);opacity:.85"></div>')
+        c.append(f'<div class="abs" style="left:{-W*0.10}px;top:{H*0.755}px;width:{W*0.36}px;height:{H*0.03}px;background:#C9CBCE;border-radius:4px;filter:blur({W*0.006}px)"></div>')
+        c.append(f'<div class="abs" style="left:{W*0.83}px;top:{H*0.705}px;width:{W*0.22}px;height:{H*0.045}px;background:linear-gradient(180deg,#4A4E55,#2F3238);border-radius:3px;filter:blur({W*0.006}px);opacity:.8"></div>')
+        c.append(f'<div class="abs" style="left:{W*0.85}px;top:{H*0.675}px;width:{W*0.19}px;height:{H*0.035}px;background:#E7E2DA;border-radius:3px;filter:blur({W*0.006}px)"></div>')
+        c.append(f'<div class="abs" style="left:{W*0.90}px;top:{H*0.60}px;width:{W*0.07}px;height:{H*0.075}px;background:#FFFFFF;border-radius:0 0 8px 8px;box-shadow:0 0 0 2px #E8E6E2;filter:blur({W*0.005}px)"></div>')
+        c.append(f'<div class="abs" style="left:0;right:0;top:{hz-5}px;height:10px;background:rgba(255,255,255,.75);filter:blur(4px)"></div>')
+    elif style == 'noir':
+        hz = H * 0.80
+        c.append(f'<div class="scene" style="background:radial-gradient(70% 55% at 50% 42%,#4A4646 0,#232121 55%,#0E0D0D 100%)"></div>')
+        c.append(f'<div class="abs" style="left:{W*0.15}px;top:{H*0.08}px;width:{W*0.70}px;height:{H*0.70}px;border-radius:50%;background:radial-gradient(circle,rgba(196,22,28,.35) 0,rgba(196,22,28,0) 65%);filter:blur(10px)"></div>')
+        c.append(f'<div class="abs" style="left:0;right:0;top:{hz}px;bottom:0;background:linear-gradient(180deg,#1E1C1C 0,#151414 100%)"></div>')
+        c.append(f'<div class="abs" style="left:{W*0.1}px;right:{W*0.1}px;top:{hz-3}px;height:6px;background:rgba(255,255,255,.10);filter:blur(4px)"></div>')
+    elif style == 'rouge':
+        hz = H * 0.77
+        c.append(f'<div class="scene" style="background:radial-gradient(80% 65% at 50% 35%,#DA2C31 0,{ROUGE} 45%,{ROUGE_F} 100%)"></div>')
+        c.append(f'<div class="abs" style="left:{W*0.18}px;top:{H*0.05}px;width:{W*0.64}px;height:{H*0.60}px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28) 0,rgba(255,255,255,0) 65%);filter:blur(8px)"></div>')
+        c.append(f'<div class="abs" style="left:0;right:0;top:{hz}px;bottom:0;background:linear-gradient(180deg,#E9E6E4 0,#FBFAF9 25%,#F1EFED 100%)"></div>')
+        c.append(f'<div class="abs" style="left:0;right:0;top:{hz-5}px;height:10px;background:rgba(255,255,255,.6);filter:blur(4px)"></div>')
+    return '\n'.join(c)
+
+
+def _reflet(html, style):
+    """Reflet du livre sur le sol (studio et noir)."""
+    if style not in ('studio', 'noir'):
+        return html
+    force = '.22' if style == 'studio' else '.16'
+    return html.replace('<div class="livre" style="',
+                        f'<div class="livre" style="-webkit-box-reflect:below 2px linear-gradient(transparent 76%,rgba(255,255,255,{force}));', )
+
+
+def affiches_sans_plante():
+    W, H = 540, 675
+    out = []
+    sols = {'studio': 0.80, 'bureau': 0.745, 'noir': 0.80, 'rouge': 0.77}
+    for style in ('studio', 'bureau', 'noir', 'rouge'):
+        wl = 350
+        hl = wl * RATIO
+        y = H * sols[style] - hl * 0.86  # le livre repose sur le plateau
+        for n in (1, 2):
+            l = livre(f'recto{n}.png', (W - wl) / 2 + 12, y, wl, ry=20, rx=2, epaisseur=wl*0.06, tome=n, clair=True, z=3)
+            out.append((f'Affiche_{style.capitalize()}_Tome{n}_1080x1350', W, H,
+                        page(W, H, decor_sans_plante(W, H, style) + _reflet(l, style)), 2))
+        w2 = 300
+        y2 = H * sols[style] - w2 * RATIO * 0.86
+        duo = (livre('recto2.png', 205, y2 - 40, w2 * 0.95, ry=20, rx=2, epaisseur=w2*0.057, tome=2, clair=True, z=2)
+               + livre('recto1.png', 60, y2, w2, ry=20, rx=2, epaisseur=w2*0.06, tome=1, clair=True, z=4))
+        out.append((f'Affiche_{style.capitalize()}_Tomes_1_et_2_1080x1350', W, H,
+                    page(W, H, decor_sans_plante(W, H, style) + _reflet(duo, style)), 2))
+    return out
+
+
 # ---------------------------------------------------------------- programme
 def tous():
     vb = os.path.join(SORTIE, '01_VIGNETTE_ET_BANNIERE')
@@ -548,6 +618,8 @@ def tous():
         t.append(v + (tt, 'jpg'))
     for v in affiches_modele():
         t.append(v + (os.path.join(SORTIE, '03_AFFICHES_MODELE'), 'jpg'))
+    for v in affiches_sans_plante():
+        t.append(v + (os.path.join(SORTIE, '04_AFFICHES_SANS_PLANTE'), 'jpg'))
     return t
 
 
