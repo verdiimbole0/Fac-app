@@ -42,3 +42,7 @@ next-env.d.ts
 
 # base de données locale (comptes, sessions, rapports)
 /donnees
+
+# third-party skills, restored from skills-lock.json with: npx skills install
+/.claude/skills/design-taste-frontend/
+/.claude/skills/taste-copywriting/
